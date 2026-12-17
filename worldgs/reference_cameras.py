@@ -49,7 +49,7 @@ def closest_accepted(frame,accepted):
     return max(accepted,key=lambda entry:np.trace(rotation.T@np.array(entry['frame']['transform_matrix'])[:3,:3]))
 
 
-def dense_camera_plan(shapes,size,count,fov=60,min_object_distance=.65):
+def dense_camera_plan(shapes,size,count,fov=60,min_object_distance=.65,allow_partial=False):
     """Translated multi-height room views, retaining the original bootstrap plan."""
     from .room_cameras import safe_eye
     if count<26:raise ValueError('Dense camera plan requires at least 26 cameras')
@@ -79,7 +79,7 @@ def dense_camera_plan(shapes,size,count,fov=60,min_object_distance=.65):
         distance=((features[:,None,:]-selected[None,:,:])**2).sum(-1).min(1);index=int(distance.argmax());eye,pose,feature,height,scale=candidates.pop(index)
         if any(np.linalg.norm(eye-np.array(r['transform_matrix'])[:3,3])<.12 and pose[:3,2]@np.array(r['transform_matrix'])[:3,2]>.997 for r in rows):continue
         name=f'dense_{len(rows):03d}';rows.append(dict(id=name,file_path=name+'.png',target=name,camera_kind='dense',height_above_floor=height,room_radius_scale=scale,min_object_distance=min_object_distance,K=intrinsics(size,fov).tolist(),transform_matrix=pose.tolist(),split='view'));selected_features.append(feature)
-    if len(rows)<count:raise ValueError(f'Only {len(rows)} sufficiently distinct safe cameras fit this room; requested {count}')
+    if len(rows)<count and not allow_partial:raise ValueError(f'Only {len(rows)} sufficiently distinct safe cameras fit this room; requested {count}')
     # Preserve the baseline prefix so earlier exact-camera evidence can be reused.
     base=[r for r in rows if r['camera_kind']!='dense'];remaining=[r for r in rows if r['camera_kind']=='dense'];ordered=list(base)
     while remaining:

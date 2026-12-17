@@ -216,7 +216,8 @@
     "worldgs3.smoke": "current entry point or regression test",
     "worldgs3.train": "referenced by worldgs3.smoke",
     "worldgs3.train_surface_v2": "referenced by worldgs3.train",
-    "worldgs3.unity_export": "current entry point or regression test"
+    "worldgs3.unity_export": "current entry point or regression test",
+    "tests.test_camera_shortfall": "camera quota exhaustion regression tests"
   },
   "excluded_modules": [
     "run_regeneration_20261211",

@@ -1,5 +1,5 @@
 {
-  "revision": "world_GS2_20261217",
+  "revision": "world_GS2_20261217_camera_shortfall",
   "core_files_sha256": {
     "config.py": "a02c4d2991c869afcd16ee5a4e3626aa9c0483e18887de8ad4be90515301d687",
     "download_models.py": "dc45df03fed45757185d1986d05ee2e87cd2b0573f4f81a5c9f1d88d9ccfcab3",
@@ -99,7 +99,7 @@
     "worldgs/mesh_scene.py": "f4ad8b7ac07408b46e7403693b504ec4accfcd7ba971c6693cdd234f0271f675",
     "worldgs/modern_detection.py": "88407b1bbdbcd9759cb34e921e3d3dee648e1f62bcdaa9cffd666dc3e7c76d24",
     "worldgs/multicontact_grounding.py": "d941e384d4e0884f25456006fe5df683cd41c91fd95948b05fd8b2c4dff16b80",
-    "worldgs/object_cameras.py": "8a4fc786b12db26fdd1b00b38b4829181c830109eefc5233a43e4d9e55c1fb87",
+    "worldgs/object_cameras.py": "8a735dd3089e6da86f14f437163ccf35be29b1a1bbc3fecb295d7adef830884f",
     "worldgs/observation_rebase.py": "19bc666bb154db2d45dce599be9c4af4f16cfbe5ca0268e0f7586502324bbcda",
     "worldgs/observed_architecture.py": "3baefc27e47cd4db7503111e30daeef2ded0f1c864ff1c0725f338ab2bd3900b",
     "worldgs/occlusion_repair.py": "8d2259e76d71faf46b38de3097d85f55a6914cd876c8d3696842a1521eae4d7d",
@@ -110,7 +110,7 @@
     "worldgs/prompt_authority.py": "7e0cbbd069c962cfb37aa2b26ce092f6f6fef8b7561b3ceabc6bf5b85395657c",
     "worldgs/prompt_scene.py": "9eed726f60e773f2f6e9da710494fd8c91010dd9012f1b16eb7a737b6816f631",
     "worldgs/proxy_completion.py": "8df024a303a2812d7140a8d498fa5ca8aa899487e26e5a03f6dcfe6554b653fb",
-    "worldgs/reference_cameras.py": "f02ead08a58084e7a930b3e4a98e19fe218c79f1dfde5f1c385ec636644460e8",
+    "worldgs/reference_cameras.py": "720baefa2efa7309ca898bd1dfd074e024ecae2d7b8daf91b1992c52ea6df253",
     "worldgs/reference_config.py": "97c3fddcd7fe7aa27764e0ae9198292b57c3d7c2cbadc99f7b606ed0fa208dcc",
     "worldgs/reference_coverage.py": "b3a269df1206e89e5d20be8a9de32ed943dd5dcfbf3fbdebbaff05b6ceb1f9e5",
     "worldgs/reference_frame.py": "7f4ab2acc27019ae0540d2abf3f6fc210e695a91ceb1d861f02e364617d1c928",
@@ -157,7 +157,7 @@
     "worldgs3/observation_integrity.py": "8bda96b3f605e3e6e0ecec89450334530b96bb4509708e76ee9fdcafb7fc578c",
     "worldgs3/observed_detail_v2.py": "8e375fa94c24ee97b2188d3ddd43b0bae57dddcc8282e02ed83cbe1e471b9050",
     "worldgs3/orchestrator.py": "20ca1fa66ec8466d9fd37b5ba5dd1e7f8810a9ab3bed10634ee51f32abaee883",
-    "worldgs3/pipeline.py": "74fe3b0e3c27e57a47085b2d05cda5b63dce75eb469586341cf2da942f56f100",
+    "worldgs3/pipeline.py": "681e7d1819dc3312fbcba7bd99cee712f2f67f209ca307be9e37a8adebb0b73a",
     "worldgs3/policy.py": "5824074419dfb44bf73d06d0a4dc004c8c8ccbc12e4a6006b487f7b2b958dbf5",
     "worldgs3/preflight.py": "a76b235841d3d497619d687520639af291974c7ac6f4794d0242dcafc373a92b",
     "worldgs3/review.py": "fb0f704276fec47a71804af37b7a39010e6eb70fd9d4f454ec7f19d114f955e6",
@@ -168,6 +168,7 @@
     "worldgs3/train.py": "077c6f33973ffd782ce310380b0847e1b105d4baa7bd036116b726711242ca52",
     "worldgs3/unity_export.py": "16b6ee695d3c5b37f4607a31e61e5e6974d8e350925e8f2b1affe8e817eb322e",
     "worldgs3/WorldGSCameraImport.cs": "3c807e0de34f67e8c17797e6c16f780a810ebbc27a66a8b8afa53f68f4424e34",
-    "worldgs3/WorldGSCameraIntrinsics.cs": "293f17237f2df2f839c405fe3b22b4da524bbb15a666f172b2f466998d225e2c"
+    "worldgs3/WorldGSCameraIntrinsics.cs": "293f17237f2df2f839c405fe3b22b4da524bbb15a666f172b2f466998d225e2c",
+    "tests/test_camera_shortfall.py": "137f2c25bcf27ec67955c962b35437b81fad26faacc316f8c234fce5aa51e47b"
   }
 }

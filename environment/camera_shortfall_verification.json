@@ -1,0 +1,41 @@
+{
+  "requested": 480,
+  "context_requested": 96,
+  "context_available": 12,
+  "object_candidates": [
+    16,
+    19,
+    15,
+    19,
+    18,
+    16,
+    19,
+    15,
+    18,
+    17,
+    19,
+    19,
+    17,
+    20,
+    11,
+    17,
+    24
+  ],
+  "relation_candidates": 157,
+  "free_grid_positions": 150,
+  "expansion_counts": [
+    12
+  ],
+  "total": 480,
+  "room_dimensions": [
+    6.0,
+    1.98331836474523,
+    0.9768954454154211
+  ],
+  "safety_policy": "existing safe_eye margins retained; no furniture movement or fabricated duplicate padding",
+  "warnings": [
+    "Room dimension below one metre; inspect inferred layout independently of camera count"
+  ],
+  "all_positions_safe": true,
+  "tests": 219
+}

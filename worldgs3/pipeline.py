@@ -48,7 +48,10 @@ def run(args):
     camera_file=out/'cameras.json'
     if camera_file.exists():cameras=json.loads(camera_file.read_text())
     else:
-        proposals=object_camera_plan(layout,size,max(args.camera_budget,args.teachers-1));cameras=[];seen=set()
+        camera_diagnostics={}
+        proposals=object_camera_plan(layout,size,max(args.camera_budget,args.teachers-1),diagnostics=camera_diagnostics);cameras=[];seen=set()
+        save(out/'camera_planning.json',camera_diagnostics)
+        print('Camera planning: '+json.dumps(camera_diagnostics),flush=True)
         # No semantic/depth-agreement/focus-silhouette gate. Keep only physical camera safety from the planner.
         for f in proposals:
             key=fingerprint(dict(K=f['K'],pose=f['transform_matrix']))

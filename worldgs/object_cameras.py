@@ -28,11 +28,12 @@ def direction_novelty(direction,previous):
     return float(np.clip((1-cosine)/(1-np.cos(np.deg2rad(35))),0,1))
 
 
-def object_camera_plan(layout,size,count=480):
+def object_camera_plan(layout,size,count=480,diagnostics=None):
     room=layout['shapes'][0];shapes=layout['shapes'][1:]
     lo,hi=np.asarray(room['min']),np.asarray(room['max']);floor=hi[1]
     furniture=[c for c in layout['components'] if c.get('material')=='generated_asset']
-    global_views=dense_camera_plan(layout['shapes'],size,min(96,count))
+    global_target=min(96,count)
+    global_views=dense_camera_plan(layout['shapes'],size,global_target,allow_partial=True)
     free=[]
     for h in [.85,1.4,2.0]:
         y=floor-h
@@ -86,6 +87,21 @@ def object_camera_plan(layout,size,count=480):
         for i,pool in enumerate(pools):
             if positions[i]<len(pool) and len(rows)<count:
                 rows.append(pool[positions[i]]);positions[i]+=1
+    # A context-view quota is a preference, never a prerequisite for object views.
+    # Keep existing physical safety and geometric novelty checks unchanged.
+    from .camera_expansion import expansion_candidates
+    expansion_counts=[]
+    for round_id in range(1,5):
+        if len(rows)>=count:break
+        extra=expansion_candidates(layout,size,rows,round_id,count-len(rows))
+        rows.extend(extra);expansion_counts.append(len(extra))
+        if not extra:break
+    if diagnostics is not None:
+        diagnostics.update(requested=count,context_requested=global_target,context_available=len(global_views),
+          object_candidates=[len(g) for g in groups],relation_candidates=len(relations),free_grid_positions=len(free),
+          expansion_counts=expansion_counts,total=len(rows),room_dimensions=(hi-lo).tolist(),
+          safety_policy='existing safe_eye margins retained; no furniture movement or fabricated duplicate padding',
+          warnings=(['Room dimension below one metre; inspect inferred layout independently of camera count'] if np.min((hi-lo)[[0,2]])<1 else []))
     return rows
 
 
