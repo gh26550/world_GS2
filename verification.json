@@ -2,8 +2,8 @@
   "repository": "gh26550/world_GS2",
   "date": "2026-12-17",
   "fresh_git_history": true,
-  "cpu_tests": 219,
-  "passed": 219,
+  "cpu_tests": 223,
+  "passed": 223,
   "export_hash_verified": true,
   "launch_command_verified": true,
   "excluded_python_modules": 26,
@@ -17,5 +17,6 @@
     "Tests load workflow from backends/workflows to leave runtime symlink available",
     "local_environment linux_export_root points to /home/dpc7/world_GS2"
   ],
-  "camera_shortfall_fixed": true
+  "camera_shortfall_fixed": true,
+  "immutable_resume_verified": true
 }

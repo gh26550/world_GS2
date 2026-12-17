@@ -1,5 +1,5 @@
 {
-  "revision": "world_GS2_20261217_camera_shortfall",
+  "revision": "world_GS2_20261217_immutable_resume",
   "core_files_sha256": {
     "config.py": "a02c4d2991c869afcd16ee5a4e3626aa9c0483e18887de8ad4be90515301d687",
     "download_models.py": "dc45df03fed45757185d1986d05ee2e87cd2b0573f4f81a5c9f1d88d9ccfcab3",
@@ -89,7 +89,7 @@
     "worldgs/local_flux_worker.py": "2ab991f27eb5ba034126e151b7c7a2c287196aa5ac8632c0d058b446b23dcd8d",
     "worldgs/local_image_server.py": "4bed7eb72d4ff886fb0aa6cf5198c26f4e9bffea0622566f1cb5236608244ba7",
     "worldgs/local_model_server.py": "f9d071bf162e9d45b6b8763be92e04bb7d90a0812c305a51e96316bdce2bd58d",
-    "worldgs/local_room.py": "46d2dc5df19349bfa94ae2d26b3408807fef6a33b0316528aaacd59b5643f619",
+    "worldgs/local_room.py": "3713c1d1021221917d6fa8570bb0282486ae981a188538612c343d83526a5618",
     "worldgs/local_runtime.py": "2ae233f58f4f802aab8383d8ccd1037e837d87a79f4c7ea1e751c5707e001095",
     "worldgs/mask_handoff.py": "649437e7edf004b3e7e6b4739ea2e874547fb50751a876b27425bbb8903398d6",
     "worldgs/mask_repair.py": "08fb270bb0c4215959c378de92e01abdaf5a348fdbd5f0d27094f35ae94a95a6",
@@ -131,7 +131,7 @@
     "worldgs/scene_contract.py": "ba214187e8f1de11936324e479ac119e4c86ab03079aa59db681b8dbb877815d",
     "worldgs/scene_mask_audit.py": "5661422bfe1ae93a6b942d9012c9ce4f983e1211ed5533e5f0d56f67cb9e83b0",
     "worldgs/scene_plan.py": "ad64df749e85d272cac3e72aff032f0d909ee1943f30e04929a519b1b93fbb26",
-    "worldgs/scene_policy.py": "267bd464c99ed0710a03e5e401a6729e9ffb574ec97cc5e60badd9ee879bc829",
+    "worldgs/scene_policy.py": "60d2157e571764fb28d2be34f54d36b44ff310105b33116e51ee843f351485eb",
     "worldgs/semantic_plan.py": "1a6cd77b3ba6f0fecdd436738e08d336f143415ec778237471c804838a0c0a44",
     "worldgs/semantic_revision.py": "0bff8344b2c58828456956579dddc51ba679834e014f36dd9f13deb7f7667ce2",
     "worldgs/silhouette_fit.py": "5d127f886deb40d850b718124710a1c6f2a54207f374709a1932230de3a58bde",
@@ -169,6 +169,7 @@
     "worldgs3/unity_export.py": "16b6ee695d3c5b37f4607a31e61e5e6974d8e350925e8f2b1affe8e817eb322e",
     "worldgs3/WorldGSCameraImport.cs": "3c807e0de34f67e8c17797e6c16f780a810ebbc27a66a8b8afa53f68f4424e34",
     "worldgs3/WorldGSCameraIntrinsics.cs": "293f17237f2df2f839c405fe3b22b4da524bbb15a666f172b2f466998d225e2c",
-    "tests/test_camera_shortfall.py": "137f2c25bcf27ec67955c962b35437b81fad26faacc316f8c234fce5aa51e47b"
+    "tests/test_camera_shortfall.py": "137f2c25bcf27ec67955c962b35437b81fad26faacc316f8c234fce5aa51e47b",
+    "tests/test_immutable_resume.py": "1785389062f062766dfda123ae55c9d6c590c530472fa69bf8c7f960cc3ab3dd"
   }
 }
