@@ -1,0 +1,20 @@
+{
+  "torch": "2.7.1+cu128",
+  "numpy": "1.26.4",
+  "Pillow": "12.3.0",
+  "scipy": "1.15.3",
+  "trimesh": "4.12.2",
+  "transformers": "5.20.2",
+  "diffusers": null,
+  "gsplat": "1.6.0",
+  "python-fcl": "0.7.0.11",
+  "vhacdx": "0.0.10",
+  "embreex": "4.4.0",
+  "rtree": "1.4.1",
+  "accelerate": "1.15.0",
+  "safetensors": "0.8.0",
+  "huggingface-hub": "2.4.0",
+  "omegaconf": "2.4.0",
+  "timm": "0.6.7",
+  "einops": "0.8.2"
+}

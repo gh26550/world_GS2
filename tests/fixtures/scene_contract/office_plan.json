@@ -1,0 +1,312 @@
+{
+  "style": "Scandinavian minimalist, pale oak, light gray, white walls, soft daylight",
+  "room": {
+    "size": [6.0, 3.0, 6.0],
+    "floor": "carpet",
+    "walls": "plaster",
+    "ceiling": "plaster"
+  },
+  "objects": [
+    {
+      "id": "desk_00",
+      "label": "desk",
+      "source_detection_id": "det_91d394468d588599",
+      "description": "Light wood desk with tapered legs, positioned against the far wall under the window.",
+      "support": "floor",
+      "size": {
+        "width": 1.6,
+        "height": 0.75,
+        "depth": 0.8
+      },
+      "size_locked": false,
+      "x": 3.0,
+      "z": 5.5,
+      "yaw": 0
+    },
+    {
+      "id": "chair_00",
+      "label": "chair",
+      "source_detection_id": "det_8a410f427d253616",
+      "description": "Gray mesh-back ergonomic office chair with black casters and armrests, angled slightly left.",
+      "support": "floor",
+      "size": {
+        "width": 0.6,
+        "height": 1.0,
+        "depth": 0.65
+      },
+      "size_locked": false,
+      "x": 2.8,
+      "z": 4.8,
+      "yaw": 0.2
+    },
+    {
+      "id": "bookcase_00",
+      "label": "bookcase",
+      "source_detection_id": "det_e985d49bc606521f",
+      "description": "Light wood low bookcase with three open shelves, holding books and papers.",
+      "support": "floor",
+      "size": {
+        "width": 1.0,
+        "height": 0.9,
+        "depth": 0.35
+      },
+      "size_locked": false,
+      "x": 0.5,
+      "z": 5.2,
+      "yaw": 0
+    },
+    {
+      "id": "lamp_00",
+      "label": "lamp",
+      "source_detection_id": "det_17ed947d784cbbd1",
+      "description": "Beige adjustable desk lamp mounted on the left side of the bookcase.",
+      "support": "bookcase_00",
+      "size": {
+        "width": 0.2,
+        "height": 0.6,
+        "depth": 0.2
+      },
+      "size_locked": false,
+      "x": 0.6,
+      "z": 5.0,
+      "yaw": 0,
+      "mount_bottom_height": 0.9
+    },
+    {
+      "id": "lamp_01",
+      "label": "lamp",
+      "source_detection_id": "det_9b4b436999e49e2a",
+      "description": "Dark gray adjustable desk lamp mounted on the right side of the desk.",
+      "support": "desk_00",
+      "size": {
+        "width": 0.2,
+        "height": 0.6,
+        "depth": 0.2
+      },
+      "size_locked": false,
+      "x": 3.2,
+      "z": 5.3,
+      "yaw": 0,
+      "mount_bottom_height": 0.75
+    },
+    {
+      "id": "plant_00",
+      "label": "plant",
+      "source_detection_id": "det_0b2bd206744bccd0",
+      "description": "Tall potted plant with broad green leaves, standing on a small round wooden side table.",
+      "support": "floor",
+      "size": {
+        "width": 0.4,
+        "height": 1.2,
+        "depth": 0.4
+      },
+      "size_locked": false,
+      "x": 1.8,
+      "z": 5.0,
+      "yaw": 0
+    },
+    {
+      "id": "pot_00",
+      "label": "pot",
+      "source_detection_id": "det_53c6a08cebfa0ec2",
+      "description": "Simple white cylindrical pot holding the plant.",
+      "support": "floor",
+      "size": {
+        "width": 0.3,
+        "height": 0.3,
+        "depth": 0.3
+      },
+      "size_locked": false,
+      "x": 1.85,
+      "z": 5.05,
+      "yaw": 0
+    },
+    {
+      "id": "plant_stand_00",
+      "label": "plant stand",
+      "source_detection_id": "det_c853faac1c00d1cb",
+      "description": "Small round wooden side table supporting the plant pot.",
+      "support": "floor",
+      "size": {
+        "width": 0.5,
+        "height": 0.4,
+        "depth": 0.5
+      },
+      "size_locked": false,
+      "x": 1.8,
+      "z": 4.9,
+      "yaw": 0
+    },
+    {
+      "id": "books_00",
+      "label": "book group",
+      "source_detection_id": "det_7f417d7e1fc3de7c",
+      "description": "Stack of books with colorful spines on the middle shelf of the bookcase.",
+      "support": "bookcase_00",
+      "size": {
+        "width": 0.2,
+        "height": 0.03,
+        "depth": 0.28
+      },
+      "size_locked": false,
+      "x": 0.6,
+      "z": 5.1,
+      "yaw": 0,
+      "mount_bottom_height": 0.45
+    },
+    {
+      "id": "books_01",
+      "label": "book group",
+      "source_detection_id": "det_173bf10a0d69e747",
+      "description": "Stack of books with colorful spines on the top shelf of the bookcase.",
+      "support": "bookcase_00",
+      "size": {
+        "width": 0.2,
+        "height": 0.03,
+        "depth": 0.28
+      },
+      "size_locked": false,
+      "x": 0.6,
+      "z": 5.2,
+      "yaw": 0,
+      "mount_bottom_height": 0.75
+    },
+    {
+      "id": "books_02",
+      "label": "book group",
+      "source_detection_id": "det_7b9978aac048803f",
+      "description": "Stack of books with colorful spines on the bottom shelf of the bookcase.",
+      "support": "bookcase_00",
+      "size": {
+        "width": 0.2,
+        "height": 0.03,
+        "depth": 0.28
+      },
+      "size_locked": false,
+      "x": 0.6,
+      "z": 5.3,
+      "yaw": 0,
+      "mount_bottom_height": 0.15
+    },
+    {
+      "id": "books_03",
+      "label": "book group",
+      "source_detection_id": "det_f647a204735f1f21",
+      "description": "Stack of books with colorful spines on the left side of the middle shelf.",
+      "support": "bookcase_00",
+      "size": {
+        "width": 0.2,
+        "height": 0.03,
+        "depth": 0.28
+      },
+      "size_locked": false,
+      "x": 0.4,
+      "z": 5.1,
+      "yaw": 0,
+      "mount_bottom_height": 0.45
+    },
+    {
+      "id": "books_04",
+      "label": "book group",
+      "source_detection_id": "det_955f4a72db6df251",
+      "description": "Stack of books with colorful spines on the left side of the top shelf.",
+      "support": "bookcase_00",
+      "size": {
+        "width": 0.2,
+        "height": 0.03,
+        "depth": 0.28
+      },
+      "size_locked": false,
+      "x": 0.4,
+      "z": 5.2,
+      "yaw": 0,
+      "mount_bottom_height": 0.75
+    },
+    {
+      "id": "radiator_00",
+      "label": "radiator",
+      "source_detection_id": "det_6d40da6706938ddb",
+      "description": "White radiator mounted below the window on the far wall.",
+      "support": "floor",
+      "size": {
+        "width": 0.8,
+        "height": 0.6,
+        "depth": 0.1
+      },
+      "size_locked": false,
+      "x": 3.4,
+      "z": 5.5,
+      "yaw": 0
+    }
+  ],
+  "requirements": [
+    {
+      "id": "r0",
+      "text": "one writing desk",
+      "object_ids": [
+        "desk_00"
+      ],
+      "kind": "object"
+    },
+    {
+      "id": "r1",
+      "text": "one ergonomic office chair",
+      "object_ids": [
+        "chair_00"
+      ],
+      "kind": "object"
+    },
+    {
+      "id": "r2",
+      "text": "one low bookcase containing books",
+      "object_ids": [
+        "bookcase_00"
+      ],
+      "kind": "object"
+    },
+    {
+      "id": "r3",
+      "text": "one floor lamp",
+      "object_ids": [
+        "lamp_00"
+      ],
+      "kind": "object"
+    },
+    {
+      "id": "r4",
+      "text": "one potted plant",
+      "object_ids": [
+        "plant_00"
+      ],
+      "kind": "object"
+    },
+    {
+      "id": "r5",
+      "text": "one large window",
+      "object_ids": [],
+      "kind": "architecture",
+      "source": "image_observation"
+    }
+  ],
+  "relations": [],
+  "lighting": {
+    "description": "soft natural daylight from window",
+    "power": 1000,
+    "color": [
+      0.9,
+      0.95,
+      1.0
+    ]
+  },
+  "assumptions": [
+    "Room size is 6.0m x 3.0m x 6.0m as requested.",
+    "Flooring is light gray carpet.",
+    "Walls are white painted plaster.",
+    "Furniture is pale wood (oak/birch).",
+    "Two lamps are visible: one on bookcase, one on desk.",
+    "Plant sits on a small round wooden side table.",
+    "Books are arranged on three shelves of the bookcase.",
+    "Radiator is located under the window on the far wall."
+  ],
+  "unsupported": []
+}

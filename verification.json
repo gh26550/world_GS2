@@ -1,0 +1,20 @@
+{
+  "repository": "gh26550/world_GS2",
+  "date": "2026-12-17",
+  "fresh_git_history": true,
+  "cpu_tests": 217,
+  "passed": 217,
+  "export_hash_verified": true,
+  "launch_command_verified": true,
+  "excluded_python_modules": 26,
+  "model_weights_included": false,
+  "credentials_included": false,
+  "ply_included": false,
+  "new_generation_executed": false,
+  "distribution_changes": [
+    "Current entrypoints and required dependency closure only",
+    "Old change reports and old repository history excluded",
+    "Tests load workflow from backends/workflows to leave runtime symlink available",
+    "local_environment linux_export_root points to /home/dpc7/world_GS2"
+  ]
+}

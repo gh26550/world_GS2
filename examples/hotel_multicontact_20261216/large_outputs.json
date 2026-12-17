@@ -1,0 +1,8 @@
+{
+  "scene_unity.ply": {
+    "bytes": 99201531,
+    "sha256": "d309b1af85cd562e685990c24585c2f012d55868fee245f00a46b1a0ec02ddec",
+    "included": false,
+    "regenerate": "python -m worldgs3.unity_export <completed-run-folder>"
+  }
+}

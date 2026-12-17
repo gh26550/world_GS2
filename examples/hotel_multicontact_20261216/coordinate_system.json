@@ -1,0 +1,28 @@
+{
+  "version": "unity_y_up_v1",
+  "source": "scene.ply: X right, Y down, Z forward; camera OpenCV",
+  "unity": "scene_unity.ply: X unchanged, Y negated, Z unchanged; camera local X right, Y up, Z forward",
+  "world_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_rotation": "C @ source_rotation @ C",
+  "gaussian_quaternion_wxyz": "[w,-x,y,-z]",
+  "normals": "C @ normal",
+  "spherical_harmonics": "negative-m real SH terms reflected",
+  "model_transform": "identity position, identity rotation, unit scale; also identity parent transforms",
+  "unity_runtime_tested": false
+}

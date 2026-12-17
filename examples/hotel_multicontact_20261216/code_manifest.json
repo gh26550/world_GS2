@@ -1,0 +1,11 @@
+{
+  "worldgs3/unity_export.py": "16b6ee695d3c5b37f4607a31e61e5e6974d8e350925e8f2b1affe8e817eb322e",
+  "worldgs3/WorldGSCameraImport.cs": "3c807e0de34f67e8c17797e6c16f780a810ebbc27a66a8b8afa53f68f4424e34",
+  "worldgs3/WorldGSCameraIntrinsics.cs": "293f17237f2df2f839c405fe3b22b4da524bbb15a666f172b2f466998d225e2c",
+  "worldgs3/train.py": "077c6f33973ffd782ce310380b0847e1b105d4baa7bd036116b726711242ca52",
+  "worldgs3/train_surface_v2.py": "b2b4e9dd5464581422939f5a522ce9db3e15aac7f70cae7bff855ddc26a526d8",
+  "worldgs3/camera_review_template.html": "066e8418ded53850cb94a63ffa5034191d71545080197d40f1afb8a7b9197f6a",
+  "worldgs3/end_to_end.py": "f961e1b6bc619276fe05b63446d543561327456e5a46f4f7ec4ca5005b193776",
+  "worldgs3/smoke.py": "4dc492b733d123009bff9c52d59bf0b0a32a651a9087ad4d2589ddaaffbcddb1",
+  "tests/test_unity_coordinates.py": "9eca88b145d23942e166006ac7ec9925fc2f188ed9b009daf60d8b18e93a89a8"
+}

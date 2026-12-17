@@ -1,0 +1,23 @@
+{
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "environments": {
+    "models": {
+      "python": "Python 3.10.21",
+      "packages": 302
+    },
+    "sam3": {
+      "python": "Python 3.12.14",
+      "packages": 201
+    },
+    "sam3d": {
+      "python": "Python 3.11.0",
+      "packages": 441
+    },
+    "comfy": {
+      "python": "Python 3.12.14",
+      "packages": 127
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB",
+  "cuda": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:21:03_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0\n"
+}

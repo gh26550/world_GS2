@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "vertices": 400000,
+  "cameras": 200,
+  "max_projection_error_pixels": 2.0736479200422764e-10,
+  "exact_ply_conversion": true,
+  "unity_runtime_tested": false,
+  "tests_passed": 217
+}

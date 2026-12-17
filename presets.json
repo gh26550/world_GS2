@@ -1,0 +1,20 @@
+{
+  "prompts": {
+    "office": "Create one photorealistic Scandinavian home office with one writing desk, one ergonomic office chair, one low bookcase containing books, one floor lamp, one potted plant, and one large window. Light gray carpet flooring, white painted walls, pale wood furniture and soft daylight. A wide-angle doorway photograph showing most of the room except behind the camera.",
+    "dining": "Create one photorealistic contemporary dining room with one rectangular dining table, exactly four separate dining chairs around it, one low sideboard, one pendant light above the table, and one large window. Light ceramic tile flooring, muted teal painted walls and dark wood furniture. A wide-angle doorway photograph showing most of the room except behind the camera.",
+    "japanese": "Create one photorealistic Japanese-style sitting room with tatami mat flooring, one low rectangular wooden table, exactly two separate zabuton floor cushions, one low wooden cabinet, and one shoji window with a wooden lattice. Warm cream walls, restrained natural materials and diffuse daylight. No bed and no sofa. A wide-angle doorway photograph showing most of the room except behind the camera."
+  },
+  "settings": {
+    "seed": 22031,
+    "size": 512,
+    "teachers": 200,
+    "camera_budget": 480,
+    "steps": 4000,
+    "max_points": 400000,
+    "spacing": 0.015,
+    "sigma_factor": 0.65,
+    "opacity": 0.95,
+    "heldout_views": 12,
+    "timeout_seconds_per_case": 10800
+  }
+}

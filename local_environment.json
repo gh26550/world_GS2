@@ -1,0 +1,14 @@
+{
+  "model_python": "/home/dpc7/.venvs/world-gs2-models/bin/python",
+  "backend_root": "/home/dpc7/world 3DGS_3/backends/runtime",
+  "depth_source": "/home/dpc7/world 3DGS_3/backends/Depth-Anything-3",
+  "sam3_python": "/home/dpc7/miniforge/envs/worldmesh-sam3/bin/python",
+  "sam3d_python": "/home/dpc7/miniforge/envs/worldmesh-sam3d-objects/bin/python",
+  "comfy_python": "/home/dpc7/miniforge/envs/worldmesh-comfy/bin/python",
+  "blender": "/home/dpc7/software/blender-5.1.2-linux-x64/blender",
+  "placement_method": "research_v1",
+  "placement_seconds": 90.0,
+  "offline_models": true,
+  "wsl_distribution": "Ubuntu-22.04",
+  "linux_export_root": "/home/dpc7/world_GS2"
+}

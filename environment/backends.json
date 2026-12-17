@@ -1,0 +1,21 @@
+{
+  "sam3": {
+    "origin": null,
+    "commit": null,
+    "dirty": false
+  },
+  "sam-3d-objects": {
+    "origin": null,
+    "commit": null,
+    "dirty": false
+  },
+  "comfyui": {
+    "origin": null,
+    "commit": null,
+    "dirty": false
+  },
+  "Depth-Anything-3": {
+    "origin": "https://github.com/ByteDance-Seed/Depth-Anything-3.git",
+    "commit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4"
+  }
+}
