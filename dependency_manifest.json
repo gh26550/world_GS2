@@ -221,7 +221,9 @@
     "tests.test_immutable_resume": "immutable snapshot resume regression tests",
     "worldgs.room_enclosure": "visible-point containment for room boundary candidates",
     "tests.test_room_enclosure": "boundary and opening evidence regression tests",
-    "tests.test_room_projection_regression": "known synthetic layout reprojection with depth constraints"
+    "tests.test_room_projection_regression": "known synthetic layout reprojection with depth constraints",
+    "worldgs.image_plan_stage": "phase-aware validation for uncertain image layout priors",
+    "tests.test_image_plan_stage": "initial-prior and final-placement validation regression tests"
   },
   "excluded_modules": [
     "run_regeneration_20261211",

@@ -384,8 +384,12 @@ def plan_with_llm(prompt, output, room_size=None, model_id=None, visual_observat
                 if support_evidence is not None:
                     from .support_evidence import fit_inferred_priors
                     fit_inferred_priors(plan)
-                plan=repair_layout(plan)
-                validation = validate_plan(plan)
+                if visible_inventory is not None:
+                    from .image_plan_stage import mark_image_plan
+                    validation=mark_image_plan(plan)
+                else:
+                    plan=repair_layout(plan)
+                    validation=validate_plan(plan)
                 try:
                     audit_raw = ask([dict(role='system',content='Audit scene JSON against the ORIGINAL user prompt. Return ONLY {"missing":[],"contradictions":[]}. Check requested object counts and all spatial, appearance and lighting requirements. Objects requested ON a table or shelf MUST have support set to that object ID, not floor; next_to alone does not satisfy on. Do not treat planner assumptions as user requests. Report actual omissions only. An ID already present in scene.objects is NOT a missing object. The scene requirements and assumptions are planner output, NOT additional user requests. For each omission cite the exact phrase in the original prompt that requires it. If an existing object has incorrect appearance, report it under contradictions rather than missing.'),
                                      dict(role='user',content=json.dumps(dict(original_prompt=prompt,scene=plan),ensure_ascii=False))],900)

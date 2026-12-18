@@ -1,0 +1,7 @@
+{
+  "tests": 235,
+  "passed": true,
+  "scope": "schema and provenance before image reprojection; actual mesh checks after fitting",
+  "initial_geometry_not_repositioned_by_schema_validation": true,
+  "strict_nonimage_checks_preserved": true
+}

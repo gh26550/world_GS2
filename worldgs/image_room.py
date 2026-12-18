@@ -197,7 +197,8 @@ def plan_front(prompt, image, output, room_size, model_id):
             plan['assumptions'].append('No front detection for '+obj['id']+'; seek evidence in inferred full-room views.')
     if not any(o['evidence']=='front' for o in plan['objects']):
         raise ValueError('No planned object could be grounded in the actual front image')
-    plan=repair_layout(plan)
+    from .image_plan_stage import mark_image_plan
+    mark_image_plan(plan)
     plan.update(visual_planner=model_id,visual_observation=observation,source_grounding_version=12,visible_inventory=confirmed,inventory_discrepancies=discrepancies,grouped_image_parts=grounded.get('grouped_parts',[]),parented_image_detections=grounded.get('parented_detections',[]),architecture_inventory=grounded.get('architecture_items',[]),visible_inventory_unresolved=grounded['unresolved'],
                 geometry_source='whole_room_image_observation_and_metric_plan',semantic_completeness_guaranteed=False)
     return plan
@@ -326,7 +327,8 @@ def prepare_image_room(prompt, folder, size, seed, room_size=None, model_id=None
     plan_path = planning/'image_room_plan.json'
     if plan_path.exists() and json.loads(plan_path.read_text()).get('source_grounding_version')==12:
         plan = json.loads(plan_path.read_text())
-        validate_plan(plan)
+        from .image_plan_stage import mark_image_plan
+        mark_image_plan(plan)
     else:
         plan = plan_front(prompt,image,planning,room_size,model_id)
         plan_path.write_text(json.dumps(plan,indent=2),encoding='utf-8')
@@ -358,7 +360,8 @@ def prepare_image_room(prompt, folder, size, seed, room_size=None, model_id=None
         plan['objects'] = [o for o in plan['objects'] if o['id'] not in excluded]
         plan['requirements'] = [r for r in plan['requirements']
                                 if not excluded.intersection(r['object_ids'])]
-        validate_plan(plan)
+        from .image_plan_stage import validate_image_plan
+        validate_image_plan(plan)
         print('Excluded redundant inferred objects: '+', '.join(sorted(excluded)),flush=True)
     inferred = [o for o in plan['objects'] if o['evidence']=='inferred']
     mapping_file = planning/'completion_grounding.json'

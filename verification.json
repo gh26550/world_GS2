@@ -2,8 +2,8 @@
   "repository": "gh26550/world_GS2",
   "date": "2026-12-18",
   "fresh_git_history": true,
-  "cpu_tests": 231,
-  "passed": 231,
+  "cpu_tests": 235,
+  "passed": 235,
   "export_hash_verified": true,
   "launch_command_verified": true,
   "excluded_python_modules": 26,
@@ -21,5 +21,6 @@
   "immutable_resume_verified": true,
   "room_enclosure_v3_verified": true,
   "room_layout_cases": 2,
-  "gs_retrained_for_room_fix": false
+  "gs_retrained_for_room_fix": false,
+  "image_plan_stage_verified": true
 }

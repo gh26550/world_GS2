@@ -183,7 +183,7 @@ def assemble(plan,folder,*,front_fit=False):
         normalized.append(mesh)
     # A reconstructed bed/table can have a very different depth from the text
     # prior. Do not reject/pack its AABB before fitting the observed image.
-    if not (front_fit and ((folder/'generic_silhouette_fit.json').exists() or plan.get('joint_room_calibration',{}).get('active'))):
+    if not front_fit:
         plan=repair_layout(plan)
         validate_plan(plan)
     if front_fit:
@@ -192,6 +192,7 @@ def assemble(plan,folder,*,front_fit=False):
         # evaluation must use the identical support plane after pose fitting.
         resolve_supports(plan)
         fit_front(plan,normalized,folder)
+        plan['image_layout_stage']='mesh_reprojection_complete'
         resolve_supports(plan)
         if plan.get('joint_room_calibration',{}).get('active'):
             w,h,l=plan['room']['size'];room.update(min=[-w/2,-h/2,-l/2],max=[w/2,h/2,l/2])
@@ -505,7 +506,10 @@ def generate_learned_scene(prompt,output,size,views,seed,room_size=None,resume=F
         if plan_file.exists():
             plan=normalize_size_locks(json.loads(plan_file.read_text()),prompt)
             plan_file.write_text(json.dumps(plan,indent=2,ensure_ascii=False),encoding='utf-8')
-            validate_plan(plan)
+            if image_room:
+                from .image_plan_stage import validate_image_plan
+                validate_image_plan(plan)
+            else:validate_plan(plan)
         else:
             options=dict(model_id=planner_model) if planner_model else {}
             plan=plan_with_llm(prompt,folder/'planning',room_size,**options)
