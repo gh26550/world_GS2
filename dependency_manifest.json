@@ -218,7 +218,10 @@
     "worldgs3.train_surface_v2": "referenced by worldgs3.train",
     "worldgs3.unity_export": "current entry point or regression test",
     "tests.test_camera_shortfall": "camera quota exhaustion regression tests",
-    "tests.test_immutable_resume": "immutable snapshot resume regression tests"
+    "tests.test_immutable_resume": "immutable snapshot resume regression tests",
+    "worldgs.room_enclosure": "visible-point containment for room boundary candidates",
+    "tests.test_room_enclosure": "boundary and opening evidence regression tests",
+    "tests.test_room_projection_regression": "known synthetic layout reprojection with depth constraints"
   },
   "excluded_modules": [
     "run_regeneration_20261211",

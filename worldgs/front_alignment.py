@@ -126,7 +126,7 @@ def _fit_front(plan, meshes, folder, *, max_nfev=180):
         ids=np.linspace(0,len(vertices)-1,min(1800,len(vertices))).astype(int)
         samples.append(vertices[ids])
     geometry=np.load(folder/'front_pointmap.npz') if (folder/'front_pointmap.npz').exists() else None
-    fov=75.;floor=None;depths=[None]*len(observed)
+    fov=75.;floor=None;depths=[None]*len(observed);depth_log_sigmas=[None]*len(observed)
     if geometry is not None:
         normalized=geometry['intrinsics']
         fov=float(np.rad2deg(2*np.arctan(.5/normalized[0,0])))
@@ -135,7 +135,13 @@ def _fit_front(plan, meshes, folder, *, max_nfev=180):
         if floor:
             for j,mask in enumerate(masks):
                 d=geometry['depth'][mask&valid]
-                if len(d)>30:depths[j]=float(np.median(d)/floor['distance']*1.3)
+                if len(d)>30:
+                    d=d[np.isfinite(d)&(d>0)]
+                    if len(d)>30:
+                        depths[j]=float(np.median(d)/floor['distance']*1.3)
+                        logs=np.log(d);mad=1.4826*float(np.median(abs(logs-np.median(logs))))
+                        depth_log_sigmas[j]=max(.15,mad)
+
     fov=float(np.clip(fov,38,100))
     pitch=float(np.clip(floor['pitch'] if floor else 0.,-.25,.25))
     initial=[fov,h/2-1.3,-l/2+.35,pitch]
@@ -209,7 +215,12 @@ def _fit_front(plan, meshes, folder, *, max_nfev=180):
             residuals.append(values[6+j*4]*.12)
             residuals.append(values[7+j*4]*.15)
             if depths[j] is not None:
-                residuals.append((np.quantile(z,.25)-depths[j])*.25)
+                # Robust region depth, same camera gauge as the floor evidence.
+                # Compare like statistics (median to median), not a mesh front
+                # quantile to an image-region median.
+                camera_height=max(.05,h/2-values[1])
+                expected=depths[j]*camera_height/1.3
+                residuals.append(np.log(max(float(np.median(z)),.05)/max(expected,.05))*.5/depth_log_sigmas[j])
         if joint:
             from .room_calibration import geometric_residuals
             residuals.extend(geometric_residuals(calibration,np.array([w,h,l]),K,pose))
@@ -313,7 +324,7 @@ def _fit_front(plan, meshes, folder, *, max_nfev=180):
         rows.append(dict(id=obj['id'],source_box=targets[j].tolist(),before_box=oldbox.tolist(),after_box=box.tolist(),
                          before_iou=box_iou(oldbox,targets[j]),after_iou=box_iou(box,targets[j])))
     report=dict(silhouette_refinement=silhouette_refinement,yaw_multistart=yaw_trials,method='robust front reprojection with optional MoGe camera/depth/floor priors',
-        reference='source segmentation, not independent 3D ground truth',floor=floor,
+        reference='source segmentation, not independent 3D ground truth',floor=floor,depth_consistency='camera-height-gauge robust log median depth v1',
         objective_before=float(before),objective_after=after_objective,
         optimized_fov=float(values[0]),camera_to_world=pose.tolist(),objects=rows,
         mean_box_iou_before=float(np.mean([r['before_iou'] for r in rows])),

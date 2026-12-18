@@ -1,0 +1,394 @@
+{
+  "tests": 231,
+  "gs_retrained": false,
+  "cases": {
+    "failed_image": {
+      "room": [
+        6.0,
+        2.69868505789642,
+        6.391512372830733
+      ],
+      "old_mean_iou": 0.01847110895957571,
+      "new_mean_iou": 0.4313472655307067,
+      "old_objects": [
+        {
+          "id": "bed_00",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        },
+        {
+          "id": "nightstand_00",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        },
+        {
+          "id": "nightstand_01",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        },
+        {
+          "id": "desk_00",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        },
+        {
+          "id": "desk_01",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        },
+        {
+          "id": "armchair_00",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        },
+        {
+          "id": "armchair_01",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        },
+        {
+          "id": "rug_00",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        },
+        {
+          "id": "curtains_00",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        },
+        {
+          "id": "curtains_01",
+          "silhouette_iou": 0.09890256512892358,
+          "target_recall": 0.43747694577646623,
+          "predicted_precision": 0.11331282364855827
+        },
+        {
+          "id": "curtains_02",
+          "silhouette_iou": 0.12540230151195905,
+          "target_recall": 0.8560139086454875,
+          "predicted_precision": 0.12810445148777141
+        },
+        {
+          "id": "lamp_00",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        },
+        {
+          "id": "lamp_01",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        },
+        {
+          "id": "lamp_02",
+          "silhouette_iou": 0.07123287671232877,
+          "target_recall": 0.2222222222222222,
+          "predicted_precision": 0.0948905109489051
+        },
+        {
+          "id": "headboard_00",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        },
+        {
+          "id": "headboard_01",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        }
+      ],
+      "new_objects": [
+        {
+          "id": "bed_00",
+          "silhouette_iou": 0.39948221521837013,
+          "target_recall": 0.978944464876793,
+          "predicted_precision": 0.40294440449608293
+        },
+        {
+          "id": "nightstand_00",
+          "silhouette_iou": 0.07582697201017811,
+          "target_recall": 0.07594291539245668,
+          "predicted_precision": 0.9802631578947368
+        },
+        {
+          "id": "nightstand_01",
+          "silhouette_iou": 0.6730158730158731,
+          "target_recall": 0.8514056224899599,
+          "predicted_precision": 0.762589928057554
+        },
+        {
+          "id": "desk_00",
+          "silhouette_iou": 0.1411095305832148,
+          "target_recall": 0.27787114845938377,
+          "predicted_precision": 0.22282120395327942
+        },
+        {
+          "id": "desk_01",
+          "silhouette_iou": 0.6343601607208085,
+          "target_recall": 0.8437246963562753,
+          "predicted_precision": 0.7188189845474614
+        },
+        {
+          "id": "armchair_00",
+          "silhouette_iou": 0.7430432208407342,
+          "target_recall": 0.7694665849172287,
+          "predicted_precision": 0.9558263518659559
+        },
+        {
+          "id": "armchair_01",
+          "silhouette_iou": 0.4976331360946746,
+          "target_recall": 0.5262828535669587,
+          "predicted_precision": 0.9013933547695605
+        },
+        {
+          "id": "rug_00",
+          "silhouette_iou": 0.22772756617172368,
+          "target_recall": 0.31421890658055895,
+          "predicted_precision": 0.4527514840365795
+        },
+        {
+          "id": "curtains_00",
+          "silhouette_iou": 0.9518072289156626,
+          "target_recall": 0.9802006335797254,
+          "predicted_precision": 0.9704652378463147
+        },
+        {
+          "id": "curtains_01",
+          "silhouette_iou": 0.7741976811222856,
+          "target_recall": 0.8916267060125415,
+          "predicted_precision": 0.854617451562721
+        },
+        {
+          "id": "curtains_02",
+          "silhouette_iou": 0.6634040239260468,
+          "target_recall": 0.7712976134028766,
+          "predicted_precision": 0.8258588593670672
+        },
+        {
+          "id": "lamp_00",
+          "silhouette_iou": 0.7462365591397849,
+          "target_recall": 0.8281622911694511,
+          "predicted_precision": 0.8829516539440203
+        },
+        {
+          "id": "lamp_01",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        },
+        {
+          "id": "lamp_02",
+          "silhouette_iou": 0.3138586956521739,
+          "target_recall": 0.39487179487179486,
+          "predicted_precision": 0.6047120418848168
+        },
+        {
+          "id": "headboard_00",
+          "silhouette_iou": 0.059853385079775764,
+          "target_recall": 0.15877373598718827,
+          "predicted_precision": 0.08764839605961101
+        },
+        {
+          "id": "headboard_01",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        }
+      ],
+      "seconds": 552.8319161370018,
+      "source_image_unchanged": true,
+      "mode": "cached raw object meshes; full production assembly, no RGB generation or GS retraining",
+      "production_code_sha256": {
+        "worldgs/room_calibration.py": "80bd607cc42e6524b4a0a53dd205414ed767420d3da7629e36a35117abce9e92",
+        "worldgs/room_enclosure.py": "a86ea6e6c5eb481cc3452fe52af0f3e3b4eea87bbce6a06dcf18f352792af7fa",
+        "worldgs/front_alignment.py": "765b06bd3070b4e258190cdeccdda1c7da5d30b4903f67c63b94da3d9b3ec62d"
+      },
+      "old_room": [
+        6.0,
+        1.98331836474523,
+        0.9768954454154211
+      ]
+    },
+    "previous_image": {
+      "room": [
+        3.657117705061535,
+        2.688263876161222,
+        6.998478990670497
+      ],
+      "old_mean_iou": 0.43915897004660737,
+      "new_mean_iou": 0.458190287792821,
+      "old_objects": [
+        {
+          "id": "bed_00",
+          "silhouette_iou": 0.38980203082767184,
+          "target_recall": 0.8158605575658733,
+          "predicted_precision": 0.4274042825866396
+        },
+        {
+          "id": "nightstand_01",
+          "silhouette_iou": 0.3586761229314421,
+          "target_recall": 1.0,
+          "predicted_precision": 0.3586761229314421
+        },
+        {
+          "id": "nightstand_02",
+          "silhouette_iou": 0.11627906976744186,
+          "target_recall": 0.14285714285714285,
+          "predicted_precision": 0.38461538461538464
+        },
+        {
+          "id": "lamp_01",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        },
+        {
+          "id": "lamp_02",
+          "silhouette_iou": 0.26176470588235295,
+          "target_recall": 0.3016949152542373,
+          "predicted_precision": 0.664179104477612
+        },
+        {
+          "id": "armchair_01",
+          "silhouette_iou": 0.7408498106857383,
+          "target_recall": 0.9082001031459516,
+          "predicted_precision": 0.800818553888131
+        },
+        {
+          "id": "desk_00",
+          "silhouette_iou": 0.23680336487907466,
+          "target_recall": 0.37950792045837545,
+          "predicted_precision": 0.3864104323953329
+        },
+        {
+          "id": "lamp_03",
+          "silhouette_iou": 0.04802631578947368,
+          "target_recall": 0.20334261838440112,
+          "predicted_precision": 0.05915721231766612
+        },
+        {
+          "id": "picture_frame_00",
+          "silhouette_iou": 0.5789473684210527,
+          "target_recall": 0.5789473684210527,
+          "predicted_precision": 1.0
+        },
+        {
+          "id": "curtains_01",
+          "silhouette_iou": 0.701067615658363,
+          "target_recall": 0.7967921896792189,
+          "predicted_precision": 0.8537059175134489
+        },
+        {
+          "id": "curtains_02",
+          "silhouette_iou": 0.925953488372093,
+          "target_recall": 0.9924227318045863,
+          "predicted_precision": 0.9325463743676222
+        },
+        {
+          "id": "curtains_03",
+          "silhouette_iou": 0.911737747344584,
+          "target_recall": 0.9753705946818942,
+          "predicted_precision": 0.9332229580573952
+        }
+      ],
+      "new_objects": [
+        {
+          "id": "bed_00",
+          "silhouette_iou": 0.39117992525360384,
+          "target_recall": 0.9335405942612507,
+          "predicted_precision": 0.402385712088926
+        },
+        {
+          "id": "nightstand_01",
+          "silhouette_iou": 0.4922198148512901,
+          "target_recall": 0.6588452412338518,
+          "predicted_precision": 0.6605868358445678
+        },
+        {
+          "id": "nightstand_02",
+          "silhouette_iou": 0.38080495356037153,
+          "target_recall": 0.7028571428571428,
+          "predicted_precision": 0.45387453874538747
+        },
+        {
+          "id": "lamp_01",
+          "silhouette_iou": 0.0,
+          "target_recall": 0.0,
+          "predicted_precision": 0.0
+        },
+        {
+          "id": "lamp_02",
+          "silhouette_iou": 0.2642857142857143,
+          "target_recall": 0.29265536723163843,
+          "predicted_precision": 0.731638418079096
+        },
+        {
+          "id": "armchair_01",
+          "silhouette_iou": 0.7696969696969697,
+          "target_recall": 0.9169675090252708,
+          "predicted_precision": 0.8273615635179153
+        },
+        {
+          "id": "desk_00",
+          "silhouette_iou": 0.23632341110217217,
+          "target_recall": 0.39602291877317153,
+          "predicted_precision": 0.3694968553459119
+        },
+        {
+          "id": "lamp_03",
+          "silhouette_iou": 0.03004891684136967,
+          "target_recall": 0.11977715877437325,
+          "predicted_precision": 0.03856502242152467
+        },
+        {
+          "id": "picture_frame_00",
+          "silhouette_iou": 0.3812877263581489,
+          "target_recall": 0.5391180654338549,
+          "predicted_precision": 0.5656716417910448
+        },
+        {
+          "id": "curtains_01",
+          "silhouette_iou": 0.7041290007329587,
+          "target_recall": 0.8039051603905161,
+          "predicted_precision": 0.8501474926253687
+        },
+        {
+          "id": "curtains_02",
+          "silhouette_iou": 0.9296407185628742,
+          "target_recall": 0.9906281156530409,
+          "predicted_precision": 0.9378893713422692
+        },
+        {
+          "id": "curtains_03",
+          "silhouette_iou": 0.9186663022683793,
+          "target_recall": 0.9694295437503605,
+          "predicted_precision": 0.946073740500985
+        }
+      ],
+      "seconds": 209.68460026899993,
+      "source_image_unchanged": true,
+      "mode": "cached raw object meshes; full production assembly, no RGB generation or GS retraining",
+      "production_code_sha256": {
+        "worldgs/room_calibration.py": "80bd607cc42e6524b4a0a53dd205414ed767420d3da7629e36a35117abce9e92",
+        "worldgs/room_enclosure.py": "a86ea6e6c5eb481cc3452fe52af0f3e3b4eea87bbce6a06dcf18f352792af7fa",
+        "worldgs/front_alignment.py": "765b06bd3070b4e258190cdeccdda1c7da5d30b4903f67c63b94da3d9b3ec62d"
+      },
+      "old_room": [
+        3.6732007452227924,
+        2.760406158308552,
+        7.3395794774056204
+      ]
+    }
+  }
+}

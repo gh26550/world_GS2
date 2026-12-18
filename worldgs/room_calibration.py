@@ -32,7 +32,7 @@ def resize_room(plan,size):
 def prepare(plan,folder):
     from .front_alignment import estimate_floor,source_mask
     folder=Path(folder);path=folder/'front_pointmap.npz';old=np.array(plan['room']['size'],float)
-    report=dict(version=2,active=False,original_size=old.tolist(),semantic_gate=False,occupancy_regularizer=False,metric_gauge='camera height prior 1.3 scene units; not measured metric truth',unobserved_front_boundary='weak doorway offset prior; not observed geometry')
+    report=dict(version=3,active=False,original_size=old.tolist(),semantic_gate=False,occupancy_regularizer=False,metric_gauge='camera height prior 1.3 scene units; not measured metric truth',unobserved_front_boundary='weak doorway offset prior; not observed geometry')
     if not path.exists():return prior_only(plan,folder,report,'no_pointmap')
     data=np.load(path);points=np.asarray(data['points']);valid=(data['mask']>.5)&np.isfinite(points).all(-1);height,width=valid.shape;excluded=np.zeros_like(valid)
     for obj in plan['objects']:
@@ -46,13 +46,14 @@ def prepare(plan,folder):
             label=detection.get('label','').strip().lower();mask_path=folder/'planning'/detection.get('mask_path','')
             if label not in ('wall','ceiling','window','window frame','window sill','door frame') or not mask_path.is_file():continue
             mask=np.asarray(Image.open(mask_path).convert('L').resize((width,height),Image.Resampling.NEAREST))>127
+            if label not in ('wall','ceiling'):opening_mask|=mask&valid&~excluded
             mask=binary_erosion(mask,iterations=2)&valid&~excluded
             if label=='wall':masks.append(mask)
             elif label=='ceiling':ceiling_mask|=mask
             else:opening_mask|=mask
     planes=[]
     for mask in masks:
-        candidate=vertical_plane(leveled[mask],rng)
+        candidate=vertical_plane(leveled[mask&~opening_mask],rng)
         if candidate:planes.append(candidate)
     # Geometric evidence also works when object detection never requested walls.
     yy,_=np.indices(valid.shape);floor_distance=floor['distance'];floor_tolerance=max(.006,float(np.median(np.linalg.norm(points[valid],axis=1)))*.02)
@@ -74,6 +75,23 @@ def prepare(plan,folder):
         samples=p['points']@R.T*scale;intercept=float(np.median(samples[:,axis]));side=1 if intercept>0 else -1
         if axis==2 and side<0:continue
         fitted.append(dict(axis=axis,side=side,intercept=intercept,points_camera=(p['points']@rotation).tolist(),confidence=p['confidence'],noise=max(.025,p['noise']*scale),evidence_source=p.get('evidence_source','segmented_wall_plane')))
+    # Validate every boundary against independent image-visible depth, before
+    # any candidate changes room dimensions or the furniture fitting bounds.
+    from .room_enclosure import screen_planes
+    aligned=leveled@R.T*scale
+    witness_cloud=aligned[valid&~opening_mask]
+    witness_cloud=witness_cloud[::max(1,len(witness_cloud)//6000)]
+    regions={}
+    for obj in plan['objects']:
+        if obj.get('evidence')!='front':continue
+        region=source_mask(folder,obj,(width,height))&valid
+        points_for_region=aligned[region]
+        regions[obj['id']]=points_for_region[::max(1,len(points_for_region)//256)]
+    fitted,plane_audit=screen_planes(fitted,witness_cloud,regions)
+    report['enclosure_evidence']=dict(version=1,candidates=plane_audit,
+      rejected=sum(not row['passed'] for row in plane_audit),
+      policy='Reject boundaries contradicted by visible geometry; retain uncertain input dimensions, never shrink furniture to rescue a plane')
+    if not fitted:return prior_only(plan,folder,report,'no_enclosing_wall_plane',floor=floor)
     # Use the outer stable planes, avoiding a near doorway surface as back wall.
     selected=[]
     for axis,side in [(0,-1),(0,1),(2,1)]:

@@ -154,7 +154,7 @@ def create_local_proxy(prompt,output,size=512,views=16,seed=0,front_image=None,r
         from .scene_policy import resume_reference_snapshot
         from .image_room import image_digest
         expected=dict(prompt=prompt,size=size,views=views,seed=seed,room_size=list(room_size) if room_size else None,planner_model=planner_model,
-          mode='image-room',geometry_pipeline_version=18,reconstruction_policy='reference_first_v1',front_image_sha256=image_digest(front_image))
+          mode='image-room',geometry_pipeline_version=19,reconstruction_policy='reference_first_v1',front_image_sha256=image_digest(front_image))
         return resume_reference_snapshot(completed,expected,folder/'source_snapshot.json')
     generate_learned_scene(prompt,scaffold,size,views,seed,room_size,resume,planner_model,image_room=True,front_image=front_image)
     if os.environ.get('WORLDGS_RECONSTRUCTION_POLICY')=='reference_first_v1':

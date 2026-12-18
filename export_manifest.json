@@ -1,5 +1,5 @@
 {
-  "revision": "world_GS2_20261217_immutable_resume",
+  "revision": "world_GS2_20261218_visible_enclosure_v3",
   "core_files_sha256": {
     "config.py": "a02c4d2991c869afcd16ee5a4e3626aa9c0483e18887de8ad4be90515301d687",
     "download_models.py": "dc45df03fed45757185d1986d05ee2e87cd2b0573f4f81a5c9f1d88d9ccfcab3",
@@ -70,7 +70,7 @@
     "worldgs/entity_inventory.py": "2738a003aacd1bf7bdc6d5a7f391a2f1ef2f72340f19f3d0cb8b3721e040da99",
     "worldgs/expansion.py": "a249da7b0ed64023331767829c448d3495afd707313d99b9a6c96ad5c5aae42c",
     "worldgs/external_references.py": "95ceeddaf193182c0cddd7606b9dc72b2cca886db19312061093b31b732c9b0c",
-    "worldgs/front_alignment.py": "2d0c1fb6d1365f9219b2e11f1f29281970d275dea61b8cf9fce2c8cf797a7374",
+    "worldgs/front_alignment.py": "765b06bd3070b4e258190cdeccdda1c7da5d30b4903f67c63b94da3d9b3ec62d",
     "worldgs/geometry.py": "ded820b2f5d70546ad1deabe4468195456d75e3004864733960bca05e52cca4a",
     "worldgs/hole_repair.py": "5526908fa4bb3845dd43dfe42f6adfeb14a450e401339729c2e8992ff4bead8c",
     "worldgs/image_openings.py": "47435121a681e88047d3e3878a1c2a66cb688067a41f7500365275975326a5bf",
@@ -83,13 +83,13 @@
     "worldgs/layout_observability.py": "e4f844bfe34b4f1818370b52303fc060d4debf7a3282a9d373fca7152c9282cc",
     "worldgs/layout_solver.py": "33cba70dd621f98b835c503874e2dbc740448a840865f7feba67d5012f362439",
     "worldgs/learned_references.py": "d5a3b3ef08d5bdc1db2c999e30ee7a48e14cdd145e24a9cef47718835284059e",
-    "worldgs/learned_scene.py": "412bbccbc1e110dc54f56290c9ad4bc686423cb97c60e542a84e738a33ae89c0",
+    "worldgs/learned_scene.py": "1e6ffcf31e076a2a229aef0cb11daf0d8ebf1b87be93f47570de97564c674071",
     "worldgs/local_control_worker.py": "d117bef302ff5f0341a6f37a1de2af1a3061015c152ab82d313f2fc63ad60ddf",
     "worldgs/local_depth_worker.py": "3b241dbc18d80f7f1a2780888077884252cfa5299cafcfaf3dcbf65c47f68ef2",
     "worldgs/local_flux_worker.py": "2ab991f27eb5ba034126e151b7c7a2c287196aa5ac8632c0d058b446b23dcd8d",
     "worldgs/local_image_server.py": "4bed7eb72d4ff886fb0aa6cf5198c26f4e9bffea0622566f1cb5236608244ba7",
     "worldgs/local_model_server.py": "f9d071bf162e9d45b6b8763be92e04bb7d90a0812c305a51e96316bdce2bd58d",
-    "worldgs/local_room.py": "3713c1d1021221917d6fa8570bb0282486ae981a188538612c343d83526a5618",
+    "worldgs/local_room.py": "a36698bcb0a0c6dfa3299479191b9ad7da89a5d159e4c3ff8bc0a24f3a356d75",
     "worldgs/local_runtime.py": "2ae233f58f4f802aab8383d8ccd1037e837d87a79f4c7ea1e751c5707e001095",
     "worldgs/mask_handoff.py": "649437e7edf004b3e7e6b4739ea2e874547fb50751a876b27425bbb8903398d6",
     "worldgs/mask_repair.py": "08fb270bb0c4215959c378de92e01abdaf5a348fdbd5f0d27094f35ae94a95a6",
@@ -119,7 +119,7 @@
     "worldgs/reference_review.py": "df043fbdacc8bf86e385413569eb4f0e52751af3299c208f684facae1bf8355f",
     "worldgs/research_placement.py": "22904d3175bb2bd90164b1969c30a6a5585a602d8f475f0e69f80143fdb0fc3d",
     "worldgs/rigid_interference.py": "f773d499456c6c5b3c2aa351a12c4eebde36330bafb9ba382c0db0d4d2d0a73b",
-    "worldgs/room_calibration.py": "d8560446cf7b6f7ef5fec852b1de78e897dc803d693d07e7ef358a6d7be463ca",
+    "worldgs/room_calibration.py": "80bd607cc42e6524b4a0a53dd205414ed767420d3da7629e36a35117abce9e92",
     "worldgs/room_cameras.py": "63106a7fdd8ce74b766b4957f408734f601eebd792472c96f164fc541fe9fc7d",
     "worldgs/room_method.py": "caf5eb0a50e266e7439565f1aba68e567ae6e5a049c41507cdec98aa0df0fdac",
     "worldgs/room_pipeline.py": "cc2bf9c5c38a486169a9576504e818ee21e19fd706a09769fdeaa92381c052bf",
@@ -157,7 +157,7 @@
     "worldgs3/observation_integrity.py": "8bda96b3f605e3e6e0ecec89450334530b96bb4509708e76ee9fdcafb7fc578c",
     "worldgs3/observed_detail_v2.py": "8e375fa94c24ee97b2188d3ddd43b0bae57dddcc8282e02ed83cbe1e471b9050",
     "worldgs3/orchestrator.py": "20ca1fa66ec8466d9fd37b5ba5dd1e7f8810a9ab3bed10634ee51f32abaee883",
-    "worldgs3/pipeline.py": "681e7d1819dc3312fbcba7bd99cee712f2f67f209ca307be9e37a8adebb0b73a",
+    "worldgs3/pipeline.py": "7f978662f97aa00a262e7d2b6b68de1c3f7ec7cdcff1ec7ea24ce76eb3c499e3",
     "worldgs3/policy.py": "5824074419dfb44bf73d06d0a4dc004c8c8ccbc12e4a6006b487f7b2b958dbf5",
     "worldgs3/preflight.py": "a76b235841d3d497619d687520639af291974c7ac6f4794d0242dcafc373a92b",
     "worldgs3/review.py": "fb0f704276fec47a71804af37b7a39010e6eb70fd9d4f454ec7f19d114f955e6",
@@ -170,6 +170,9 @@
     "worldgs3/WorldGSCameraImport.cs": "3c807e0de34f67e8c17797e6c16f780a810ebbc27a66a8b8afa53f68f4424e34",
     "worldgs3/WorldGSCameraIntrinsics.cs": "293f17237f2df2f839c405fe3b22b4da524bbb15a666f172b2f466998d225e2c",
     "tests/test_camera_shortfall.py": "137f2c25bcf27ec67955c962b35437b81fad26faacc316f8c234fce5aa51e47b",
-    "tests/test_immutable_resume.py": "1785389062f062766dfda123ae55c9d6c590c530472fa69bf8c7f960cc3ab3dd"
+    "tests/test_immutable_resume.py": "1785389062f062766dfda123ae55c9d6c590c530472fa69bf8c7f960cc3ab3dd",
+    "worldgs/room_enclosure.py": "a86ea6e6c5eb481cc3452fe52af0f3e3b4eea87bbce6a06dcf18f352792af7fa",
+    "tests/test_room_enclosure.py": "8ce3516a9ebc5efedd2762dfb41d9ae402793c5424fb6a546484b8a7fbf90b0d",
+    "tests/test_room_projection_regression.py": "2ba4fccdb83505baa7f9d0d8ce78ad10a7c829d8686b7d6563e10f35d9c8e5e7"
   }
 }
