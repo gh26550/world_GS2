@@ -1,3 +1,4 @@
+from .scene_relations import load_reconstruction_plan
 """Import two-image generated photographs without projecting source pixels.
 
 Raw images, prompts, guide/camera hashes and resampling are retained. Layout
@@ -49,7 +50,7 @@ def import_reference_pack(path,manifest,output):
         if (src/name).exists():shutil.copy2(src/name,folder/name)
     old=json.loads((src/'scene.json').read_text());rows=json.loads(manifest.read_text());size=old['size']
     geometry=np.load(folder/'mesh_geometry.npz');owners=geometry['owners'];mesh=trimesh.Trimesh(geometry['vertices'],geometry['faces'],process=False)
-    components=json.loads((folder/'layout.json').read_text())['components'];plan=json.loads((folder/'planning/image_room_plan.json').read_text())
+    components=json.loads((folder/'layout.json').read_text())['components'];plan=load_reconstruction_plan(folder)
     renderer=MeshRenderer(mesh,components,owners);contract=layout_contract(geometry,components,plan,digest(folder/'scene_mesh.glb'),digest(folder/'source_front.png'))
     (folder/'layout_contract.json').write_text(json.dumps(contract,indent=2));labels={o['id']:o['label'] for o in contract['objects']};vocabulary=sorted(set(labels.values())|{'sofa','chair','table','bookshelf','bed','cabinet'})
     models=AppearanceModels(old['seed']);source_frame=dict(old['frames'][0],split='view',file_path='source_teacher.png');source_rgb=np.asarray(Image.open(folder/'source_front.png').convert('RGB'))

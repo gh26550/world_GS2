@@ -1,3 +1,4 @@
+from .scene_relations import load_reconstruction_plan
 """Small, camera-first reference experiment with separate collection/assessment/export."""
 import hashlib,json,shutil
 from pathlib import Path
@@ -86,7 +87,7 @@ def collect_candidates(folder,renderer,frames,runtime,recipe):
     from .appearance_reference import appearance_atlas
     from .layout_consistency import layout_contract
     from .room_verification import camera_context
-    plan=json.loads((folder/'planning/image_room_plan.json').read_text());contract=layout_contract(dict(vertices=renderer.mesh.vertices,faces=renderer.mesh.faces,owners=renderer.owners),renderer.components,plan,recipe['mesh_sha256'],recipe['source_sha256']);labels={o['id']:o['label'] for o in contract['objects']};size=recipe['size'];appearance_atlas(Image.open(folder/'source_front.png'),recipe['seed']).save(folder/'appearance.png');results=[];accepted=[]
+    plan=load_reconstruction_plan(folder);contract=layout_contract(dict(vertices=renderer.mesh.vertices,faces=renderer.mesh.faces,owners=renderer.owners),renderer.components,plan,recipe['mesh_sha256'],recipe['source_sha256']);labels={o['id']:o['label'] for o in contract['objects']};size=recipe['size'];appearance_atlas(Image.open(folder/'source_front.png'),recipe['seed']).save(folder/'appearance.png');results=[];accepted=[]
     with runtime:
         for index,f in enumerate(frames):
             d=folder/'references'/f['id'];hit=renderer.render(np.array(f['K']),np.array(f['transform_matrix']),size)

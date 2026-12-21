@@ -6,7 +6,7 @@
 
 - `worldgs/`：初期画像の解析、SAM3分割、SAM3D連携、配置・遮蔽・干渉・接地調整。
 - `worldgs3/`：外観提案、共有シーン構築、共通シーンからの教師取得、GS学習、HTML、Unity出力。
-- `tests/`：235件のCPUテスト。視覚品質やプロンプト遵守を保証するものではありません。
+- `tests/`：249件のCPUテスト。視覚品質やプロンプト遵守を保証するものではありません。
 - `environment/`：実測した4環境のPython・パッケージ情報、GPU/CUDA、バックエンド情報。
 - `examples/hotel_multicontact_20261216/`：全200視点HTML・画像、Unityカメラと座標検証記録。
 
@@ -106,3 +106,8 @@ GitHubはHTMLをそのまま実行しません。リポジトリをダウンロ�
 ## 画像からの仮配置と実メッシュの検査
 
 画像由来の初期プランでは、仮寸法のAABB衝突を完成配置の判定に使いません。数値・ID・支持構造・元要求の検査を行い、画像への再投影後に実メッシュの支持・干渉処理へ渡します。画像を使わない従来の計画経路と、後段の物理検査は維持しています。
+
+
+## Source-image relations and mesh-only replay
+
+Geometry pipeline v20 keeps observed component masks in shared reconstruction units, distinguishes attachment from support, and applies bounded source-mask/mesh feedback. See [the method and mesh-only command](docs/source_relation_mesh.md). Existing v19 outputs need a fresh generation directory.

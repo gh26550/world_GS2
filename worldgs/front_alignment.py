@@ -1,3 +1,4 @@
+from .scene_relations import load_reconstruction_plan
 """Fit actual reconstructed meshes to their source image before GS teaching.
 
 Research-inspired reprojection/pointmap alignment, not a reproduction of the
@@ -401,7 +402,7 @@ def audit_front(folder):
     visible=hit['faces']>=0
     owner_image=np.full(visible.shape,-1,int)
     owner_image[visible]=owners[hit['faces'][visible]]
-    plan=json.loads((folder/'planning/image_room_plan.json').read_text())
+    plan=load_reconstruction_plan(folder)
     names={c['name']:i for i,c in enumerate(layout['components'])}
     rows=[]
     for obj in plan['objects']:
@@ -412,7 +413,7 @@ def audit_front(folder):
         rows.append(dict(id=obj['id'],silhouette_iou=float(intersection/max(1,union)),
                          target_recall=float(intersection/max(1,target.sum())),
                          predicted_precision=float(intersection/max(1,predicted.sum()))))
-    report=dict(reference='source-image visible segmentation; no independent geometry ground truth',objects=rows,
+    report=dict(reconstruction_aliases=plan.get('image_hierarchy',{}).get('aliases',{}),comparison_unit='reconstruction_unit',reference='source-image visible segmentation; no independent geometry ground truth',objects=rows,
                 mean_silhouette_iou=float(np.mean([r['silhouette_iou'] for r in rows])),
                 image_size=meta['size'],source_sha256=hashlib.sha256((folder/'source_front.png').read_bytes()).hexdigest())
     report['criterion']='mean silhouette IoU >=0.4 and each observed object >=0.2; initial engineering gate, not a research benchmark'

@@ -86,7 +86,9 @@ def apply(plan,evidence,detections,image_size):
                 if probe in seen:cycle=True;break
                 seen.add(probe);probe=objects[probe].get('support')
             if cycle:parent='unknown';selected['cycle_rejected']=True
-        if parent in objects:
+        if selected.get('state') in ('attached','hanging') and parent in set(objects)|{'wall','ceiling'}:
+            obj['support']='floor';mode='image_attachment'
+        elif parent in objects:
             obj['support']=parent;mode='support_surface'
             parent_key=objects[parent].get('source_detection_id');parent_box=det.get(parent_key,{}).get('box');child_box=det.get(key,{}).get('box')
             if parent_box is not None and child_box is not None:
@@ -97,7 +99,7 @@ def apply(plan,evidence,detections,image_size):
             obj['support']='floor';mode='ceiling_contact' if parent=='ceiling' else 'image_anchor'
         box=det.get(key,{}).get('box');box=(np.asarray(box)/np.tile(image_size,2)).tolist() if box is not None else None
         contacts=[by_detection.get(k,{}).get('id',k) for k in selected.get('contacts',[])]
-        obj['support_observation']=dict(version=VERSION,selected=selected,candidates=candidates,decision=mode,contact_targets=contacts,image_box=box,legacy_coordinate_adapter=mode=='image_anchor',mandatory=False)
+        obj['support_observation']=dict(version=VERSION,selected=selected,candidates=candidates,decision=mode,contact_targets=contacts,image_box=box,relation_parent=parent,legacy_coordinate_adapter=mode in ('image_anchor','image_attachment'),mandatory=False)
         report.append(dict(object=obj['id'],previous_parent=old,parent=parent,decision=mode,declined=declined))
     plan['support_evidence_version']=VERSION;plan['support_evidence_review']=dict(changes=report,generation_gate=False,authority='image_reconstruction_hypotheses');return plan
 

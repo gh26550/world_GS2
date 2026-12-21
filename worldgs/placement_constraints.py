@@ -21,7 +21,7 @@ def capture(plan,prompt=None):
         source='prompt' if locked else ('unclassified_prompt_metric' if conservative else 'inferred')
         spec=dict(version=1,parent=parent,source=source,input_values=dict(dimensions=list(obj['dimensions']),mount_bottom_height=mount,support_fraction=obj.get('support_fraction')),numeric_locked=locked or conservative)
         observation=obj.get('support_observation',{});decision=observation.get('decision')
-        if decision=='image_anchor' and not spec['numeric_locked']:
+        if decision in ('image_anchor','image_attachment') and not spec['numeric_locked']:
             spec.update(basis='image_anchor',anchor='visible_bottom',image_box=observation.get('image_box'),uncertain=True)
         elif decision=='ceiling_contact' and not spec['numeric_locked']:
             spec.update(basis='ceiling_contact',anchor='top')

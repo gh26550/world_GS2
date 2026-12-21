@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-21",
+  "test_command": "python -m unittest discover -s tests -v",
+  "tests": 249,
+  "passed": 249,
+  "export_files": 181,
+  "geometry_pipeline_version": 20,
+  "room_specific_category_rules_added": false,
+  "source_prompt_requirements_added": false,
+  "changes": [
+    "immutable source-mask component unions and aliases",
+    "typed attachment versus basal support",
+    "joint source-owned boundary retries with positive/negative points",
+    "bounded mesh reprojection feedback",
+    "source-backed support parent candidates only",
+    "per-object image layout guards"
+  ],
+  "limitations": [
+    "Single-image hidden shape remains ambiguous",
+    "Visual relation model can be wrong; plausible and conflicting observations remain uncommitted",
+    "This CPU suite does not establish photorealism or generality across rooms"
+  ]
+}

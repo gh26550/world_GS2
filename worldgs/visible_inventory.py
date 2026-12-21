@@ -113,7 +113,7 @@ def audit_assets(plan,folder,require_mesh=False):
   ready=pixels>0 and (mesh.is_file() if require_mesh else True)
   row=dict(id=obj['id'],label=obj['label'],mask_pixels=pixels,mesh_exists=mesh.is_file(),ready=ready);rows.append(row)
   if not ready:missing.append(obj['id'])
- report=dict(version=VERSION,phase='meshes' if require_mesh else 'masks',objects=rows,missing=missing,passed=not missing,inventory=plan.get('visible_inventory',[]),unresolved=plan.get('visible_inventory_unresolved',[]),not_ground_truth=True)
+ report=dict(reconstruction_aliases=plan.get('image_hierarchy',{}).get('aliases',{}),component_groups=plan.get('image_hierarchy',{}).get('groups',{}),version=VERSION,phase='meshes' if require_mesh else 'masks',objects=rows,missing=missing,passed=not missing,inventory=plan.get('visible_inventory',[]),unresolved=plan.get('visible_inventory_unresolved',[]),not_ground_truth=True)
  path=folder/'planning'/('visible_mesh_coverage.json' if require_mesh else 'visible_mask_coverage.json');path.write_text(json.dumps(report,indent=2))
  if missing:raise ValueError('Image-visible objects missing '+report['phase']+': '+', '.join(missing))
  return report

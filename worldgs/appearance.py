@@ -1,3 +1,4 @@
+from .scene_relations import load_reconstruction_plan
 """Mesh -> mutually conditioned photographic references -> GS-ready dataset."""
 import gc
 import hashlib
@@ -71,7 +72,7 @@ def synthesize_appearance(path,output,size=512,pilot_views=None,resume=False,_co
     front=frames[0];front_hit=renderer.render(np.asarray(front['K']),np.asarray(front['transform_matrix']),size)
     original_owner=np.full((size,size),-1,int)
     from .front_alignment import source_mask
-    plan=json.loads((folder/'planning/image_room_plan.json').read_text())
+    plan=load_reconstruction_plan(folder)
     names={c['name']:i for i,c in enumerate(components)}
     from .layout_consistency import layout_contract,projected_objects,synthesis_regions,layout_check,calibrate_source_parts,structure_palette_guide,surface_regions,ownership_check,source_exclusion_mask
     contract=layout_contract(geometry,components,plan,request['mesh_sha256'],request['front_sha256'])

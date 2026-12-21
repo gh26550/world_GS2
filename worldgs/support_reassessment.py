@@ -38,14 +38,10 @@ def candidates(plan,obj,meshes,folder,agreement,audit=None):
     objects={o['id']:o for o in plan['objects']};by_detection={o.get('source_detection_id'):o['id'] for o in plan['objects']};obs=obj.get('support_observation',{});key=obj['id'];mesh=meshes[key];center=mesh.bounds.mean(0);parents=[]
     for c in obs.get('candidates',[]):
         value=c.get('parent_object',c.get('parent'));value=by_detection.get(value,value)
-        if value in objects and value!=key and value not in parents:parents.append(value)
+        if c.get('state') in ('standing','resting_on','leaning') and c.get('confidence') in ('observed','plausible') and c.get('evidence') and value in objects and value!=key and value not in parents:parents.append(value)
     rejected=obs.get('rejected_parent')
-    if rejected in objects and rejected not in parents:parents.insert(0,rejected)
-    # Geometry adds alternatives, never a category-name rule.
-    for parent,m in meshes.items():
-        if parent not in objects or parent==key or parent in parents:continue
-        gap=np.maximum(np.maximum(m.bounds[0,[0,2]]-mesh.bounds[1,[0,2]],mesh.bounds[0,[0,2]]-m.bounds[1,[0,2]]),0)
-        if np.linalg.norm(gap)<.15*np.linalg.norm(plan['room']['size']):parents.append(parent)
+    if rejected in objects and rejected not in parents and obs.get('selected',{}).get('state') in ('standing','resting_on','leaning'):parents.insert(0,rejected)
+    # Spatial proximity alone never creates a supporting-parent hypothesis.
     goal=agreement.targets.get(key);K=np.asarray(plan['reference_intrinsics']);pose=np.asarray(plan['front_alignment']['camera_to_world']);size=np.array(agreement.size);proposals=[]
     target=np.asarray(obj.get('source_box') or [0,0,1,1])
     context=architecture_context(plan,folder,obj,goal) if goal is not None else set()
@@ -118,7 +114,7 @@ def reassess(plan,placed,background,folder,*,budget_seconds=None):
                 contacts=[row for row in rows if key in (row['a'],row['b']) and (row['a'] not in objects or row['b'] not in objects) and row['surface_contact_or_intersection']]
                 if not contacts:reject('no_actual_architecture_contact');continue
             values,aggregate,equal=agreement.score(trial)
-            if aggregate+1e-12<before_area or equal+1e-12<before_mean or values.get(key,0)+1e-12<scores.get(key,0):reject('source_image_deterioration');continue
+            if any(values[k]+1e-12<v for k,v in scores.items()) or values.get(key,0)<=scores.get(key,0)+1e-8:reject('source_image_deterioration_or_no_object_gain');continue
             score=(values.get(key,0),aggregate,-float(np.linalg.norm(candidate.bounds.mean(0)-meshes[key].bounds.mean(0))))
             if best is None or score>best['score']:best=dict(proposal=proposal,score=score,values=values,area=aggregate,mean=equal)
         if best:

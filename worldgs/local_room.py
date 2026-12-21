@@ -1,3 +1,4 @@
+from .scene_relations import load_reconstruction_plan
 import os
 """Local camera-centred room reference generation with depth verification."""
 import gc,hashlib,json,shutil
@@ -86,7 +87,7 @@ def generate_room_views(path,output,perimeter=16,overhead=8,adaptive=8,fov=75,pi
                         transferred,known,_=transfer_appearance(hit,f,cache);guide[known&architecture]=transferred[known&architecture]
                     guide_file=folder/'guides'/(stem+'_condition.png');Image.fromarray(guide).save(guide_file)
                     from .layout_consistency import layout_contract
-                    plan=json.loads((folder/'planning/image_room_plan.json').read_text());contract=layout_contract(dict(vertices=mesh.vertices,faces=mesh.faces,owners=owners),layout['components'],plan,sha(folder/'scene_mesh.glb'),sha(folder/'source_front.png'));labels={o['id']:o['label'] for o in contract['objects']}
+                    plan=load_reconstruction_plan(folder);contract=layout_contract(dict(vertices=mesh.vertices,faces=mesh.faces,owners=owners),layout['components'],plan,sha(folder/'scene_mesh.glb'),sha(folder/'source_front.png'));labels={o['id']:o['label'] for o in contract['objects']}
                     context,projected=camera_context(hit,owners,layout['components'],labels)
                     prompt=('Edit IMAGE 1 ONLY: turn this room proxy into a photorealistic photograph, preserving its exact camera, perspective, furniture positions, sizes, orientations, visible silhouettes and occlusions. '+context+' Image 2 is an UNORDERED appearance-patch atlas from the initial room photo: use its materials and colors, never a layout. Image 3 is the exact mesh DEPTH MAP for image 1. Image 4, when supplied, is an UNORDERED appearance atlas from a nearby accepted camera for consistent materials only. Do not change camera or zoom. Fill guide-visible bookcase compartments with books; side panels stay wood. Preserve the guide rug shape. One square opaque photograph, no text, borders, collage or panels.')
                     if conditioning=='structure':
@@ -154,7 +155,7 @@ def create_local_proxy(prompt,output,size=512,views=16,seed=0,front_image=None,r
         from .scene_policy import resume_reference_snapshot
         from .image_room import image_digest
         expected=dict(prompt=prompt,size=size,views=views,seed=seed,room_size=list(room_size) if room_size else None,planner_model=planner_model,
-          mode='image-room',geometry_pipeline_version=19,reconstruction_policy='reference_first_v1',front_image_sha256=image_digest(front_image))
+          mode='image-room',geometry_pipeline_version=20,reconstruction_policy='reference_first_v1',front_image_sha256=image_digest(front_image))
         return resume_reference_snapshot(completed,expected,folder/'source_snapshot.json')
     generate_learned_scene(prompt,scaffold,size,views,seed,room_size,resume,planner_model,image_room=True,front_image=front_image)
     if os.environ.get('WORLDGS_RECONSTRUCTION_POLICY')=='reference_first_v1':

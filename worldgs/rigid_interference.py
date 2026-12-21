@@ -9,7 +9,7 @@ from .mesh_interference import CollisionState
 def descendants(objects,root):
     group={root};changed=True
     while changed:
-        new={k for k,o in objects.items() if o.get('support') in group};changed=not new<=group;group|=new
+        new={k for k,o in objects.items() if o.get('support') in group or (o.get('image_relation',{}).get('kind')=='attached_to' and o.get('image_relation',{}).get('applied') and o['image_relation'].get('parent') in group)};changed=not new<=group;group|=new
     return group
 
 def rigid_matrix(center,dx,dz,yaw):

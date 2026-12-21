@@ -35,6 +35,12 @@ def read_original_mask(source,record,base):
     if raw.shape!=(image.height,image.width) or not np.isin(raw,[0,255]).all():raise ValueError('Original mask must be binary at the original image resolution')
     mask=raw>127
     if not mask.any():raise ValueError('Empty original mask')
+    for member in record.get('source_mask_members', []):
+        path=base/member['path']
+        if file_sha(path)!=member['sha256']:raise ValueError('Component mask changed: '+member['id'])
+        raw=np.asarray(Image.open(path).convert('L'))
+        if raw.shape!=mask.shape or not np.isin(raw,[0,255]).all():raise ValueError('Component mask/image size mismatch')
+        mask |= raw>127
     return image,mask
 
 def read_effective_mask(source,record,base,folder):
@@ -45,6 +51,7 @@ def read_effective_mask(source,record,base,folder):
     if repair.get('source_sha256')!=file_sha(source) or repair.get('original_source_mask_sha256')!=record.get('source_mask_sha256'):
         raise ValueError('Stale mask repair source fingerprint')
     if repair.get('effective_sha256')!=file_sha(path):raise ValueError('Repaired mask hash mismatch')
+    if repair.get('group_inputs')!=record.get('source_mask_members'):raise ValueError('Stale component union repair')
     raw=np.asarray(Image.open(path).convert('L'))
     if raw.shape!=original.shape or not np.isin(raw,[0,255]).all() or not raw.any():raise ValueError('Invalid repaired full-resolution mask')
     return image,raw>127

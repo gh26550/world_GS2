@@ -483,7 +483,7 @@ def generate_learned_scene(prompt,output,size,views,seed,room_size=None,resume=F
     config=dict(prompt=prompt,size=size,views=views,seed=seed,room_size=list(room_size) if room_size else None,planner_model=planner_model)
     if image_room:
         from .image_room import image_digest
-        config.update(mode='image-room',geometry_pipeline_version=19,reconstruction_policy=os.environ.get('WORLDGS_RECONSTRUCTION_POLICY','legacy'),front_image_sha256=image_digest(front_image) if front_image else None)
+        config.update(mode='image-room',geometry_pipeline_version=20,reconstruction_policy=os.environ.get('WORLDGS_RECONSTRUCTION_POLICY','legacy'),front_image_sha256=image_digest(front_image) if front_image else None)
     folder.mkdir(parents=True,exist_ok=True)
     manifest=folder/'request.json'
     if any(folder.iterdir()):
@@ -513,6 +513,12 @@ def generate_learned_scene(prompt,output,size,views,seed,room_size=None,resume=F
         else:
             options=dict(model_id=planner_model) if planner_model else {}
             plan=plan_with_llm(prompt,folder/'planning',room_size,**options)
+        if image_room:
+            status('source_relation_and_reconstruction_units')
+            from .scene_relations import prepare as prepare_relations
+            from .image_room import VISION_MODEL
+            prepare_relations(plan,folder,planner_model or VISION_MODEL)
+            plan_file.write_text(json.dumps(plan,indent=2),encoding='utf-8')
         status('scene_image_crops' if image_room else 'object_images',objects=len(plan['objects']))
         generate_images(plan,folder,seed)
         job=dict(seed=seed,objects=[dict(id=o['id'],label=o['label'],folder=str(folder/'assets'/o['id']),instance_of=o.get('asset_instance_of'),support=o.get('support','floor')) for o in plan['objects']])
@@ -577,7 +583,11 @@ def generate_learned_scene(prompt,output,size,views,seed,room_size=None,resume=F
             ensure_front_geometry(folder)
             if os.environ.get('WORLDGS_SOURCE_SILHOUETTE_FIT')=='1':
                 (folder/'generic_silhouette_fit.json').write_text(json.dumps(dict(enabled=True,method='occlusion-aware rigid source silhouette fit')))
-        mesh,components,owners,layout=assemble(plan,folder,front_fit=image_room)
+        if image_room:
+            from .mesh_mask_feedback import assemble_with_feedback
+            mesh,components,owners,layout=assemble_with_feedback(plan,folder,job,root,segment,reconstruct,environment)
+        else:
+            mesh,components,owners,layout=assemble(plan,folder,front_fit=False)
         if image_room:
             from .front_alignment import audit_front
             from .teacher_geometry import mesh_digest
