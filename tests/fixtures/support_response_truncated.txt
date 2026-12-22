@@ -1,0 +1,556 @@
+```json
+{
+  "objects": [
+    {
+      "detection_id": "det_a900d281c3d5ca46",
+      "support_candidates": [
+        {
+          "parent": "wall",
+          "state": "attached",
+          "contacts": [
+            "wall"
+          ],
+          "evidence": "The blackboard is mounted directly onto the cream-colored wall behind the desks.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_66cf07ff88052672",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The books are placed on top of the wooden desk surfaces.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_b79614106a9926fa",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The books are placed on top of the wooden desk surfaces.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_b11e3a732a315908",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The books are placed on top of the wooden desk surfaces.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_b448b64eb2a3430e",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The chairs are tucked underneath the wooden desks.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_66cc687f7b425e7c",
+      "support_candidates": [
+        {
+          "parent": "wall",
+          "state": "attached",
+          "contacts": [
+            "wall"
+          ],
+          "evidence": "The whiteboard is mounted directly onto the wall to the right of the blackboard.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_df189a64b8df3057",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The chairs are tucked underneath the wooden desks.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_9849c7429cc11f71",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The chairs are tucked underneath the wooden desks.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_2c32001e42829b88",
+      "support_candidates": [
+        {
+          "parent": "floor",
+          "state": "resting_on",
+          "contacts": [
+            "floor"
+          ],
+          "evidence": "The wooden desks rest on the carpeted floor.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_5ae84a310839c529",
+      "support_candidates": [
+        {
+          "parent": "floor",
+          "state": "resting_on",
+          "contacts": [
+            "floor"
+          ],
+          "evidence": "The wooden desks rest on the carpeted floor.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_eaca7a778fd65dbe",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The chairs are tucked underneath the wooden desks.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_e9008ab111dd9535",
+      "support_candidates": [
+        {
+          "parent": "floor",
+          "state": "resting_on",
+          "contacts": [
+            "floor"
+          ],
+          "evidence": "The wooden desks rest on the carpeted floor.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_3b1608faed5dd235",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The books are placed on top of the wooden desk surfaces.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_a04948c787e9d042",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The books are placed on top of the wooden desk surfaces.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_e6b0b3c4f394223c",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The chairs are tucked underneath the wooden desks.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_a49425e19feb7a7f",
+      "support_candidates": [
+        {
+          "parent": "wall",
+          "state": "attached",
+          "contacts": [
+            "wall"
+          ],
+          "evidence": "The bulletin boards are mounted on the left wall.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_25003a65afaf4440",
+      "support_candidates": [
+        {
+          "parent": "wall",
+          "state": "attached",
+          "contacts": [
+            "wall"
+          ],
+          "evidence": "The bulletin boards are mounted on the left wall.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_c6a6133d31b5c824",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The chairs are tucked underneath the wooden desks.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_bc4969fd5d3f723a",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The chairs are tucked underneath the wooden desks.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_90c073feadce7742",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The chairs are tucked underneath the wooden desks.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_813d1b057e7baa17",
+      "support_candidates": [
+        {
+          "parent": "wall",
+          "state": "attached",
+          "contacts": [
+            "wall"
+          ],
+          "evidence": "The blackboard is mounted directly onto the cream-colored wall.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_97e19165ba6b7d3a",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The chairs are tucked underneath the wooden desks.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_dec6005175894cbc",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The chairs are tucked underneath the wooden desks.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_eadcbefdf78fbb42",
+      "support_candidates": [
+        {
+          "parent": "desks",
+          "state": "resting_on",
+          "contacts": [
+            "desks"
+          ],
+          "evidence": "The chairs are tucked underneath the wooden desks.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_462b86b5f87b1a2c",
+      "support_candidates": [
+        {
+          "parent": "floor",
+          "state": "resting_on",
+          "contacts": [
+            "floor"
+          ],
+          "evidence": "The wooden desks rest on the carpeted floor.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_9a364b8ac81fb598",
+      "support_candidates": [
+        {
+          "parent": "blackboard",
+          "state": "resting_on",
+          "contacts": [
+            "blackboard"
+          ],
+          "evidence": "The eraser is resting on the wooden ledge below the blackboard.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_5f2bdfe848949272",
+      "support_candidates": [
+        {
+          "parent": "floor",
+          "state": "resting_on",
+          "contacts": [
+            "floor"
+          ],
+          "evidence": "The wooden desks rest on the carpeted floor.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_b6b0481018695c88",
+      "support_candidates": [
+        {
+          "parent": "floor",
+          "state": "resting_on",
+          "contacts": [
+            "floor"
+          ],
+          "evidence": "The wooden desks rest on the carpeted floor.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_dcacb6fb76d078cd",
+      "support_candidates": [
+        {
+          "parent": "floor",
+          "state": "resting_on",
+          "contacts": [
+            "floor"
+          ],
+          "evidence": "The wooden desks rest on the carpeted floor.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_c0bae6e75a2b9310",
+      "support_candidates": [
+        {
+          "parent": "floor",
+          "state": "resting_on",
+          "contacts": [
+            "floor"
+          ],
+          "evidence": "The wooden desks rest on the carpeted floor.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_b8a68e09caa16c11",
+      "support_candidates": [
+        {
+          "parent": "floor",
+          "state": "resting_on",
+          "contacts": [
+            "floor"
+          ],
+          "evidence": "The wooden desks rest on the carpeted floor.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_ebb0dc9233061a7a",
+      "support_candidates": [
+        {
+          "parent": "blackboard",
+          "state": "resting_on",
+          "contacts": [
+            "blackboard"
+          ],
+          "evidence": "The eraser is resting on the wooden ledge below the blackboard.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_4ee63b1866d802f5",
+      "support_candidates": [
+        {
+          "parent": "floor",
+          "state": "resting_on",
+          "contacts": [
+            "floor"
+          ],
+          "evidence": "The wooden desks rest on the carpeted floor.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_d5fea2fb83dc60b8",
+      "support_candidates": [
+        {
+          "parent": "floor",
+          "state": "resting_on",
+          "contacts": [
+            "floor"
+          ],
+          "evidence": "The wooden desks rest on the carpeted floor.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_87f7c2f0fa82ceba",
+      "support_candidates": [
+        {
+          "parent": "ceiling",
+          "state": "hanging",
+          "contacts": [
+            "ceiling"
+          ],
+          "evidence": "The light fixtures are suspended from the ceiling.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_a8a131215de229b9",
+      "support_candidates": [
+        {
+          "parent": "wall",
+          "state": "attached",
+          "contacts": [
+            "wall"
+          ],
+          "evidence": "The blackboard is mounted directly onto the cream-colored wall.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_b8e2d59b0eb70467",
+      "support_candidates": [
+        {
+          "parent": "floor",
+          "state": "resting_on",
+          "contacts": [
+            "floor"
+          ],
+          "evidence": "The wooden desks rest on the carpeted floor.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_4241826a68b42adc",
+      "support_candidates": [
+        {
+          "parent": "floor",
+          "state": "resting_on",
+          "contacts": [
+            "floor"
+          ],
+          "evidence": "The wooden desks rest on the carpeted floor.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_891998026c95ec2b",
+      "support_candidates": [
+        {
+          "parent": "ceiling",
+          "state": "hanging",
+          "contacts": [
+            "ceiling"
+          ],
+          "evidence": "The light fixtures are suspended from the ceiling.",
+          "confidence": "observed"
+        }
+      ]
+    },
+    {
+      "detection_id": "det_cb16de82c9e3f156",
+      "support_candidates": [
+        {
+          "parent": "blackboard",
+          "state": "resting_on",
+          "

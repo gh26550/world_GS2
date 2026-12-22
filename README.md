@@ -1,12 +1,14 @@
 # world_GS2
 
+**プログラムの説明： [現行190ファイルの役割・主要関数・生成フロー](docs/program_files_ja.md)**
+
 プロンプトから部屋の初期参照画像を生成し、画像の物体分割・メッシュ復元・共同配置調整を経て、共通シーンの観測から3DGSを学習する研究用実装です。旧リポジトリの履歴を引き継がず、現行の実行コードをルートに配置した独立リポジトリです。
 
 ## 含むもの
 
 - `worldgs/`：初期画像の解析、SAM3分割、SAM3D連携、配置・遮蔽・干渉・接地調整。
 - `worldgs3/`：外観提案、共有シーン構築、共通シーンからの教師取得、GS学習、HTML、Unity出力。
-- `tests/`：249件のCPUテスト。視覚品質やプロンプト遵守を保証するものではありません。
+- `tests/`：270件のCPUテスト。視覚品質やプロンプト遵守を保証するものではありません。
 - `environment/`：実測した4環境のPython・パッケージ情報、GPU/CUDA、バックエンド情報。
 - `examples/hotel_multicontact_20261216/`：全200視点HTML・画像、Unityカメラと座標検証記録。
 
@@ -39,7 +41,7 @@
 
 ## 既存PCでの実行
 
-既存PCの実行元 `/home/dpc7/world 3DGS_frozen_20261209` から現行コードを抽出しました。新しいフォルダで使うときは `git clone https://github.com/gh26550/world_GS2.git "$HOME/world_GS2"` として取得し、`local_environment.json` の `linux_export_root` を新フォルダへ変更してください。共有バックエンドと各Python環境の場所も確認してください。Python環境のパスに空白を入れないでください（CUDA拡張のリンク対策）。
+このリポジトリは当初 `/home/dpc7/world 3DGS_frozen_20261209` から抽出し、現在は `/home/dpc7/world_GS2-main` の実装（`world_GS2_20261222_relation_contract_v2`）に同期しています。新しいフォルダで使うときは `git clone https://github.com/gh26550/world_GS2.git "$HOME/world_GS2"` として取得し、`local_environment.json` の `linux_export_root` を新フォルダへ変更してください。共有バックエンドと各Python環境の場所も確認してください。Python環境のパスに空白を入れないでください（CUDA拡張のリンク対策）。
 
 ```bash
 cd "$HOME/world_GS2"

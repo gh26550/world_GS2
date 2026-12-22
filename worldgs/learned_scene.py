@@ -288,6 +288,9 @@ def assemble(plan,folder,*,front_fit=False):
         plan['front_alignment']['occlusion_repair']=repair_occlusion(plan,placed,static,folder)
         from .multicontact_grounding import refine as refine_contacts
         plan['front_alignment']['multicontact_grounding']=refine_contacts(plan,placed,static,folder)
+        from .attachment_placement import refine as refine_attachments,audit as audit_relations
+        plan['front_alignment']['attachment_placement']=refine_attachments(plan,placed,static,folder)
+        plan['front_alignment']['relation_placement']=audit_relations(plan,placed,static,folder)
         scene=trimesh.Scene()
         for geometry,component in zip(geometries,components):
             scene.add_geometry(geometry,geom_name=component['name'],node_name=component['name'])
@@ -483,7 +486,7 @@ def generate_learned_scene(prompt,output,size,views,seed,room_size=None,resume=F
     config=dict(prompt=prompt,size=size,views=views,seed=seed,room_size=list(room_size) if room_size else None,planner_model=planner_model)
     if image_room:
         from .image_room import image_digest
-        config.update(mode='image-room',geometry_pipeline_version=20,reconstruction_policy=os.environ.get('WORLDGS_RECONSTRUCTION_POLICY','legacy'),front_image_sha256=image_digest(front_image) if front_image else None)
+        config.update(mode='image-room',geometry_pipeline_version=21,reconstruction_policy=os.environ.get('WORLDGS_RECONSTRUCTION_POLICY','legacy'),front_image_sha256=image_digest(front_image) if front_image else None)
     folder.mkdir(parents=True,exist_ok=True)
     manifest=folder/'request.json'
     if any(folder.iterdir()):

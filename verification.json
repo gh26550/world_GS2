@@ -2,8 +2,8 @@
   "repository": "gh26550/world_GS2",
   "date": "2026-12-21",
   "fresh_git_history": true,
-  "cpu_tests": 249,
-  "passed": 249,
+  "cpu_tests": 270,
+  "passed": 270,
   "export_hash_verified": true,
   "launch_command_verified": true,
   "excluded_python_modules": 26,
@@ -24,7 +24,12 @@
   "gs_retrained_for_room_fix": false,
   "image_plan_stage_verified": true,
   "source_relations_v1_verified": true,
-  "geometry_pipeline_version": 20,
+  "geometry_pipeline_version": 21,
   "mesh_feedback_round_limit": 1,
-  "gs_training_for_this_change": false
+  "gs_training_for_this_change": false,
+  "alignment_speed_verified": true,
+  "alignment_residual_equivalence_verified": true,
+  "mask_repair_resume_verified": true,
+  "relation_contract_v2_verified": true,
+  "classroom_relation_regeneration_complete": true
 }

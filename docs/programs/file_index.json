@@ -1,0 +1,2658 @@
+{
+  "revision": "world_GS2_20261222_relation_contract_v2",
+  "count": 190,
+  "scope": "export_manifest.json core_files_sha256",
+  "files": [
+    {
+      "file": "config.py",
+      "section": "entrypoints",
+      "description": "generate_scene.py用の既定プロンプト・出力先・生成設定を定義する。",
+      "symbols": [],
+      "internal_imports": []
+    },
+    {
+      "file": "download_models.py",
+      "section": "entrypoints",
+      "description": "Qwen3.5とDA3の必要ファイルをHugging Faceキャッシュへ取得する。実行時にダウンロードが始まる補助スクリプト。",
+      "symbols": [],
+      "internal_imports": []
+    },
+    {
+      "file": "evaluate_generality.py",
+      "section": "entrypoints",
+      "description": "固定条件の複数部屋評価を実行し、入力回復・進捗・結果ページを保存する。",
+      "symbols": [
+        "save",
+        "hashes",
+        "progress",
+        "page",
+        "recover_inputs",
+        "main"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "generality_metrics.py",
+      "section": "entrypoints",
+      "description": "保留した合成視点で描画忠実度を測る。実世界の正解形状に対する精度評価ではない。",
+      "symbols": [
+        "camera_key",
+        "run"
+      ],
+      "internal_imports": [
+        "worldgs/local_room.py",
+        "worldgs/mesh_scene.py",
+        "worldgs3/observation_integrity.py",
+        "worldgs3/shared_surface.py"
+      ]
+    },
+    {
+      "file": "generate_scene.py",
+      "section": "entrypoints",
+      "description": "生成CLI。引数を読み、空白のないモデル環境で本処理を起動する。",
+      "symbols": [
+        "main"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "generate_shared_scene.py",
+      "section": "entrypoints",
+      "description": "準備済みメッシュに共有外観を構築し、同一シーンの教師RGB・深度・有効マスクを作り、GS学習へ渡す。",
+      "symbols": [
+        "main"
+      ],
+      "internal_imports": [
+        "worldgs/local_room.py",
+        "worldgs/mesh_scene.py",
+        "worldgs3/adaptive_surface_v2.py",
+        "worldgs3/coherent_reference.py",
+        "worldgs3/common.py",
+        "worldgs3/observation_integrity.py",
+        "worldgs3/review.py",
+        "worldgs3/shared_surface.py",
+        "worldgs3/train.py"
+      ]
+    },
+    {
+      "file": "launch_from_windows.py",
+      "section": "entrypoints",
+      "description": "WindowsからWSL上の同じ実行入口を呼ぶ。",
+      "symbols": [
+        "main"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "local_config.py",
+      "section": "entrypoints",
+      "description": "run_local.pyの既定プロンプト、出力先、200教師・480候補・4000ステップなどを定義する。",
+      "symbols": [],
+      "internal_imports": []
+    },
+    {
+      "file": "regenerate_mesh.py",
+      "section": "entrypoints",
+      "description": "初期画像と既存資産から、通常生成と共通のマスク修正・再投影経路でメッシュを再構築する。",
+      "symbols": [
+        "run"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/learned_scene.py",
+        "worldgs/local_room.py",
+        "worldgs/mask_handoff.py",
+        "worldgs/mesh_mask_feedback.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/scene_relations.py",
+        "worldgs/teacher_geometry.py"
+      ]
+    },
+    {
+      "file": "run_local.py",
+      "section": "entrypoints",
+      "description": "推奨実行入口。配布コードのハッシュ照合、環境診断、設定読込後に生成CLIへ受け渡す。",
+      "symbols": [
+        "verify_export",
+        "main"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "setup_backend.py",
+      "section": "entrypoints",
+      "description": "外部バックエンドとモデルの不足を確認し、公式配布元からの復元を補助する。",
+      "symbols": [
+        "main"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "setup_models.py",
+      "section": "entrypoints",
+      "description": "分離したモデル実行環境の準備とモデルキャッシュ取得を補助する。",
+      "symbols": [
+        "main"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "verify_shared_scene.py",
+      "section": "entrypoints",
+      "description": "完成結果の全教師を再描画し、共有観測、固定形状、Unity出力を検証する。",
+      "symbols": [
+        "verify"
+      ],
+      "internal_imports": [
+        "worldgs/local_room.py",
+        "worldgs/mesh_scene.py",
+        "worldgs3/observation_integrity.py",
+        "worldgs3/shared_surface.py"
+      ]
+    },
+    {
+      "file": "worldgs/__init__.py",
+      "section": "worldgs",
+      "description": "Pythonパッケージの入口・パッケージ説明。ここで本生成を起動するものではない。",
+      "symbols": [],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/alignment_solver.py",
+      "section": "worldgs",
+      "description": "初期画像との共同配置最適化を解く。疎構造、局所向き候補、時間予算、再開チェックポイントを扱う。",
+      "symbols": [
+        "AlignmentBudgetExceeded",
+        "sparsity",
+        "robust_cost",
+        "solve"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/rigid_interference.py"
+      ]
+    },
+    {
+      "file": "worldgs/appearance.py",
+      "section": "worldgs",
+      "description": "外観合成要求と投影条件をハッシュ化し、合成と検証を管理する。",
+      "symbols": [
+        "sha",
+        "projection_fingerprint",
+        "synthesize_appearance",
+        "validate_appearance"
+      ],
+      "internal_imports": [
+        "worldgs/appearance_geometry.py",
+        "worldgs/appearance_models.py",
+        "worldgs/front_alignment.py",
+        "worldgs/layout_consistency.py",
+        "worldgs/learned_references.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/reference_coverage.py",
+        "worldgs/room_method.py",
+        "worldgs/scene_relations.py"
+      ]
+    },
+    {
+      "file": "worldgs/appearance_geometry.py",
+      "section": "worldgs",
+      "description": "深度条件と視点差を使った外観転写、構造・平面性の検査を行う。",
+      "symbols": [
+        "depth_condition",
+        "pose_distance",
+        "transfer_appearance",
+        "geometry_check",
+        "structural_planarity",
+        "semantic_support"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/appearance_models.py",
+      "section": "worldgs",
+      "description": "深度ControlNetとIP-Adapterを使う外観モデルのラッパー。FLUX共有外観の通常入口とは別の補助経路。",
+      "symbols": [
+        "AppearanceModels"
+      ],
+      "internal_imports": [
+        "worldgs/appearance_geometry.py",
+        "worldgs/layout_consistency.py"
+      ]
+    },
+    {
+      "file": "worldgs/appearance_reference.py",
+      "section": "worldgs",
+      "description": "参照画像を外観条件用に前処理する。物体ごとの独立T2I生成ではない。",
+      "symbols": [
+        "appearance_atlas"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/architecture_contract.py",
+      "section": "worldgs",
+      "description": "窓などの建築要素に、文章だけでなく実体の幾何データがあるか確認する。",
+      "symbols": [
+        "window_required",
+        "require_architecture",
+        "recover_architecture",
+        "validate_openings"
+      ],
+      "internal_imports": [
+        "worldgs/semantic_plan.py",
+        "worldgs/window_geometry.py"
+      ]
+    },
+    {
+      "file": "worldgs/architecture_masks_worker.py",
+      "section": "worldgs",
+      "description": "既存の建築マスクを再利用し、不足した対象だけ分割する分離環境用ワーカー。",
+      "symbols": [
+        "run"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/asset_worker.py",
+      "section": "worldgs",
+      "description": "SAM3分割・マスク修正・SAM3D復元を、それぞれ互換性のあるPython環境で実行する。",
+      "symbols": [
+        "segment",
+        "reconstruct",
+        "repair_masks"
+      ],
+      "internal_imports": [
+        "worldgs/scene_mask_audit.py"
+      ]
+    },
+    {
+      "file": "worldgs/attachment_placement.py",
+      "section": "worldgs",
+      "description": "実際の壁・天井面に対して剛体姿勢と等方スケールを調整し、多点接触と初期画像整合を確認する。",
+      "symbols": [
+        "plane_candidates",
+        "contact_probe",
+        "refine",
+        "audit"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/learned_scene.py",
+        "worldgs/multicontact_grounding.py"
+      ]
+    },
+    {
+      "file": "worldgs/camera_expansion.py",
+      "section": "worldgs",
+      "description": "候補不足時に、既存と異なる衝突回避カメラを追加する。",
+      "symbols": [
+        "additional_count",
+        "distinct_pose",
+        "expansion_candidates"
+      ],
+      "internal_imports": [
+        "worldgs/geometry.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/room_cameras.py"
+      ]
+    },
+    {
+      "file": "worldgs/controlled_finish.py",
+      "section": "worldgs",
+      "description": "比較実験の教師取得済み段階から学習・評価を再開する。",
+      "symbols": [
+        "finish"
+      ],
+      "internal_imports": [
+        "worldgs/appearance.py",
+        "worldgs/controlled_metrics.py",
+        "worldgs/controlled_object_eval.py",
+        "worldgs/controlled_revision.py",
+        "worldgs/front_alignment.py",
+        "worldgs/train.py"
+      ]
+    },
+    {
+      "file": "worldgs/controlled_metrics.py",
+      "section": "worldgs",
+      "description": "共通視点の深度・描画を比較する。未取得RGBを正解として捏造しない。",
+      "symbols": [
+        "evaluate"
+      ],
+      "internal_imports": [
+        "worldgs/controlled_revision.py"
+      ]
+    },
+    {
+      "file": "worldgs/controlled_object_eval.py",
+      "section": "worldgs",
+      "description": "凍結済みチェックポイントを物体が見える独立視点から評価する。",
+      "symbols": [
+        "evaluate"
+      ],
+      "internal_imports": [
+        "worldgs/controlled_revision.py",
+        "worldgs/geometry.py",
+        "worldgs/local_room.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/room_cameras.py"
+      ]
+    },
+    {
+      "file": "worldgs/controlled_revision.py",
+      "section": "worldgs",
+      "description": "固定メッシュに対する可視性診断と条件を揃えたGS比較実験を管理する。",
+      "symbols": [
+        "dump",
+        "digest",
+        "project_overlap",
+        "camera_quality",
+        "assess_v4",
+        "clone_tree",
+        "run",
+        "main"
+      ],
+      "internal_imports": [
+        "worldgs/appearance_geometry.py",
+        "worldgs/controlled_finish.py",
+        "worldgs/local_room.py",
+        "worldgs/local_runtime.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/reference_coverage.py",
+        "worldgs/reference_geometry.py",
+        "worldgs/reference_pipeline.py",
+        "worldgs/room_cameras.py",
+        "worldgs/room_verification.py",
+        "worldgs/semantic_revision.py"
+      ]
+    },
+    {
+      "file": "worldgs/coverage_sampling.py",
+      "section": "worldgs",
+      "description": "点数上限や間引き時にも、物体・空間の表面被覆を残す層化サンプリングを行う。",
+      "symbols": [
+        "component_stratified_seed_ids",
+        "stratified_seed_ids",
+        "coverage_drop_mask"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/depth_fusion.py",
+      "section": "worldgs",
+      "description": "逆深度の尺度合わせ、外れ値除去、RGB-D境界の継ぎ目処理を行う。",
+      "symbols": [
+        "align_inverse_depth",
+        "reject_depth_spikes",
+        "match_depth_seam",
+        "feather_color_seam",
+        "seam_jump",
+        "refine_prediction"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/detection_nms.py",
+      "section": "worldgs",
+      "description": "検出候補の重複を抑制し、採用する検出を選ぶ。",
+      "symbols": [
+        "select_detections"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/entity_inventory.py",
+      "section": "worldgs",
+      "description": "物体・部品の分類、インスタンス重複整理、親子要素の対応付けを行う。",
+      "symbols": [
+        "canonical",
+        "classify",
+        "_mask",
+        "overlap",
+        "merge_detections",
+        "attach_parts"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/expansion.py",
+      "section": "worldgs",
+      "description": "共有RGB-Dを段階的に補完する比較経路。通常のreference-firstメッシュ固定経路とは区別する。",
+      "symbols": [
+        "calibrated_depth",
+        "patch_geometry",
+        "filter_visibility_conflicts",
+        "SharedRGBDRenderer",
+        "expansion_poses",
+        "direction_prompt",
+        "generate_expanded_scene",
+        "repair_depth_scene"
+      ],
+      "internal_imports": [
+        "worldgs/depth_fusion.py",
+        "worldgs/geometry.py",
+        "worldgs/mesh_fusion.py",
+        "worldgs/mesh_pipeline.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/pipeline.py",
+        "worldgs/room.py"
+      ]
+    },
+    {
+      "file": "worldgs/external_references.py",
+      "section": "worldgs",
+      "description": "外部教師パックの検証・取込みと写真生成用ガイドの準備を行う。",
+      "symbols": [
+        "digest",
+        "validate_external",
+        "import_reference_pack",
+        "prepare_photograph_guides"
+      ],
+      "internal_imports": [
+        "worldgs/appearance.py",
+        "worldgs/appearance_geometry.py",
+        "worldgs/appearance_models.py",
+        "worldgs/front_alignment.py",
+        "worldgs/layout_consistency.py",
+        "worldgs/learned_references.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/scene_relations.py"
+      ]
+    },
+    {
+      "file": "worldgs/front_alignment.py",
+      "section": "worldgs",
+      "description": "初期画像のマスク・深度・カメラ・部屋を使い共同配置を調整し、再投影を監査する。",
+      "symbols": [
+        "crop_region",
+        "source_mask",
+        "projection",
+        "box_iou",
+        "estimate_floor",
+        "fit_front",
+        "_fit_front",
+        "audit_front",
+        "projection_fingerprint",
+        "validate_front_audit",
+        "ensure_front_geometry",
+        "refit_scene"
+      ],
+      "internal_imports": [
+        "worldgs/alignment_solver.py",
+        "worldgs/geometry.py",
+        "worldgs/learned_scene.py",
+        "worldgs/local_depth_worker.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/observation_rebase.py",
+        "worldgs/placement_constraints.py",
+        "worldgs/room_calibration.py",
+        "worldgs/scene_relations.py",
+        "worldgs/semantic_plan.py",
+        "worldgs/silhouette_fit.py"
+      ]
+    },
+    {
+      "file": "worldgs/geometry.py",
+      "section": "worldgs",
+      "description": "カメラ内部行列、投影・逆投影、深度メッシュ、簡易描画、OBJ保存の基礎演算を提供する。",
+      "symbols": [
+        "intrinsics",
+        "camera",
+        "lift",
+        "mesh",
+        "render_mesh",
+        "align_depth",
+        "write_obj"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/hole_repair.py",
+      "section": "worldgs",
+      "description": "観測の裏付けがある小穴だけを局所補修し、大きな未観測領域や開口を保持する。",
+      "symbols": [
+        "supported_patch_points",
+        "split_long_edges",
+        "repair_small_mesh_holes"
+      ],
+      "internal_imports": [
+        "worldgs/mesh_fusion.py"
+      ]
+    },
+    {
+      "file": "worldgs/image_openings.py",
+      "section": "worldgs",
+      "description": "画像上の開口とカメラ光線から、壁の窓領域を統合する。",
+      "symbols": [
+        "project_opening",
+        "integrate_image_openings"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/image_plan_stage.py",
+      "section": "worldgs",
+      "description": "画像由来の配置案を段階別に検証する。実メッシュがない段階に最終物理判定を課さない。",
+      "symbols": [
+        "validate_image_plan",
+        "mark_image_plan"
+      ],
+      "internal_imports": [
+        "worldgs/semantic_plan.py"
+      ]
+    },
+    {
+      "file": "worldgs/image_room.py",
+      "section": "worldgs",
+      "description": "部屋全体の初期画像から観測・物体一覧・切出しを作り、同じ画像に由来するメッシュ復元を準備する。",
+      "symbols": [
+        "image_digest",
+        "checked_box",
+        "source_crop",
+        "normalized_label",
+        "choose_front_detection",
+        "ground_completed_objects",
+        "VisualPlanner",
+        "plan_front",
+        "completion_views",
+        "prepare_image_room",
+        "retry_flat_assets"
+      ],
+      "internal_imports": [
+        "worldgs/expansion.py",
+        "worldgs/front_alignment.py",
+        "worldgs/geometry.py",
+        "worldgs/image_plan_stage.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/pipeline.py",
+        "worldgs/room.py",
+        "worldgs/room_method.py",
+        "worldgs/semantic_plan.py",
+        "worldgs/support_evidence.py",
+        "worldgs/visible_inventory.py"
+      ]
+    },
+    {
+      "file": "worldgs/instance_assignment.py",
+      "section": "worldgs",
+      "description": "複数物体と候補マスクを、重複や衝突を考慮して全体対応付けする。",
+      "symbols": [
+        "assign"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/instance_segmentation.py",
+      "section": "worldgs",
+      "description": "画像全体の分割候補を整理し、正例・負例点による自動再試行を行う。",
+      "symbols": [
+        "concept_queries",
+        "semantic_overlap",
+        "run"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/joint_object_placement.py",
+      "section": "worldgs",
+      "description": "支持階層と干渉グループを単位に複数物体の剛体配置を共同調整する。",
+      "symbols": [
+        "connected_components",
+        "hierarchy_order",
+        "coupled_proposals",
+        "separation_cost",
+        "refine_joint"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/learned_scene.py",
+        "worldgs/mesh_interference.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/reference_frame.py",
+        "worldgs/rigid_interference.py",
+        "worldgs/semantic_plan.py",
+        "worldgs/source_layout_guard.py"
+      ]
+    },
+    {
+      "file": "worldgs/joint_visibility_v2.py",
+      "section": "worldgs",
+      "description": "支持グラフ上のグループを動かし、初期画像の可視領域整合をシーン全体で評価する。",
+      "symbols": [
+        "pareto_improves",
+        "motion",
+        "repair"
+      ],
+      "internal_imports": [
+        "worldgs/learned_scene.py",
+        "worldgs/mesh_interference.py",
+        "worldgs/rigid_interference.py",
+        "worldgs/support_reassessment.py"
+      ]
+    },
+    {
+      "file": "worldgs/layout_consistency.py",
+      "section": "worldgs",
+      "description": "物体投影、領域ガイド、所有領域、配置の粗い整合性を扱う。",
+      "symbols": [
+        "category",
+        "projected_objects",
+        "synthesis_regions",
+        "layout_check",
+        "layout_contract",
+        "layout_displacement_loss",
+        "calibrate_source_parts",
+        "structure_palette_guide",
+        "surface_regions",
+        "ownership_check",
+        "source_exclusion_mask"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/layout_observability.py",
+      "section": "worldgs",
+      "description": "単眼から観測できる部屋寸法と不確かな寸法を分け、寸法制約を作る。",
+      "symbols": [
+        "policy",
+        "log_size_bounds",
+        "dimension_residuals"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/layout_solver.py",
+      "section": "worldgs",
+      "description": "資産の占有範囲と向きを使う床面配置ソルバー。",
+      "symbols": [
+        "solve_positions"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/learned_references.py",
+      "section": "worldgs",
+      "description": "同じメッシュに物理描画した参照画像と初期色を結び付ける。",
+      "symbols": [
+        "save_references"
+      ],
+      "internal_imports": [
+        "worldgs/mesh_pipeline.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/teacher_geometry.py"
+      ]
+    },
+    {
+      "file": "worldgs/learned_scene.py",
+      "section": "worldgs",
+      "description": "モデル環境起動、分割、復元、部屋組立、配置・支持調整、監査、保存をまとめるメッシュ生成の中心。",
+      "symbols": [
+        "backend_paths",
+        "run_worker",
+        "backend_environment",
+        "usable_image",
+        "configured_front_camera",
+        "learned_cameras",
+        "generate_images",
+        "assemble",
+        "accessory_mask_error",
+        "fit_supported_accessory",
+        "_fit_supported_accessory",
+        "settle_supported_accessory",
+        "contact_height",
+        "generate_learned_scene"
+      ],
+      "internal_imports": [
+        "worldgs/attachment_placement.py",
+        "worldgs/front_alignment.py",
+        "worldgs/geometry.py",
+        "worldgs/image_openings.py",
+        "worldgs/image_plan_stage.py",
+        "worldgs/image_room.py",
+        "worldgs/learned_references.py",
+        "worldgs/mask_handoff.py",
+        "worldgs/mesh_interference.py",
+        "worldgs/mesh_mask_feedback.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/multicontact_grounding.py",
+        "worldgs/occlusion_repair.py",
+        "worldgs/placement_constraints.py",
+        "worldgs/reference_coverage.py",
+        "worldgs/reference_frame.py",
+        "worldgs/rigid_interference.py",
+        "worldgs/room.py",
+        "worldgs/room_calibration.py",
+        "worldgs/sam_scene_pose.py",
+        "worldgs/scene_mask_audit.py",
+        "worldgs/scene_relations.py",
+        "worldgs/semantic_plan.py",
+        "worldgs/silhouette_repair.py",
+        "worldgs/support_evidence.py",
+        "worldgs/support_reassessment.py",
+        "worldgs/teacher_geometry.py",
+        "worldgs/visible_inventory.py",
+        "worldgs/window_geometry.py"
+      ]
+    },
+    {
+      "file": "worldgs/local_control_worker.py",
+      "section": "worldgs",
+      "description": "深度をモデル入力に与えるローカル条件付き画像生成ワーカー。",
+      "symbols": [
+        "load_model",
+        "run"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/local_depth_worker.py",
+      "section": "worldgs",
+      "description": "DA3を読み込み、深度とカメラ推定を返すワーカー。",
+      "symbols": [
+        "load_model",
+        "run"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/local_flux_worker.py",
+      "section": "worldgs",
+      "description": "ComfyUI環境でFLUXワークフローとサンプリング設定を構成する。ローカルモデルを使用する。",
+      "symbols": [
+        "upload_cached",
+        "geometry_appearance_start",
+        "prune_graph",
+        "configure_sampling",
+        "constrain_structure",
+        "run"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/local_image_server.py",
+      "section": "worldgs",
+      "description": "画像生成要求を逐次処理する常駐プロセス。無制限の先読みを行わない。",
+      "symbols": [
+        "main"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/local_model_server.py",
+      "section": "worldgs",
+      "description": "モデルをCPUに保持して再利用し、要求間でGPUを解放する標準入出力ワーカー。",
+      "symbols": [
+        "main"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/local_room.py",
+      "section": "worldgs",
+      "description": "初期画像生成、メッシュ組立呼出し、プロキシ読込と凍結スナップショットへの引継ぎを管理する。",
+      "symbols": [
+        "sha",
+        "write",
+        "load_proxy",
+        "validate_local",
+        "generate_room_views",
+        "create_local_proxy",
+        "generate_local_scene"
+      ],
+      "internal_imports": [
+        "worldgs/appearance.py",
+        "worldgs/appearance_geometry.py",
+        "worldgs/appearance_reference.py",
+        "worldgs/front_alignment.py",
+        "worldgs/image_room.py",
+        "worldgs/layout_consistency.py",
+        "worldgs/learned_references.py",
+        "worldgs/learned_scene.py",
+        "worldgs/local_runtime.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/proxy_completion.py",
+        "worldgs/reference_config.py",
+        "worldgs/reference_pipeline.py",
+        "worldgs/room_cameras.py",
+        "worldgs/room_verification.py",
+        "worldgs/scene_policy.py",
+        "worldgs/scene_relations.py",
+        "worldgs/train.py"
+      ]
+    },
+    {
+      "file": "worldgs/local_runtime.py",
+      "section": "worldgs",
+      "description": "ローカルFLUX画像生成・編集と分離したDA3推定への共通インターフェース。",
+      "symbols": [
+        "LocalRuntime",
+        "np_box"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/mask_handoff.py",
+      "section": "worldgs",
+      "description": "元画像マスクをハッシュとともに保存・受渡しし、復元入力が現行か確認する。",
+      "symbols": [
+        "file_sha",
+        "rgb_sha",
+        "pack_mask",
+        "persist_masks",
+        "read_original_mask",
+        "read_effective_mask",
+        "export_original_masks",
+        "reconstruction_signature",
+        "asset_inputs_current",
+        "architecture_references"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/mask_ownership.py",
+      "section": "worldgs",
+      "description": "正負の点プロンプトと同時所有領域調整を作る。不確かな画素を一方的に割り当てない。",
+      "symbols": [
+        "prompt_points",
+        "joint_ownership"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/mask_repair.py",
+      "section": "worldgs",
+      "description": "元マスクを保持しながらSAM再試行候補を選び、証拠に基づき有効マスクを修正する。",
+      "symbols": [
+        "choose",
+        "repair"
+      ],
+      "internal_imports": [
+        "worldgs/mask_ownership.py",
+        "worldgs/mask_repair_cache.py"
+      ]
+    },
+    {
+      "file": "worldgs/mask_repair_cache.py",
+      "section": "worldgs",
+      "description": "入力・出力・再投影のハッシュに結び付けた修正段階キャッシュ。完了処理の無駄な繰返しを防ぐ。",
+      "symbols": [
+        "sha",
+        "request",
+        "outputs",
+        "path_for",
+        "completed",
+        "store"
+      ],
+      "internal_imports": [
+        "worldgs/mask_handoff.py"
+      ]
+    },
+    {
+      "file": "worldgs/mesh_fusion.py",
+      "section": "worldgs",
+      "description": "RGB-Dを信頼度付きTSDFで統合し、メッシュ清掃・品質確認・表面点抽出を行う補助経路。",
+      "symbols": [
+        "open3d_mesh",
+        "mesh_quality",
+        "observation_masks",
+        "fuse_tsdf",
+        "clean_fused_mesh",
+        "surface_points",
+        "rebuild_mesh_scene"
+      ],
+      "internal_imports": [
+        "worldgs/expansion.py",
+        "worldgs/geometry.py",
+        "worldgs/hole_repair.py",
+        "worldgs/mesh_pipeline.py"
+      ]
+    },
+    {
+      "file": "worldgs/mesh_interference.py",
+      "section": "worldgs",
+      "description": "実メッシュの接触・交差候補を記録する。候補すべてを意味上の禁止貫通とはみなさない。",
+      "symbols": [
+        "CollisionState",
+        "world_meshes",
+        "record"
+      ],
+      "internal_imports": [
+        "worldgs/learned_scene.py",
+        "worldgs/semantic_plan.py"
+      ]
+    },
+    {
+      "file": "worldgs/mesh_mask_feedback.py",
+      "section": "worldgs",
+      "description": "組立→元画像への再投影→限定したマスク修正→影響資産の再復元を共通経路で行う。",
+      "symbols": [
+        "assemble_with_feedback"
+      ],
+      "internal_imports": [
+        "worldgs/learned_scene.py"
+      ]
+    },
+    {
+      "file": "worldgs/mesh_pipeline.py",
+      "section": "worldgs",
+      "description": "簡易メッシュシーン生成と接触画像の作成をまとめる補助経路。",
+      "symbols": [
+        "generate_mesh_scene",
+        "make_contact"
+      ],
+      "internal_imports": [
+        "worldgs/geometry.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/pipeline.py",
+        "worldgs/room.py",
+        "worldgs/teacher_geometry.py"
+      ]
+    },
+    {
+      "file": "worldgs/mesh_scene.py",
+      "section": "worldgs",
+      "description": "立体部品の構築、三角形の可視性付き描画、教師カメラ集合を提供する。",
+      "symbols": [
+        "look_at",
+        "rounded_box",
+        "build_components",
+        "MeshRenderer",
+        "camera_set",
+        "teacher_camera_set"
+      ],
+      "internal_imports": [
+        "worldgs/geometry.py",
+        "worldgs/room.py"
+      ]
+    },
+    {
+      "file": "worldgs/modern_detection.py",
+      "section": "worldgs",
+      "description": "SAM3を互換性のある別Python環境で起動する検出窓口。",
+      "symbols": [
+        "detect"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/multicontact_grounding.py",
+      "section": "worldgs",
+      "description": "支持面と複数接点を用い、初期画像の配置を保ちながら接地・姿勢を調整する。",
+      "symbols": [
+        "align_normals",
+        "contacts",
+        "plane_gaps",
+        "support_group",
+        "support_plane",
+        "Observation",
+        "refine"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/mesh_interference.py"
+      ]
+    },
+    {
+      "file": "worldgs/object_cameras.py",
+      "section": "worldgs",
+      "description": "物体の見え、輪郭、方向の新規性を考慮して部屋全体を撮るカメラ候補を作る。",
+      "symbols": [
+        "area_weights",
+        "direction_novelty",
+        "object_camera_plan",
+        "measure_view",
+        "ObjectViewSelection",
+        "verify_focus_visibility"
+      ],
+      "internal_imports": [
+        "worldgs/camera_expansion.py",
+        "worldgs/controlled_revision.py",
+        "worldgs/geometry.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/reference_cameras.py",
+        "worldgs/reference_coverage.py",
+        "worldgs/room_cameras.py"
+      ]
+    },
+    {
+      "file": "worldgs/observation_rebase.py",
+      "section": "worldgs",
+      "description": "初期画像への投影を維持しつつ、観測できない部屋寸法の過大推定を調整する。",
+      "symbols": [
+        "rebase"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/image_openings.py",
+        "worldgs/layout_observability.py",
+        "worldgs/semantic_plan.py",
+        "worldgs/window_geometry.py"
+      ]
+    },
+    {
+      "file": "worldgs/observed_architecture.py",
+      "section": "worldgs",
+      "description": "画像検出と光線・平面交点から窓やラグを既存プロキシへ追加する。",
+      "symbols": [
+        "ray_plane",
+        "observed_window",
+        "observed_rug"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/occlusion_repair.py",
+      "section": "worldgs",
+      "description": "新たな干渉を増やさない条件でグループ剛体探索を行い、遮蔽・所有領域を修正する。",
+      "symbols": [
+        "acceptable",
+        "repair_legacy",
+        "repair"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/joint_visibility_v2.py",
+        "worldgs/learned_scene.py",
+        "worldgs/mesh_interference.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/rigid_interference.py"
+      ]
+    },
+    {
+      "file": "worldgs/physical_render.py",
+      "section": "worldgs",
+      "description": "Blender側でUV付きメッシュ、PBR材質、照明、カメラを使い描画する。",
+      "symbols": [
+        "matte_room_finish",
+        "blender_camera_matrix",
+        "render"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/pipeline.py",
+      "section": "worldgs",
+      "description": "旧来の生成入口と互換呼出しを保持する。現在の標準入口はworldgs3.orchestrator。",
+      "symbols": [
+        "Models",
+        "generate_legacy",
+        "generate"
+      ],
+      "internal_imports": [
+        "worldgs/appearance.py",
+        "worldgs/appearance_geometry.py",
+        "worldgs/expansion.py",
+        "worldgs/geometry.py",
+        "worldgs/learned_scene.py",
+        "worldgs/local_depth_worker.py",
+        "worldgs/local_room.py",
+        "worldgs/local_runtime.py",
+        "worldgs/mesh_fusion.py",
+        "worldgs/mesh_pipeline.py",
+        "worldgs/modern_detection.py",
+        "worldgs/prompt_scene.py",
+        "worldgs/room_pipeline.py"
+      ]
+    },
+    {
+      "file": "worldgs/placement_constraints.py",
+      "section": "worldgs",
+      "description": "支持条件を入力として保持し、派生する接地高さを解決する。",
+      "symbols": [
+        "capture",
+        "bottom_y",
+        "resolve"
+      ],
+      "internal_imports": [
+        "worldgs/geometry.py"
+      ]
+    },
+    {
+      "file": "worldgs/ply.py",
+      "section": "worldgs",
+      "description": "Gaussian属性のPLY読書きとバイナリlittle-endian形式変換を扱う。座標変換本体はworldgs3.unity_export。",
+      "symbols": [
+        "read_gaussian_ply",
+        "write_gaussian_ply",
+        "convert",
+        "main"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/prompt_authority.py",
+      "section": "worldgs",
+      "description": "変更不能な入力プロンプトだけをユーザー要求の根拠にする。観測推論を新しい要求へ昇格させない。",
+      "symbols": [
+        "verified_relation",
+        "apply",
+        "validate_authority",
+        "normalize_audit"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/prompt_scene.py",
+      "section": "worldgs",
+      "description": "プロンプト物体一覧から簡易メッシュ・共有外観を作る補助的な生成経路。",
+      "symbols": [
+        "AppearanceRenderer",
+        "generate_prompt_scene"
+      ],
+      "internal_imports": [
+        "worldgs/mesh_pipeline.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/pipeline.py",
+        "worldgs/scene_plan.py",
+        "worldgs/surface_appearance.py",
+        "worldgs/teacher_geometry.py"
+      ]
+    },
+    {
+      "file": "worldgs/proxy_completion.py",
+      "section": "worldgs",
+      "description": "既存プロキシの補完を扱う。reference-firstの凍結引継ぎでは補完編集を行わない。",
+      "symbols": [
+        "complete_proxy"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/learned_references.py",
+        "worldgs/learned_scene.py",
+        "worldgs/observed_architecture.py",
+        "worldgs/pipeline.py",
+        "worldgs/teacher_geometry.py",
+        "worldgs/window_geometry.py"
+      ]
+    },
+    {
+      "file": "worldgs/reference_cameras.py",
+      "section": "worldgs",
+      "description": "部屋全体の基準・高密度カメラを作る。安全に置ける実数を扱い、同一姿勢で水増ししない。",
+      "symbols": [
+        "benchmark_cameras",
+        "worldmesh_cameras",
+        "closest_accepted",
+        "dense_camera_plan"
+      ],
+      "internal_imports": [
+        "worldgs/geometry.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/room_cameras.py"
+      ]
+    },
+    {
+      "file": "worldgs/reference_config.py",
+      "section": "worldgs",
+      "description": "参照生成・実験の既定設定を保持する。",
+      "symbols": [],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/reference_coverage.py",
+      "section": "worldgs",
+      "description": "粗いメッシュ描画から可視被覆を調べ、教師集合の被覆を保護する。",
+      "symbols": [
+        "scaled_intrinsics",
+        "observed",
+        "protect_training_coverage",
+        "audit_planned_coverage"
+      ],
+      "internal_imports": [
+        "worldgs/mesh_scene.py"
+      ]
+    },
+    {
+      "file": "worldgs/reference_frame.py",
+      "section": "worldgs",
+      "description": "画像寸法を画像自体から取得し、主点位置から幅・高さを誤推定しない。",
+      "symbols": [
+        "reference_image_size"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/reference_geometry.py",
+      "section": "worldgs",
+      "description": "画像エッジ等を使う参照整合の共通評価。物体名ごとの特例を入れない。",
+      "symbols": [
+        "edges",
+        "assess_reference"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/reference_pipeline.py",
+      "section": "worldgs",
+      "description": "教師実験の初期化、候補収集、データ検証・再利用・梱包・レビューを提供する比較用基盤。",
+      "symbols": [
+        "sha",
+        "write",
+        "boundaries",
+        "validate_reference_dataset",
+        "prepare_reference_experiment",
+        "initialize_experiment",
+        "render_benchmark",
+        "collect_candidates",
+        "write_review",
+        "uses_rgb",
+        "training_view_source",
+        "package_dataset",
+        "reuse_reference_evidence",
+        "run_reference_experiment",
+        "evaluate_reference_experiment",
+        "export_accepted_references"
+      ],
+      "internal_imports": [
+        "worldgs/appearance.py",
+        "worldgs/appearance_geometry.py",
+        "worldgs/appearance_reference.py",
+        "worldgs/front_alignment.py",
+        "worldgs/layout_consistency.py",
+        "worldgs/learned_references.py",
+        "worldgs/local_room.py",
+        "worldgs/local_runtime.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/reference_cameras.py",
+        "worldgs/reference_coverage.py",
+        "worldgs/reference_geometry.py",
+        "worldgs/reference_review.py",
+        "worldgs/room_verification.py",
+        "worldgs/scene_relations.py",
+        "worldgs/train.py"
+      ]
+    },
+    {
+      "file": "worldgs/reference_review.py",
+      "section": "worldgs",
+      "description": "保存された採否証拠から理由を説明するHTMLを作る。閾値を変更する処理ではない。",
+      "symbols": [
+        "name",
+        "missing_edges",
+        "diagnostic",
+        "write_review"
+      ],
+      "internal_imports": [
+        "worldgs/mesh_scene.py",
+        "worldgs/reference_geometry.py"
+      ]
+    },
+    {
+      "file": "worldgs/relation_transport.py",
+      "section": "worldgs",
+      "description": "関係推論JSON全体、全ID、欠落、重複、再試行、キャッシュを検証し、通信失敗を意味上のunknownと区別する。",
+      "symbols": [
+        "RelationTransportError",
+        "payload",
+        "validate",
+        "scene_schema",
+        "support_schema",
+        "collect",
+        "cache_valid"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/research_placement.py",
+      "section": "worldgs",
+      "description": "支持関係付き距離場・集団探索による実験的配置法。先行手法の完全再現や物理シミュレータではない。",
+      "symbols": [
+        "CollisionDistance",
+        "ResearchPlacement"
+      ],
+      "internal_imports": [
+        "worldgs/joint_object_placement.py",
+        "worldgs/learned_scene.py"
+      ]
+    },
+    {
+      "file": "worldgs/rigid_interference.py",
+      "section": "worldgs",
+      "description": "支持グループ単位で剛体探索し、元画像マスクを悪化させず干渉の改善を試みる。",
+      "symbols": [
+        "descendants",
+        "rigid_matrix",
+        "refine_legacy",
+        "refine"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/joint_object_placement.py",
+        "worldgs/learned_scene.py",
+        "worldgs/mesh_interference.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/reference_frame.py",
+        "worldgs/research_placement.py",
+        "worldgs/semantic_plan.py"
+      ]
+    },
+    {
+      "file": "worldgs/room.py",
+      "section": "worldgs",
+      "description": "解析的な部屋・家具足場、可視性、表面テクスチャ、配置書出しを扱う補助実装。",
+      "symbols": [
+        "pose_at",
+        "trajectory",
+        "make_layout",
+        "trace",
+        "surface_coordinates",
+        "Atlas",
+        "export_layout"
+      ],
+      "internal_imports": [
+        "worldgs/geometry.py"
+      ]
+    },
+    {
+      "file": "worldgs/room_calibration.py",
+      "section": "worldgs",
+      "description": "画像平面・深度・カメラの証拠から部屋寸法と配置を推定する。家具を均等に散らす目標は持たない。",
+      "symbols": [
+        "vertical_plane",
+        "camera_pose",
+        "resize_room",
+        "prepare",
+        "prior_only",
+        "save",
+        "geometric_residuals"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/layout_observability.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/room_enclosure.py"
+      ]
+    },
+    {
+      "file": "worldgs/room_cameras.py",
+      "section": "worldgs",
+      "description": "OpenCVのY下向き座標系で安全位置・適応候補・被覆重みを作る。",
+      "symbols": [
+        "safe_eye",
+        "nudge_eye",
+        "room_camera_plan",
+        "adaptive_candidates",
+        "visible_quality",
+        "coverage_weights",
+        "augment_coverage",
+        "rotational_order"
+      ],
+      "internal_imports": [
+        "worldgs/geometry.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/reference_coverage.py"
+      ]
+    },
+    {
+      "file": "worldgs/room_enclosure.py",
+      "section": "worldgs",
+      "description": "観測物体を切る壁候補を退け、単眼での部屋境界誤推定を抑える。",
+      "symbols": [
+        "containment",
+        "screen_planes"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/room_method.py",
+      "section": "worldgs",
+      "description": "部屋全体の初期画像プロンプト、保護領域、視差監査を定義する。",
+      "symbols": [
+        "whole_room_prompt",
+        "protection_mask",
+        "parallax_audit"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/room_pipeline.py",
+      "section": "worldgs",
+      "description": "部屋ベースの補助生成処理をまとめる。",
+      "symbols": [
+        "generate_room"
+      ],
+      "internal_imports": [
+        "worldgs/geometry.py",
+        "worldgs/pipeline.py",
+        "worldgs/room.py"
+      ]
+    },
+    {
+      "file": "worldgs/room_verification.py",
+      "section": "worldgs",
+      "description": "深度エッジ、輪郭、配置、追加検出を検証する比較経路。",
+      "symbols": [
+        "depth_edges",
+        "verify_depth",
+        "verify_layout",
+        "assess_extra_detections",
+        "camera_context",
+        "instance_boundaries"
+      ],
+      "internal_imports": [
+        "worldgs/layout_consistency.py"
+      ]
+    },
+    {
+      "file": "worldgs/runtime.py",
+      "section": "worldgs",
+      "description": "PyTorchライブラリのパスに空白がないか確認し、CUDAリンク失敗を早期に説明する。",
+      "symbols": [
+        "validate_torch_location"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/sam_detection_worker.py",
+      "section": "worldgs",
+      "description": "SAM3の概念指定から全画像のインスタンスマスクを得る。",
+      "symbols": [
+        "load_model",
+        "run"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/sam_scene_pose.py",
+      "section": "worldgs",
+      "description": "SAM3Dの標準姿勢メッシュを共有カメラ・ワールド座標へ変換し、初期配置する。",
+      "symbols": [
+        "camera_mesh",
+        "initialize"
+      ],
+      "internal_imports": [
+        "worldgs/multicontact_grounding.py",
+        "worldgs/room.py"
+      ]
+    },
+    {
+      "file": "worldgs/scene_contract.py",
+      "section": "worldgs",
+      "description": "画像証拠IDと許容する関係語彙を固定し、推論・検出の対応を保つ。",
+      "symbols": [
+        "relation_prefix",
+        "permits_relation_token",
+        "relation_logits_processor",
+        "label_family",
+        "identify_grounding",
+        "bind_evidence",
+        "evidence_covered"
+      ],
+      "internal_imports": [
+        "worldgs/entity_inventory.py"
+      ]
+    },
+    {
+      "file": "worldgs/scene_mask_audit.py",
+      "section": "worldgs",
+      "description": "画像全体のマスク欠落・重複と、メッシュ再投影の可視領域を監査する。",
+      "symbols": [
+        "collect",
+        "mask_report",
+        "audit_masks",
+        "compare_visible",
+        "audit_mesh"
+      ],
+      "internal_imports": [
+        "worldgs/mesh_scene.py"
+      ]
+    },
+    {
+      "file": "worldgs/scene_plan.py",
+      "section": "worldgs",
+      "description": "プロンプトの明示的な物体一覧を作る補助プランナー。画像由来の観測一覧とは分離する。",
+      "symbols": [
+        "requirements",
+        "plan_scene"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/scene_policy.py",
+      "section": "worldgs",
+      "description": "初期画像とメッシュの変更不能スナップショットを作り、安全に再開する。",
+      "symbols": [
+        "reference_snapshot",
+        "resume_reference_snapshot"
+      ],
+      "internal_imports": [
+        "worldgs/image_room.py"
+      ]
+    },
+    {
+      "file": "worldgs/scene_relations.py",
+      "section": "worldgs",
+      "description": "画像から復元単位・支持・取り付け関係を推定し、全IDの採用・保留を記録して組立へ渡す。",
+      "symbols": [
+        "normalize",
+        "infer",
+        "apply",
+        "prepare",
+        "load_reconstruction_plan"
+      ],
+      "internal_imports": [
+        "worldgs/image_room.py",
+        "worldgs/mask_handoff.py",
+        "worldgs/relation_transport.py"
+      ]
+    },
+    {
+      "file": "worldgs/semantic_plan.py",
+      "section": "worldgs",
+      "description": "LLM配置案のJSON解析、支持・サイズ・窓の正規化と段階に応じた検証を提供する。",
+      "symbols": [
+        "complete_json_object",
+        "extract_json",
+        "normalize_support_relations",
+        "normalize_size_locks",
+        "normalize_window",
+        "resolve_supports",
+        "object_bounds",
+        "validate_plan",
+        "repair_layout",
+        "plan_with_llm"
+      ],
+      "internal_imports": [
+        "worldgs/architecture_contract.py",
+        "worldgs/image_plan_stage.py",
+        "worldgs/layout_solver.py",
+        "worldgs/placement_constraints.py",
+        "worldgs/prompt_authority.py",
+        "worldgs/scene_contract.py",
+        "worldgs/support_evidence.py",
+        "worldgs/visible_inventory.py",
+        "worldgs/window_geometry.py"
+      ]
+    },
+    {
+      "file": "worldgs/semantic_revision.py",
+      "section": "worldgs",
+      "description": "新規RGB教師の意味整合を比較する補助監査。",
+      "symbols": [
+        "audit"
+      ],
+      "internal_imports": [
+        "worldgs/controlled_revision.py",
+        "worldgs/local_room.py",
+        "worldgs/local_runtime.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/reference_pipeline.py",
+        "worldgs/room_verification.py"
+      ]
+    },
+    {
+      "file": "worldgs/silhouette_fit.py",
+      "section": "worldgs",
+      "description": "可視マスクを使い、剛体姿勢と等方スケールを調整する。",
+      "symbols": [
+        "refine"
+      ],
+      "internal_imports": [
+        "worldgs/mesh_scene.py",
+        "worldgs/reference_coverage.py"
+      ]
+    },
+    {
+      "file": "worldgs/silhouette_repair.py",
+      "section": "worldgs",
+      "description": "初期画像への可視シルエットを使う、範囲を限定した配置修正。",
+      "symbols": [
+        "optimize_visible_pose",
+        "repair_scene"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py"
+      ]
+    },
+    {
+      "file": "worldgs/source_layout_guard.py",
+      "section": "worldgs",
+      "description": "共同変形の前後で画面上の配置証拠を比較し、初期構図を保つ。",
+      "symbols": [
+        "measure",
+        "preserves"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py"
+      ]
+    },
+    {
+      "file": "worldgs/support_evidence.py",
+      "section": "worldgs",
+      "description": "画像由来の支持・取り付け仮説を扱う。仮説はユーザーの追加要求ではない。",
+      "symbols": [
+        "normalize",
+        "infer",
+        "apply",
+        "fit_inferred_priors",
+        "mark_geometry_unresolved"
+      ],
+      "internal_imports": [
+        "worldgs/image_room.py",
+        "worldgs/placement_constraints.py",
+        "worldgs/relation_transport.py"
+      ]
+    },
+    {
+      "file": "worldgs/support_reassessment.py",
+      "section": "worldgs",
+      "description": "同じ初期画像と実形状で未解決の支持関係を再検討する。",
+      "symbols": [
+        "SourceAgreement",
+        "architecture_context",
+        "candidates",
+        "reassess"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/learned_scene.py",
+        "worldgs/mesh_interference.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/placement_constraints.py",
+        "worldgs/reference_frame.py",
+        "worldgs/rigid_interference.py"
+      ]
+    },
+    {
+      "file": "worldgs/surface_appearance.py",
+      "section": "worldgs",
+      "description": "三角形局所に外観を記憶し、生成結果を3D表面上で共有する。",
+      "symbols": [
+        "SurfaceAppearance"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/teacher_geometry.py",
+      "section": "worldgs",
+      "description": "教師メッシュ、配置、表面サンプル、構造の共通検証を提供する。",
+      "symbols": [
+        "validate_layout",
+        "mesh_digest",
+        "sample_teacher_surface",
+        "structure_report"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs/train.py",
+      "section": "worldgs",
+      "description": "旧来のGS学習・評価関数。標準の共有表面学習はworldgs3側で実行する。",
+      "symbols": [
+        "train",
+        "evaluate"
+      ],
+      "internal_imports": [
+        "worldgs/ply.py",
+        "worldgs/runtime.py",
+        "worldgs/train_mesh.py",
+        "worldgs/train_teacher.py"
+      ]
+    },
+    {
+      "file": "worldgs/train_mesh.py",
+      "section": "worldgs",
+      "description": "メッシュの複数位置描画を教師とする、位置も学習可能なGS比較経路。",
+      "symbols": [
+        "normal_quaternions",
+        "confidence_loss",
+        "foreground_coverage_loss",
+        "training_frame_index",
+        "train_mesh"
+      ],
+      "internal_imports": [
+        "worldgs/coverage_sampling.py",
+        "worldgs/layout_consistency.py",
+        "worldgs/physical_render.py",
+        "worldgs/ply.py",
+        "worldgs/runtime.py"
+      ]
+    },
+    {
+      "file": "worldgs/train_teacher.py",
+      "section": "worldgs",
+      "description": "変更不能なメッシュ表面サンプル上でGaussian外観を学習する比較経路。",
+      "symbols": [
+        "validate_teacher",
+        "train_teacher"
+      ],
+      "internal_imports": [
+        "worldgs/appearance.py",
+        "worldgs/coverage_sampling.py",
+        "worldgs/external_references.py",
+        "worldgs/front_alignment.py",
+        "worldgs/geometry.py",
+        "worldgs/local_room.py",
+        "worldgs/ply.py",
+        "worldgs/reference_pipeline.py",
+        "worldgs/runtime.py",
+        "worldgs/teacher_geometry.py",
+        "worldgs/train_mesh.py"
+      ]
+    },
+    {
+      "file": "worldgs/visible_inventory.py",
+      "section": "worldgs",
+      "description": "初期画像の物体一覧を発見・検出し、一覧や資産から重要要素が落ちていないか監査する。",
+      "symbols": [
+        "validate_inventory",
+        "discover",
+        "ground",
+        "missing_objects",
+        "audit_assets",
+        "audit_scene_elements",
+        "inventory_discrepancies"
+      ],
+      "internal_imports": [
+        "worldgs/entity_inventory.py",
+        "worldgs/image_room.py",
+        "worldgs/mask_handoff.py",
+        "worldgs/scene_contract.py",
+        "worldgs/semantic_plan.py"
+      ]
+    },
+    {
+      "file": "worldgs/window_geometry.py",
+      "section": "worldgs",
+      "description": "壁の開口と不透明な外側形状を明示的に構築する。",
+      "symbols": [
+        "window_bounds",
+        "add_window"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs3/__init__.py",
+      "section": "worldgs3",
+      "description": "Pythonパッケージの入口・パッケージ説明。ここで本生成を起動するものではない。",
+      "symbols": [],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs3/adaptive_surface_v2.py",
+      "section": "worldgs3",
+      "description": "面積だけでなく形状境界・投影需要・テクスチャ変化からGaussian点数を配分する。",
+      "symbols": [
+        "aggregate_demand",
+        "projected_demand",
+        "allocation",
+        "sample"
+      ],
+      "internal_imports": [
+        "worldgs3/sampling.py"
+      ]
+    },
+    {
+      "file": "worldgs3/camera_review.py",
+      "section": "worldgs3",
+      "description": "各カメラの3D位置、ガイド、教師、学習後GSを比較できるオフラインHTMLを作る。",
+      "symbols": [
+        "build"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs3/coherent_reference.py",
+      "section": "worldgs3",
+      "description": "元メッシュUVと初期画像を共有表面へ転写し、床・壁など未観測外観をワールド座標で補う。",
+      "symbols": [
+        "texel_positions",
+        "sample_uv",
+        "planar_color",
+        "floor_tile",
+        "complete"
+      ],
+      "internal_imports": [
+        "worldgs/mask_handoff.py",
+        "worldgs3/observed_detail_v2.py"
+      ]
+    },
+    {
+      "file": "worldgs3/comfy_client.py",
+      "section": "worldgs3",
+      "description": "ローカルComfyUIのHTTP要求、処理待機、画像取得を行う。",
+      "symbols": [
+        "ComfyUIClient"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs3/common.py",
+      "section": "worldgs3",
+      "description": "JSON保存、ファイルダイジェスト、要求フィンガープリントの共通処理。",
+      "symbols": [
+        "digest",
+        "save",
+        "fingerprint"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs3/conditioning.py",
+      "section": "worldgs3",
+      "description": "初期画像の視点指示を引き継がず、対象カメラ用の外観条件を作る補助処理。",
+      "symbols": [
+        "target_camera_context"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs3/end_to_end.py",
+      "section": "worldgs3",
+      "description": "完了した本生成の成果物と整合を検証する。単体テストや目視品質評価とは別。",
+      "symbols": [
+        "verify",
+        "main"
+      ],
+      "internal_imports": [
+        "worldgs/ply.py",
+        "worldgs/prompt_authority.py",
+        "worldgs3/observation_integrity.py",
+        "worldgs3/unity_export.py"
+      ]
+    },
+    {
+      "file": "worldgs3/observation_integrity.py",
+      "section": "worldgs3",
+      "description": "教師が同一の凍結シーンに由来することを必須のデータ不変条件として確認する。",
+      "symbols": [
+        "require_shared_observations"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs3/observed_detail_v2.py",
+      "section": "worldgs3",
+      "description": "所有物体と可視性が一意な初期画像の詳細だけを保存し、隠れた面のUVを不用意に上書きしない。",
+      "symbols": [
+        "unambiguous_region",
+        "preserve"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs3/orchestrator.py",
+      "section": "worldgs3",
+      "description": "標準生成の統括。プロキシとカメラを準備し、共有シーン教師生成へ渡す。再学習時も共有観測を確認する。",
+      "symbols": [
+        "run"
+      ],
+      "internal_imports": [
+        "worldgs3/observation_integrity.py",
+        "worldgs3/pipeline.py",
+        "worldgs3/train.py"
+      ]
+    },
+    {
+      "file": "worldgs3/pipeline.py",
+      "section": "worldgs3",
+      "description": "初期画像→メッシュ→カメラ候補→表面初期値を準備する。独立画像生成の比較経路も同じファイルに残る。",
+      "symbols": [
+        "run"
+      ],
+      "internal_imports": [
+        "worldgs/appearance_geometry.py",
+        "worldgs/appearance_reference.py",
+        "worldgs/camera_expansion.py",
+        "worldgs/local_room.py",
+        "worldgs/local_runtime.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/object_cameras.py",
+        "worldgs/reference_pipeline.py",
+        "worldgs3/common.py",
+        "worldgs3/conditioning.py",
+        "worldgs3/policy.py",
+        "worldgs3/preflight.py",
+        "worldgs3/review.py",
+        "worldgs3/sampling.py"
+      ]
+    },
+    {
+      "file": "worldgs3/policy.py",
+      "section": "worldgs3",
+      "description": "有効な幾何領域、RGB目的関数、固定データのハッシュ契約を定義する。",
+      "symbols": [
+        "geometric_support",
+        "rgb_objective",
+        "fixed_digest"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs3/preflight.py",
+      "section": "worldgs3",
+      "description": "本生成前にモデル、環境、バックエンド等の不足をまとめて検出する。",
+      "symbols": [
+        "check"
+      ],
+      "internal_imports": [
+        "worldgs/learned_scene.py",
+        "worldgs/local_runtime.py"
+      ]
+    },
+    {
+      "file": "worldgs3/review.py",
+      "section": "worldgs3",
+      "description": "処理途中から閲覧できる静的レビューHTMLを更新する。",
+      "symbols": [
+        "update"
+      ],
+      "internal_imports": [
+        "worldgs3/camera_review.py"
+      ]
+    },
+    {
+      "file": "worldgs3/sampling.py",
+      "section": "worldgs3",
+      "description": "物体を動かさず、面積を考慮してメッシュ表面にGaussian初期値を配置する。",
+      "symbols": [
+        "sample"
+      ],
+      "internal_imports": [
+        "worldgs/train_mesh.py",
+        "worldgs3/policy.py"
+      ]
+    },
+    {
+      "file": "worldgs3/shared_surface.py",
+      "section": "worldgs3",
+      "description": "全カメラに共通の表面RGB場を保持し、観測取込み・凍結・描画・保存を行う。",
+      "symbols": [
+        "SharedSurface"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "worldgs3/smoke.py",
+      "section": "worldgs3",
+      "description": "CUDAの実際の順伝播・逆伝播とRGB学習、バイナリPLY往復を小規模に確認する。",
+      "symbols": [
+        "main"
+      ],
+      "internal_imports": [
+        "worldgs/ply.py",
+        "worldgs3/common.py",
+        "worldgs3/train.py"
+      ]
+    },
+    {
+      "file": "worldgs3/train.py",
+      "section": "worldgs3",
+      "description": "GS学習窓口。データ方針に応じて共有表面学習へ分岐し、評価・PLY・レビューを保存する。",
+      "symbols": [
+        "train"
+      ],
+      "internal_imports": [
+        "worldgs/ply.py",
+        "worldgs/runtime.py",
+        "worldgs/train_mesh.py",
+        "worldgs3/common.py",
+        "worldgs3/policy.py",
+        "worldgs3/review.py",
+        "worldgs3/train_surface_v2.py",
+        "worldgs3/unity_export.py"
+      ]
+    },
+    {
+      "file": "worldgs3/train_surface_v2.py",
+      "section": "worldgs3",
+      "description": "中心をメッシュ表面アンカーに固定し、制限した接線方向の共分散、不透明度、RGBを学習する。",
+      "symbols": [
+        "train"
+      ],
+      "internal_imports": [
+        "worldgs/ply.py",
+        "worldgs/runtime.py",
+        "worldgs/train_mesh.py",
+        "worldgs3/common.py",
+        "worldgs3/policy.py",
+        "worldgs3/review.py",
+        "worldgs3/unity_export.py"
+      ]
+    },
+    {
+      "file": "worldgs3/unity_export.py",
+      "section": "worldgs3",
+      "description": "位置、回転、SH、カメラをOpenCVからUnity座標へ一括変換し、PLYとカメラ・取込説明を出力する。",
+      "symbols": [
+        "convert_values",
+        "camera_record",
+        "export"
+      ],
+      "internal_imports": [
+        "worldgs/ply.py"
+      ]
+    },
+    {
+      "file": "tests/fixtures/relation_array_36.json",
+      "section": "tests",
+      "description": "36物体の関係推論が配列で返った実例のテスト入力。全件を読めることの回帰確認に使う。"
+    },
+    {
+      "file": "tests/fixtures/support_response_truncated.txt",
+      "section": "tests",
+      "description": "途中で途切れた支持推論応答のテスト入力。通信・解析失敗をunknown扱いで通さないことを確認する。"
+    },
+    {
+      "file": "tests/test_active_repair.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ActiveRepairTest"
+      ],
+      "internal_imports": [
+        "worldgs/mask_handoff.py",
+        "worldgs/mask_repair.py",
+        "worldgs/occlusion_repair.py"
+      ]
+    },
+    {
+      "file": "tests/test_alignment_solver.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "AlignmentSolverTest"
+      ],
+      "internal_imports": [
+        "worldgs/alignment_solver.py"
+      ]
+    },
+    {
+      "file": "tests/test_appearance_policy.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "AppearancePolicyTest",
+        "SurfaceSamplingTest"
+      ],
+      "internal_imports": [
+        "worldgs3/policy.py",
+        "worldgs3/sampling.py"
+      ]
+    },
+    {
+      "file": "tests/test_architecture_contract.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ArchitectureContractTest"
+      ],
+      "internal_imports": [
+        "worldgs/architecture_contract.py"
+      ]
+    },
+    {
+      "file": "tests/test_camera_shortfall.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "frame",
+        "CameraShortfallTest"
+      ],
+      "internal_imports": [
+        "worldgs/object_cameras.py",
+        "worldgs/reference_cameras.py"
+      ]
+    },
+    {
+      "file": "tests/test_coherent_reference.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "CoherentReferenceTest"
+      ],
+      "internal_imports": [
+        "worldgs3/coherent_reference.py",
+        "worldgs3/shared_surface.py"
+      ]
+    },
+    {
+      "file": "tests/test_contact_footprint.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ContactFootprintTest"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/learned_scene.py",
+        "worldgs/mesh_scene.py"
+      ]
+    },
+    {
+      "file": "tests/test_detection_backend_path.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "DetectionBackendPathTest"
+      ],
+      "internal_imports": [
+        "worldgs/modern_detection.py"
+      ]
+    },
+    {
+      "file": "tests/test_entity_inventory.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "row",
+        "EntityInventoryTest"
+      ],
+      "internal_imports": [
+        "worldgs/entity_inventory.py",
+        "worldgs/visible_inventory.py"
+      ]
+    },
+    {
+      "file": "tests/test_evaluation_recovery.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "RecoveryTest"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "tests/test_evidence_specificity.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "EvidenceSpecificityTest"
+      ],
+      "internal_imports": [
+        "worldgs/scene_contract.py"
+      ]
+    },
+    {
+      "file": "tests/test_generality_evaluation.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "GeneralityEvaluationTest"
+      ],
+      "internal_imports": []
+    },
+    {
+      "file": "tests/test_hotel_v2.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "HotelV2Test",
+        "SurfaceExclusionTest",
+        "ProjectionDemandTest"
+      ],
+      "internal_imports": [
+        "worldgs/joint_visibility_v2.py",
+        "worldgs3/adaptive_surface_v2.py",
+        "worldgs3/observed_detail_v2.py",
+        "worldgs3/shared_surface.py"
+      ]
+    },
+    {
+      "file": "tests/test_image_openings.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ImageOpeningTest"
+      ],
+      "internal_imports": [
+        "worldgs/image_openings.py"
+      ]
+    },
+    {
+      "file": "tests/test_image_plan_stage.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ImagePlanStageTest"
+      ],
+      "internal_imports": [
+        "worldgs/image_plan_stage.py",
+        "worldgs/semantic_plan.py"
+      ]
+    },
+    {
+      "file": "tests/test_immutable_resume.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ImmutableResumeTest"
+      ],
+      "internal_imports": [
+        "worldgs/image_room.py",
+        "worldgs/scene_policy.py"
+      ]
+    },
+    {
+      "file": "tests/test_instance_assignment.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "InstanceAssignmentTest"
+      ],
+      "internal_imports": [
+        "worldgs/instance_assignment.py"
+      ]
+    },
+    {
+      "file": "tests/test_layout_observability.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ObservabilityTest",
+        "PriorOnlyFitTest",
+        "PartialImageEvidenceTest"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/geometry.py",
+        "worldgs/layout_observability.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/room_calibration.py"
+      ]
+    },
+    {
+      "file": "tests/test_mask_handoff.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "MaskHandoffTest",
+        "HandoffFollowupTest",
+        "DepthHandoffTest"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/mask_handoff.py"
+      ]
+    },
+    {
+      "file": "tests/test_mask_repair_cache.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "MaskRepairCacheTest"
+      ],
+      "internal_imports": [
+        "worldgs/mask_handoff.py",
+        "worldgs/mask_repair_cache.py"
+      ]
+    },
+    {
+      "file": "tests/test_mesh_interference.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "MeshInterferenceTest",
+        "SourcePreservationTest",
+        "JointPlacementTest"
+      ],
+      "internal_imports": [
+        "worldgs/joint_object_placement.py",
+        "worldgs/mesh_interference.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/rigid_interference.py"
+      ]
+    },
+    {
+      "file": "tests/test_multicontact_grounding.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "table",
+        "MultiContactGroundingTest"
+      ],
+      "internal_imports": [
+        "worldgs/multicontact_grounding.py"
+      ]
+    },
+    {
+      "file": "tests/test_observation_rebase.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "CommonFrameTest",
+        "OpeningContractTest",
+        "LegacyApertureTest",
+        "BoundaryEvidenceTest"
+      ],
+      "internal_imports": [
+        "worldgs/architecture_contract.py",
+        "worldgs/geometry.py",
+        "worldgs/observation_rebase.py",
+        "worldgs/room_calibration.py",
+        "worldgs/window_geometry.py"
+      ]
+    },
+    {
+      "file": "tests/test_placement_constraints.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "PlacementConstraintTest"
+      ],
+      "internal_imports": [
+        "worldgs/placement_constraints.py"
+      ]
+    },
+    {
+      "file": "tests/test_planner_output.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "PlannerOutputTest"
+      ],
+      "internal_imports": [
+        "worldgs/semantic_plan.py"
+      ]
+    },
+    {
+      "file": "tests/test_prompt_authority.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "PromptAuthorityTest",
+        "InitialPromptHandoffTest"
+      ],
+      "internal_imports": [
+        "worldgs/local_room.py",
+        "worldgs/prompt_authority.py",
+        "worldgs/room_method.py",
+        "worldgs/scene_contract.py"
+      ]
+    },
+    {
+      "file": "tests/test_provisional_support_bounds.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ProvisionalSupportBoundsTest"
+      ],
+      "internal_imports": [
+        "worldgs/semantic_plan.py"
+      ]
+    },
+    {
+      "file": "tests/test_reference_first.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ReferenceFirstTest"
+      ],
+      "internal_imports": [
+        "worldgs/appearance_reference.py",
+        "worldgs/scene_policy.py",
+        "worldgs/visible_inventory.py",
+        "worldgs3/conditioning.py"
+      ]
+    },
+    {
+      "file": "tests/test_reference_frame_contract.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ReferenceFrameContractTest"
+      ],
+      "internal_imports": [
+        "worldgs/learned_scene.py",
+        "worldgs/reference_frame.py"
+      ]
+    },
+    {
+      "file": "tests/test_relation_transport.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "row",
+        "RelationTransportTest",
+        "AttachmentGeometryTest"
+      ],
+      "internal_imports": [
+        "worldgs/attachment_placement.py",
+        "worldgs/geometry.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/placement_constraints.py",
+        "worldgs/relation_transport.py",
+        "worldgs/scene_relations.py"
+      ]
+    },
+    {
+      "file": "tests/test_research_placement.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ResearchPlacementTest"
+      ],
+      "internal_imports": [
+        "worldgs/joint_object_placement.py",
+        "worldgs/mesh_interference.py",
+        "worldgs/research_placement.py",
+        "worldgs/rigid_interference.py"
+      ]
+    },
+    {
+      "file": "tests/test_room_enclosure.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "RoomEnclosureTest",
+        "OpeningEvidenceTest"
+      ],
+      "internal_imports": [
+        "worldgs/room_calibration.py",
+        "worldgs/room_enclosure.py"
+      ]
+    },
+    {
+      "file": "tests/test_room_projection_regression.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "RoomProjectionRegressionTest"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/geometry.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/room_calibration.py"
+      ]
+    },
+    {
+      "file": "tests/test_room_support_joint.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "RoomCalibrationTest",
+        "SupportReassessmentTest",
+        "PlacementStageTest"
+      ],
+      "internal_imports": [
+        "worldgs/geometry.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/room_calibration.py",
+        "worldgs/semantic_plan.py",
+        "worldgs/support_reassessment.py"
+      ]
+    },
+    {
+      "file": "tests/test_saved_scene_contract.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SavedSceneContractTest"
+      ],
+      "internal_imports": [
+        "worldgs/scene_contract.py",
+        "worldgs/semantic_plan.py",
+        "worldgs/visible_inventory.py"
+      ]
+    },
+    {
+      "file": "tests/test_scene_contract.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SceneContractTest",
+        "MountedFixtureTest",
+        "RelationDecodingTest"
+      ],
+      "internal_imports": [
+        "worldgs/scene_contract.py",
+        "worldgs/semantic_plan.py",
+        "worldgs/visible_inventory.py"
+      ]
+    },
+    {
+      "file": "tests/test_scene_mask_audit.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SceneMaskAuditTest"
+      ],
+      "internal_imports": [
+        "worldgs/scene_mask_audit.py"
+      ]
+    },
+    {
+      "file": "tests/test_scene_relations.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SceneRelationsTest"
+      ],
+      "internal_imports": [
+        "worldgs/front_alignment.py",
+        "worldgs/geometry.py",
+        "worldgs/mask_handoff.py",
+        "worldgs/mask_ownership.py",
+        "worldgs/placement_constraints.py",
+        "worldgs/rigid_interference.py",
+        "worldgs/scene_relations.py",
+        "worldgs/source_layout_guard.py",
+        "worldgs/support_evidence.py",
+        "worldgs/support_reassessment.py"
+      ]
+    },
+    {
+      "file": "tests/test_shared_surface.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SharedSurfaceTest"
+      ],
+      "internal_imports": [
+        "worldgs3/observation_integrity.py",
+        "worldgs3/shared_surface.py"
+      ]
+    },
+    {
+      "file": "tests/test_silhouette_repair.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "VisiblePoseTest"
+      ],
+      "internal_imports": [
+        "worldgs/mesh_scene.py",
+        "worldgs/silhouette_repair.py"
+      ]
+    },
+    {
+      "file": "tests/test_source_silhouette_coordinates.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SilhouetteCoordinateTest"
+      ],
+      "internal_imports": [
+        "worldgs/geometry.py",
+        "worldgs/mesh_scene.py",
+        "worldgs/silhouette_fit.py"
+      ]
+    },
+    {
+      "file": "tests/test_support_evidence.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SupportEvidenceTest"
+      ],
+      "internal_imports": [
+        "worldgs/learned_scene.py",
+        "worldgs/placement_constraints.py",
+        "worldgs/research_placement.py",
+        "worldgs/semantic_plan.py",
+        "worldgs/support_evidence.py"
+      ]
+    },
+    {
+      "file": "tests/test_support_normalization.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SupportNormalizationTest",
+        "SupportHeightTest"
+      ],
+      "internal_imports": [
+        "worldgs/semantic_plan.py"
+      ]
+    },
+    {
+      "file": "tests/test_support_packing.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SupportPackingTest"
+      ],
+      "internal_imports": [
+        "worldgs/layout_solver.py"
+      ]
+    },
+    {
+      "file": "tests/test_unity_coordinates.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "UnityCoordinatesTest"
+      ],
+      "internal_imports": [
+        "worldgs/ply.py",
+        "worldgs3/unity_export.py"
+      ]
+    },
+    {
+      "file": "tests/test_visible_inventory.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "VisibleInventoryTest",
+        "CompletenessAuditTest"
+      ],
+      "internal_imports": [
+        "worldgs/instance_assignment.py",
+        "worldgs/semantic_plan.py",
+        "worldgs/visible_inventory.py"
+      ]
+    },
+    {
+      "file": "worldgs/camera_review_template.html",
+      "section": "assets",
+      "description": "カメラ配置と視点別画像を閲覧するHTMLテンプレート。生成器がデータを埋め込んで出力する。"
+    },
+    {
+      "file": "worldgs3/WorldGSCameraImport.cs",
+      "section": "assets",
+      "description": "Unity Editorでcameras_unity.jsonを読み込み、出力済みのUnity座標・回転でカメラを作成する。PLYと同じ変換契約を使う。"
+    },
+    {
+      "file": "worldgs3/WorldGSCameraIntrinsics.cs",
+      "section": "assets",
+      "description": "Unityカメラへ焦点距離・主点を含む内部行列を適用する。通常の画角指定だけで起きる投影ずれを防ぐ。"
+    },
+    {
+      "file": "worldgs3/camera_review_template.html",
+      "section": "assets",
+      "description": "カメラ配置と視点別画像を閲覧するHTMLテンプレート。生成器がデータを埋め込んで出力する。"
+    }
+  ]
+}

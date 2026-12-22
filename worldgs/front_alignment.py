@@ -172,7 +172,22 @@ def _fit_front(plan, meshes, folder, *, max_nfev=180):
         from .room_calibration import camera_pose
         pose=camera_pose([cx,cy,cz],angle,yaw)
         return intrinsics(image.width,float(f)),pose
-    def points(j,values):
+    mesh_extents=np.asarray([m.extents for m in meshes])
+    mesh_bottoms=np.asarray([m.bounds[1,1] for m in meshes])
+    observed_index={o['id']:j for j,(_,o) in enumerate(observed)}
+    def context(values):
+        Kc,Pc=camera(values)
+        heights={other['id']:mesh_extents[k,1]*np.exp(values[4+n*4+2]) for n,(k,other) in enumerate(observed)}
+        candidate_plan=plan
+        if joint:
+            candidate_objects=[]
+            for original in plan['objects']:
+                copy_obj=dict(original);n=observed_index.get(original['id'])
+                if n is not None:copy_obj['position']=values[4+4*n:6+4*n].tolist()
+                candidate_objects.append(copy_obj)
+            candidate_plan=dict(plan,room=dict(plan['room'],size=room_size(values).tolist()),objects=candidate_objects,reference_intrinsics=Kc.tolist(),front_alignment=dict(camera_to_world=Pc.tolist()))
+        return Kc,Pc,heights,candidate_plan,{o['id']:o for o in candidate_plan['objects']}
+    def points(j,values,prepared=None):
         i,obj=observed[j]
         x,z,scale,yaw=values[4+j*4:8+j*4]
         v=samples[j]*np.exp(scale)
@@ -180,27 +195,23 @@ def _fit_front(plan, meshes, folder, *, max_nfev=180):
         R=np.array([[np.cos(a),0,np.sin(a)],[0,1,0],[-np.sin(a),0,np.cos(a)]])
         v=v@R.T
         # Ground contact is exact, mesh shape/aspect ratio stays unchanged.
-        top=meshes[i].bounds[1,1]*np.exp(scale)
+        top=mesh_bottoms[i]*np.exp(scale)
         from .placement_constraints import bottom_y
-        heights={other['id']:meshes[k].extents[1]*np.exp(values[4+n*4+2]) for n,(k,other) in enumerate(observed)}
-        candidate_plan=plan;candidate_obj=obj
-        if joint:
-            Kc,Pc=camera(values)
-            candidate_objects=[]
-            for original in plan['objects']:
-                copy_obj=dict(original)
-                for n,(_,entry) in enumerate(observed):
-                    if entry['id']==original['id']:copy_obj['position']=values[4+4*n:6+4*n].tolist()
-                candidate_objects.append(copy_obj)
-            candidate_plan=dict(plan,room=dict(plan['room'],size=room_size(values).tolist()),objects=candidate_objects,reference_intrinsics=Kc.tolist(),front_alignment=dict(camera_to_world=Pc.tolist()))
-            candidate_obj=next(o for o in candidate_objects if o['id']==obj['id'])
+        _,_,heights,candidate_plan,candidate_objects=context(values) if prepared is None else prepared
+        candidate_obj=candidate_objects[obj['id']]
         return v+np.array([x,bottom_y(candidate_plan,candidate_obj,heights)-top,z])
+    from .semantic_plan import object_bounds
+    base_projected={}
+    for obj in plan['objects']:
+        lo,hi=object_bounds(obj,h)
+        base_projected[obj['id']]=(np.asarray(obj['position']), (hi-lo)[[0,2]]/2)
     def residual(values):
-        K,pose=camera(values)
+        prepared=context(values)
+        K,pose=prepared[:2]
         w,h,l=room_size(values)
         residuals=[(values[0]-fov)/30,(values[1]-(h/2-1.3))/.6,(values[3]-pitch)/.3]
         for j,(i,obj) in enumerate(observed):
-            v=points(j,values)
+            v=points(j,values,prepared)
             box,z=projection(v,K,pose,size)
             target=targets[j]
             error=box-target
@@ -229,15 +240,11 @@ def _fit_front(plan, meshes, folder, *, max_nfev=180):
             logs=np.array([values[6+4*j] for j,(_,o) in enumerate(observed) if not o.get('size_locked')])
             if len(logs):residuals.extend(((logs-logs.mean())*.8).tolist())
             residuals.extend((np.maximum(abs(pose[:3,3])-np.array([w,h,l])/2+.05,0)*5).tolist())
-        from .semantic_plan import object_bounds
-        projected = {}
-        for obj in plan['objects']:
-            lo, hi = object_bounds(obj, h)
-            projected[obj['id']] = (np.asarray(obj['position']), (hi-lo)[[0,2]]/2)
+        projected = dict(base_projected)
         for j, (i, obj) in enumerate(observed):
             x, z, logscale, yaw = values[4+j*4:8+j*4]
             angle = np.deg2rad(obj['yaw']) + yaw
-            extent = meshes[i].extents * np.exp(logscale)
+            extent = mesh_extents[i] * np.exp(logscale)
             half = np.array([abs(np.cos(angle))*extent[0]+abs(np.sin(angle))*extent[2],
                              abs(np.sin(angle))*extent[0]+abs(np.cos(angle))*extent[2]])/2
             projected[obj['id']] = (np.array([x,z]),half)
@@ -249,19 +256,17 @@ def _fit_front(plan, meshes, folder, *, max_nfev=180):
                 residuals.append(max(0.,float(np.linalg.norm(gap))-.65)*10)
         return np.asarray(residuals)
     before=np.linalg.norm(residual(initial))
-    solved=least_squares(residual,initial,bounds=(lower,upper),loss='soft_l1',f_scale=.3,max_nfev=max_nfev)
-    # Bounding-box objectives can have a poor local minimum near zero yaw for
-    # symmetric shelves. Try alternate coarse orientations only for bad fits.
-    yaw_trials=[]
-    for j,(i,obj) in enumerate(observed):
-        K0,pose0=camera(solved.x)
-        current_box=projection(points(j,solved.x),K0,pose0,size)[0]
-        if box_iou(current_box,targets[j])>=.75:continue
-        for angle in (-np.pi+.01,-np.pi/2,-np.pi/4,np.pi/4,np.pi/2,np.pi-.01):
-            start=solved.x.copy();start[7+j*4]=np.clip(angle,lower[7+j*4]+1e-6,upper[7+j*4]-1e-6)
-            candidate=least_squares(residual,start,bounds=(lower,upper),loss='soft_l1',f_scale=.3,max_nfev=max_nfev)
-            yaw_trials.append(dict(id=obj['id'],initial_yaw_degrees=float(np.rad2deg(angle)),cost=float(candidate.cost)))
-            if candidate.cost<solved.cost:solved=candidate
+    from .alignment_solver import solve,sparsity
+    from .room_calibration import geometric_residuals
+    K0,P0=camera(initial)
+    geometric_count=len(geometric_residuals(calibration,room_size(initial),K0,P0)) if joint else 0
+    pattern=sparsity(plan,observed,joint,room_start,depths,geometric_count)
+    fingerprint=json.dumps(dict(initial=np.asarray(initial).tolist(),lower=lower,upper=upper,
+        objects=original_objects,targets=[v.tolist() for v in targets],depths=depths,depth_log_sigmas=depth_log_sigmas,
+        calibration=calibration,extents=mesh_extents.tolist(),bottoms=mesh_bottoms.tolist(),
+        samples_sha256=hashlib.sha256(b''.join(v.tobytes() for v in samples)).hexdigest(),
+        source_sha256=hashlib.sha256((folder/'source_front.png').read_bytes()).hexdigest(),max_nfev=max_nfev),sort_keys=True)
+    solved,yaw_trials,solver_metrics=solve(residual,initial,lower,upper,pattern,observed,plan,points,camera,targets,size,folder,max_nfev,fingerprint)
     def constrain_to_room(values):
         constrained = np.array(values, copy=True)
         w,h,l=room_size(constrained)
@@ -324,7 +329,7 @@ def _fit_front(plan, meshes, folder, *, max_nfev=180):
         box=fitted_boxes[j]
         rows.append(dict(id=obj['id'],source_box=targets[j].tolist(),before_box=oldbox.tolist(),after_box=box.tolist(),
                          before_iou=box_iou(oldbox,targets[j]),after_iou=box_iou(box,targets[j])))
-    report=dict(silhouette_refinement=silhouette_refinement,yaw_multistart=yaw_trials,method='robust front reprojection with optional MoGe camera/depth/floor priors',
+    report=dict(alignment_solver=solver_metrics,silhouette_refinement=silhouette_refinement,yaw_multistart=yaw_trials,method='robust front reprojection with optional MoGe camera/depth/floor priors',
         reference='source segmentation, not independent 3D ground truth',floor=floor,depth_consistency='camera-height-gauge robust log median depth v1',
         objective_before=float(before),objective_after=after_objective,
         optimized_fov=float(values[0]),camera_to_world=pose.tolist(),objects=rows,

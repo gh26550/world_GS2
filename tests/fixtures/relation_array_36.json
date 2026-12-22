@@ -1,0 +1,254 @@
+[
+  {
+    "id": "blackboard_00",
+    "parent": "wall",
+    "kind": "attached_to",
+    "confidence": "observed",
+    "evidence": "Blackboard is mounted on the wall, centered between the window and whiteboard."
+  },
+  {
+    "id": "whiteboard_00",
+    "parent": "wall",
+    "kind": "attached_to",
+    "confidence": "observed",
+    "evidence": "Whiteboard is mounted on the wall to the right of the blackboard."
+  },
+  {
+    "id": "light_fixture_00",
+    "parent": "ceiling",
+    "kind": "attached_to",
+    "confidence": "observed",
+    "evidence": "Light fixture is mounted to the ceiling above the blackboard."
+  },
+  {
+    "id": "light_fixture_01",
+    "parent": "ceiling",
+    "kind": "attached_to",
+    "confidence": "observed",
+    "evidence": "Light fixture is mounted to the ceiling above the whiteboard."
+  },
+  {
+    "id": "marker_00",
+    "parent": "blackboard_00",
+    "kind": "attached_to",
+    "confidence": "observed",
+    "evidence": "Marker is attached to the bottom edge of the blackboard."
+  },
+  {
+    "id": "eraser_00",
+    "parent": "blackboard_00",
+    "kind": "attached_to",
+    "confidence": "observed",
+    "evidence": "Eraser is attached to the bottom edge of the blackboard."
+  },
+  {
+    "id": "desk_00",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Desk legs are planted on the floor."
+  },
+  {
+    "id": "desk_01",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Desk legs are planted on the floor."
+  },
+  {
+    "id": "desk_02",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Desk legs are planted on the floor."
+  },
+  {
+    "id": "desk_03",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Desk legs are planted on the floor."
+  },
+  {
+    "id": "desk_04",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Desk legs are planted on the floor."
+  },
+  {
+    "id": "desk_05",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Desk legs are planted on the floor."
+  },
+  {
+    "id": "desk_06",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Desk legs are planted on the floor."
+  },
+  {
+    "id": "desk_07",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Desk legs are planted on the floor."
+  },
+  {
+    "id": "desk_08",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Desk legs are planted on the floor."
+  },
+  {
+    "id": "desk_09",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Desk legs are planted on the floor."
+  },
+  {
+    "id": "desk_10",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Desk legs are planted on the floor."
+  },
+  {
+    "id": "desk_11",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Desk legs are planted on the floor."
+  },
+  {
+    "id": "desk_12",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Desk legs are planted on the floor."
+  },
+  {
+    "id": "desk_13",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Desk legs are planted on the floor."
+  },
+  {
+    "id": "chair_00",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Chair legs are planted on the floor."
+  },
+  {
+    "id": "chair_01",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Chair legs are planted on the floor."
+  },
+  {
+    "id": "chair_02",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Chair legs are planted on the floor."
+  },
+  {
+    "id": "chair_03",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Chair legs are planted on the floor."
+  },
+  {
+    "id": "chair_04",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Chair legs are planted on the floor."
+  },
+  {
+    "id": "chair_05",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Chair legs are planted on the floor."
+  },
+  {
+    "id": "chair_06",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Chair legs are planted on the floor."
+  },
+  {
+    "id": "chair_07",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Chair legs are planted on the floor."
+  },
+  {
+    "id": "chair_08",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Chair legs are planted on the floor."
+  },
+  {
+    "id": "chair_09",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Chair legs are planted on the floor."
+  },
+  {
+    "id": "chair_10",
+    "parent": "floor",
+    "kind": "standing_on",
+    "confidence": "observed",
+    "evidence": "Chair legs are planted on the floor."
+  },
+  {
+    "id": "book_00",
+    "parent": "desk_00",
+    "kind": "resting_on",
+    "confidence": "observed",
+    "evidence": "Book is resting on the surface of desk_00."
+  },
+  {
+    "id": "book_01",
+    "parent": "desk_12",
+    "kind": "resting_on",
+    "confidence": "observed",
+    "evidence": "Book is resting on the surface of desk_12."
+  },
+  {
+    "id": "book_02",
+    "parent": "desk_01",
+    "kind": "resting_on",
+    "confidence": "observed",
+    "evidence": "Book is resting on the surface of desk_01."
+  },
+  {
+    "id": "book_03",
+    "parent": "desk_03",
+    "kind": "resting_on",
+    "confidence": "observed",
+    "evidence": "Book is resting on the surface of desk_03."
+  },
+  {
+    "id": "book_04",
+    "parent": "desk_06",
+    "kind": "resting_on",
+    "confidence": "observed",
+    "evidence": "Book is resting on the surface of desk_06."
+  }
+]

@@ -34,12 +34,18 @@ def repair(entries,root):
     model=processor=None;reports=[]
     for source,rows in collect(entries).items():
         masks=[row[1] for row in rows];union=np.sum(masks,axis=0)
+        try:from mask_repair_cache import completed as repair_completed,store as store_repair
+        except ModuleNotFoundError:from .mask_repair_cache import completed as repair_completed,store as store_repair
         image=Image.open(source).convert('RGB');state=None;events=[];proposals=[]
         base=rows[0][3].parent.parent;projected={}
         feedback=base/'source_visible_ownership.npz';audit=base/'source_mesh_consistency.json'
         if feedback.exists() and audit.exists() and json.loads(audit.read_text()).get('source_sha256')==file_sha(source):
             with np.load(feedback) as data:visible=data['owners'];names=data['names'].tolist()
             if visible.shape==masks[0].shape:projected={name:visible==n for n,name in enumerate(names)}
+        feedback_valid=bool(projected)
+        if repair_completed(source,rows,feedback_valid):
+            print('Reused completed source-mask repair: '+source.name,flush=True)
+            continue
         for i,(identity,original,record,folder) in enumerate(rows):
             others=(union-original.astype(int))>0
             contested=original & others
@@ -86,5 +92,8 @@ def repair(entries,root):
         if path.exists():
             archive=path.parent/'mask_repair_rounds';archive.mkdir(exist_ok=True);(archive/(str(len(list(archive.glob('*.json')))+1).zfill(3)+'.json')).write_text(path.read_text())
         path.write_text(json.dumps(dict(version=2,events=events,summary=summary,policy='simultaneous source ownership; uncertain pixels retained; reprojection only selects SAM seeds; no hidden completion'),indent=2));reports.append(str(path))
+        # Persist hashes after export so identical resume does not carve masks again.
+        refreshed=collect(entries).get(source,[])
+        store_repair(source,refreshed,feedback_valid)
     audit_masks(entries)
     return reports
