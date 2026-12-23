@@ -371,8 +371,8 @@ def plan_with_llm(prompt, output, room_size=None, model_id=None, visual_observat
                     ]
                 if visible_inventory:
                     from .visible_inventory import missing_objects
-                    from .scene_contract import bind_evidence
-                    bind_evidence(plan,visible_inventory)
+                    from .evidence_binding_repair import bind_or_repair
+                    bind_or_repair(plan,visible_inventory,ask,output)
                     absent=missing_objects(plan,visible_inventory)
                     plan['image_inventory_review']=dict(missing=absent,role='diagnostic_only',generation_gate=False)
                 if support_evidence is not None:

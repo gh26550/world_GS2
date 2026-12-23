@@ -1,8 +1,216 @@
 {
-  "revision": "world_GS2_entrypoint_cleanup_v1",
-  "count": 202,
+  "revision": "world_GS2_evidence_binding_repair_v1",
+  "count": 204,
   "scope": "export_manifest.json core_files_sha256 (including separately stored experiments and tests)",
   "files": [
+    {
+      "file": "experiments/__init__.py",
+      "section": "experiments",
+      "description": "パッケージの構成を定義する。単独で本生成を起動する入口ではない。",
+      "symbols": []
+    },
+    {
+      "file": "experiments/evaluate_generality.py",
+      "section": "experiments",
+      "description": "固定条件の複数部屋評価を実行し、入力回復・進捗・結果ページを保存する。",
+      "symbols": [
+        "save",
+        "hashes",
+        "progress",
+        "page",
+        "recover_inputs",
+        "main"
+      ]
+    },
+    {
+      "file": "experiments/generality_metrics.py",
+      "section": "experiments",
+      "description": "保留した合成視点で描画忠実度を測る。実世界の正解形状に対する精度評価ではない。",
+      "symbols": [
+        "camera_key",
+        "run"
+      ]
+    },
+    {
+      "file": "experiments/independent_teachers.py",
+      "section": "experiments",
+      "description": "視点ごとに画像を生成する比較用の旧pipeline。標準生成からは呼び出さない。",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "file": "experiments/legacy/__init__.py",
+      "section": "experiments",
+      "description": "パッケージの構成を定義する。単独で本生成を起動する入口ではない。",
+      "symbols": []
+    },
+    {
+      "file": "experiments/legacy/local_room_views.py",
+      "section": "experiments",
+      "description": "旧ローカル視点教師生成と検証、旧参照実験への引継ぎ。標準生成からは呼び出さない。",
+      "symbols": [
+        "sha",
+        "write",
+        "load_proxy",
+        "validate_local",
+        "generate_room_views",
+        "generate_local_scene"
+      ]
+    },
+    {
+      "file": "experiments/legacy/worldgs/__init__.py",
+      "section": "experiments",
+      "description": "パッケージの構成を定義する。単独で本生成を起動する入口ではない。",
+      "symbols": []
+    },
+    {
+      "file": "experiments/legacy/worldgs/controlled_finish.py",
+      "section": "experiments",
+      "description": "比較実験の教師取得済み段階から学習・評価を再開する。",
+      "symbols": [
+        "finish"
+      ]
+    },
+    {
+      "file": "experiments/legacy/worldgs/controlled_metrics.py",
+      "section": "experiments",
+      "description": "共通視点の深度・描画を比較する。未取得RGBを正解として捏造しない。",
+      "symbols": [
+        "evaluate"
+      ]
+    },
+    {
+      "file": "experiments/legacy/worldgs/controlled_object_eval.py",
+      "section": "experiments",
+      "description": "凍結済みチェックポイントを物体が見える独立視点から評価する。",
+      "symbols": [
+        "evaluate"
+      ]
+    },
+    {
+      "file": "experiments/legacy/worldgs/controlled_revision.py",
+      "section": "experiments",
+      "description": "固定メッシュに対する可視性診断と条件を揃えたGS比較実験を管理する。",
+      "symbols": [
+        "dump",
+        "digest",
+        "project_overlap",
+        "camera_quality",
+        "assess_v4",
+        "clone_tree",
+        "run",
+        "main"
+      ]
+    },
+    {
+      "file": "experiments/legacy/worldgs/mesh_pipeline.py",
+      "section": "experiments",
+      "description": "簡易メッシュシーン生成と接触画像の作成をまとめる補助経路。",
+      "symbols": [
+        "generate_mesh_scene",
+        "make_contact"
+      ]
+    },
+    {
+      "file": "experiments/legacy/worldgs/pipeline.py",
+      "section": "experiments",
+      "description": "旧来の生成入口と互換呼出しを保持する。現在の標準入口はworldgs3.orchestrator。",
+      "symbols": [
+        "Models",
+        "generate_legacy",
+        "generate"
+      ]
+    },
+    {
+      "file": "experiments/legacy/worldgs/prompt_scene.py",
+      "section": "experiments",
+      "description": "プロンプト物体一覧から簡易メッシュ・共有外観を作る補助的な生成経路。",
+      "symbols": [
+        "AppearanceRenderer",
+        "generate_prompt_scene"
+      ]
+    },
+    {
+      "file": "experiments/legacy/worldgs/reference_pipeline.py",
+      "section": "experiments",
+      "description": "教師実験の初期化、候補収集、データ検証・再利用・梱包・レビューを提供する比較用基盤。",
+      "symbols": [
+        "sha",
+        "write",
+        "boundaries",
+        "validate_reference_dataset",
+        "prepare_reference_experiment",
+        "initialize_experiment",
+        "render_benchmark",
+        "collect_candidates",
+        "write_review",
+        "uses_rgb",
+        "training_view_source",
+        "package_dataset",
+        "reuse_reference_evidence",
+        "run_reference_experiment",
+        "evaluate_reference_experiment",
+        "export_accepted_references"
+      ]
+    },
+    {
+      "file": "experiments/legacy/worldgs/reference_review.py",
+      "section": "experiments",
+      "description": "保存された採否証拠から理由を説明するHTMLを作る。閾値を変更する処理ではない。",
+      "symbols": [
+        "name",
+        "missing_edges",
+        "diagnostic",
+        "write_review"
+      ]
+    },
+    {
+      "file": "experiments/legacy/worldgs/room_pipeline.py",
+      "section": "experiments",
+      "description": "部屋ベースの補助生成処理をまとめる。",
+      "symbols": [
+        "generate_room"
+      ]
+    },
+    {
+      "file": "experiments/legacy/worldgs/semantic_revision.py",
+      "section": "experiments",
+      "description": "新規RGB教師の意味整合を比較する補助監査。",
+      "symbols": [
+        "audit"
+      ]
+    },
+    {
+      "file": "experiments/legacy/worldgs/train.py",
+      "section": "experiments",
+      "description": "旧来のGS学習・評価関数。標準の共有表面学習はworldgs3側で実行する。",
+      "symbols": [
+        "train",
+        "evaluate"
+      ]
+    },
+    {
+      "file": "experiments/legacy/worldgs/train_mesh.py",
+      "section": "experiments",
+      "description": "メッシュの複数位置描画を教師とする、位置も学習可能なGS比較経路。",
+      "symbols": [
+        "normal_quaternions",
+        "confidence_loss",
+        "foreground_coverage_loss",
+        "training_frame_index",
+        "train_mesh"
+      ]
+    },
+    {
+      "file": "experiments/legacy/worldgs/train_teacher.py",
+      "section": "experiments",
+      "description": "変更不能なメッシュ表面サンプル上でGaussian外観を学習する比較経路。",
+      "symbols": [
+        "validate_teacher",
+        "train_teacher"
+      ]
+    },
     {
       "file": "local_config.py",
       "section": "entrypoints",
@@ -16,6 +224,485 @@
       "symbols": [
         "verify_export",
         "main"
+      ]
+    },
+    {
+      "file": "tests/fixtures/relation_array_36.json",
+      "section": "tests",
+      "description": "36物体の関係推論が配列で返った実例のテスト入力。全件を読めることの回帰確認に使う。",
+      "symbols": []
+    },
+    {
+      "file": "tests/fixtures/scene_contract/office_grounding.json",
+      "section": "tests",
+      "description": "画像証拠IDと検出領域の対応を検証するオフィス例のテスト入力。",
+      "symbols": []
+    },
+    {
+      "file": "tests/fixtures/scene_contract/office_plan.json",
+      "section": "tests",
+      "description": "画像証拠と配置計画の対応を検証するオフィス例のテスト入力。",
+      "symbols": []
+    },
+    {
+      "file": "tests/fixtures/support_response_truncated.txt",
+      "section": "tests",
+      "description": "途中で途切れた支持推論応答のテスト入力。通信・解析失敗をunknown扱いで通さないことを確認する。",
+      "symbols": []
+    },
+    {
+      "file": "tests/test_active_repair.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ActiveRepairTest"
+      ]
+    },
+    {
+      "file": "tests/test_alignment_solver.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "AlignmentSolverTest"
+      ]
+    },
+    {
+      "file": "tests/test_appearance_policy.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "AppearancePolicyTest",
+        "SurfaceSamplingTest"
+      ]
+    },
+    {
+      "file": "tests/test_architecture_contract.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ArchitectureContractTest"
+      ]
+    },
+    {
+      "file": "tests/test_camera_shortfall.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "frame",
+        "CameraShortfallTest"
+      ]
+    },
+    {
+      "file": "tests/test_coherent_reference.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "CoherentReferenceTest"
+      ]
+    },
+    {
+      "file": "tests/test_contact_footprint.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ContactFootprintTest"
+      ]
+    },
+    {
+      "file": "tests/test_detection_backend_path.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "DetectionBackendPathTest"
+      ]
+    },
+    {
+      "file": "tests/test_entity_inventory.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "row",
+        "EntityInventoryTest"
+      ]
+    },
+    {
+      "file": "tests/test_entrypoint_cleanup.py",
+      "section": "tests",
+      "description": "整理前の原本との処理本体比較、引数・環境の同一性、標準呼出順、統一入口とWindowsからの受渡しを検証する。",
+      "symbols": [
+        "definition",
+        "WithoutImports",
+        "EntrypointCleanupTest"
+      ]
+    },
+    {
+      "file": "tests/test_evaluation_recovery.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "RecoveryTest"
+      ]
+    },
+    {
+      "file": "tests/test_evidence_binding_repair.py",
+      "section": "tests",
+      "description": "IDだけの修正、物体数と配置の保持、不明ID・重複・余分な形状指定の拒否、失敗時の無変更を確認する8件の回帰テスト。",
+      "symbols": [
+        "EvidenceBindingRepairTest"
+      ]
+    },
+    {
+      "file": "tests/test_evidence_specificity.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "EvidenceSpecificityTest"
+      ]
+    },
+    {
+      "file": "tests/test_generality_evaluation.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "GeneralityEvaluationTest"
+      ]
+    },
+    {
+      "file": "tests/test_hotel_v2.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "HotelV2Test",
+        "SurfaceExclusionTest",
+        "ProjectionDemandTest"
+      ]
+    },
+    {
+      "file": "tests/test_image_openings.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ImageOpeningTest"
+      ]
+    },
+    {
+      "file": "tests/test_image_plan_stage.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ImagePlanStageTest"
+      ]
+    },
+    {
+      "file": "tests/test_immutable_resume.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ImmutableResumeTest"
+      ]
+    },
+    {
+      "file": "tests/test_instance_assignment.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "InstanceAssignmentTest"
+      ]
+    },
+    {
+      "file": "tests/test_layout_observability.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ObservabilityTest",
+        "PriorOnlyFitTest",
+        "PartialImageEvidenceTest"
+      ]
+    },
+    {
+      "file": "tests/test_mask_handoff.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "MaskHandoffTest",
+        "HandoffFollowupTest",
+        "DepthHandoffTest"
+      ]
+    },
+    {
+      "file": "tests/test_mask_repair_cache.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "MaskRepairCacheTest"
+      ]
+    },
+    {
+      "file": "tests/test_mesh_interference.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "MeshInterferenceTest",
+        "SourcePreservationTest",
+        "JointPlacementTest"
+      ]
+    },
+    {
+      "file": "tests/test_multicontact_grounding.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "table",
+        "MultiContactGroundingTest"
+      ]
+    },
+    {
+      "file": "tests/test_observation_rebase.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "CommonFrameTest",
+        "OpeningContractTest",
+        "LegacyApertureTest",
+        "BoundaryEvidenceTest"
+      ]
+    },
+    {
+      "file": "tests/test_placement_constraints.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "PlacementConstraintTest"
+      ]
+    },
+    {
+      "file": "tests/test_planner_output.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "PlannerOutputTest"
+      ]
+    },
+    {
+      "file": "tests/test_prompt_authority.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "PromptAuthorityTest",
+        "InitialPromptHandoffTest"
+      ]
+    },
+    {
+      "file": "tests/test_provisional_support_bounds.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ProvisionalSupportBoundsTest"
+      ]
+    },
+    {
+      "file": "tests/test_reference_first.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ReferenceFirstTest"
+      ]
+    },
+    {
+      "file": "tests/test_reference_frame_contract.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ReferenceFrameContractTest"
+      ]
+    },
+    {
+      "file": "tests/test_relation_transport.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "row",
+        "RelationTransportTest",
+        "AttachmentGeometryTest"
+      ]
+    },
+    {
+      "file": "tests/test_research_placement.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "ResearchPlacementTest"
+      ]
+    },
+    {
+      "file": "tests/test_room_enclosure.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "RoomEnclosureTest",
+        "OpeningEvidenceTest"
+      ]
+    },
+    {
+      "file": "tests/test_room_projection_regression.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "RoomProjectionRegressionTest"
+      ]
+    },
+    {
+      "file": "tests/test_room_support_joint.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "RoomCalibrationTest",
+        "SupportReassessmentTest",
+        "PlacementStageTest"
+      ]
+    },
+    {
+      "file": "tests/test_saved_scene_contract.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SavedSceneContractTest"
+      ]
+    },
+    {
+      "file": "tests/test_scene_contract.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SceneContractTest",
+        "MountedFixtureTest",
+        "RelationDecodingTest"
+      ]
+    },
+    {
+      "file": "tests/test_scene_mask_audit.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SceneMaskAuditTest"
+      ]
+    },
+    {
+      "file": "tests/test_scene_relations.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SceneRelationsTest"
+      ]
+    },
+    {
+      "file": "tests/test_shared_surface.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SharedSurfaceTest"
+      ]
+    },
+    {
+      "file": "tests/test_silhouette_repair.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "VisiblePoseTest"
+      ]
+    },
+    {
+      "file": "tests/test_source_silhouette_coordinates.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SilhouetteCoordinateTest"
+      ]
+    },
+    {
+      "file": "tests/test_support_evidence.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SupportEvidenceTest"
+      ]
+    },
+    {
+      "file": "tests/test_support_normalization.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SupportNormalizationTest",
+        "SupportHeightTest"
+      ]
+    },
+    {
+      "file": "tests/test_support_packing.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "SupportPackingTest"
+      ]
+    },
+    {
+      "file": "tests/test_unity_coordinates.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "UnityCoordinatesTest"
+      ]
+    },
+    {
+      "file": "tests/test_visible_inventory.py",
+      "section": "tests",
+      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
+      "symbols": [
+        "VisibleInventoryTest",
+        "CompletenessAuditTest"
+      ]
+    },
+    {
+      "file": "tools/__init__.py",
+      "section": "tools",
+      "description": "パッケージの構成を定義する。単独で本生成を起動する入口ではない。",
+      "symbols": []
+    },
+    {
+      "file": "tools/download_models.py",
+      "section": "tools",
+      "description": "Qwen3.5とDA3の必要ファイルをHugging Faceキャッシュへ取得する。実行時にダウンロードが始まる補助スクリプト。",
+      "symbols": []
+    },
+    {
+      "file": "tools/regenerate_mesh.py",
+      "section": "tools",
+      "description": "初期画像と既存資産から、通常生成と共通のマスク修正・再投影経路でメッシュを再構築する。",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "file": "tools/setup_backend.py",
+      "section": "tools",
+      "description": "外部バックエンドとモデルの不足を確認し、公式配布元からの復元を補助する。",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "file": "tools/setup_models.py",
+      "section": "tools",
+      "description": "分離したモデル実行環境の準備とモデルキャッシュ取得を補助する。",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "file": "tools/verify_shared_scene.py",
+      "section": "tools",
+      "description": "完成結果の全教師を再描画し、共有観測、固定形状、Unity出力を検証する。",
+      "symbols": [
+        "verify"
       ]
     },
     {
@@ -183,6 +870,15 @@
         "overlap",
         "merge_detections",
         "attach_parts"
+      ]
+    },
+    {
+      "file": "worldgs/evidence_binding_repair.py",
+      "section": "worldgs",
+      "description": "同じ検出IDを複数物体が参照した場合に限り、ID対応だけを最大2回再推論する。全物体と配置・支持条件を保ち、一対一対応の検証後に適用する。",
+      "symbols": [
+        "compatible",
+        "bind_or_repair"
       ]
     },
     {
@@ -1033,6 +1729,18 @@
       ]
     },
     {
+      "file": "worldgs3/WorldGSCameraImport.cs",
+      "section": "assets",
+      "description": "Unity Editorでcameras_unity.jsonを読み込み、出力済みのUnity座標・回転でカメラを作成する。PLYと同じ変換契約を使う。",
+      "symbols": []
+    },
+    {
+      "file": "worldgs3/WorldGSCameraIntrinsics.cs",
+      "section": "assets",
+      "description": "Unityカメラへ焦点距離・主点を含む内部行列を適用する。通常の画角指定だけで起きる投影ずれを防ぐ。",
+      "symbols": []
+    },
+    {
       "file": "worldgs3/__init__.py",
       "section": "worldgs3",
       "description": "Pythonパッケージの入口・パッケージ説明。ここで本生成を起動するものではない。",
@@ -1056,6 +1764,12 @@
       "symbols": [
         "build"
       ]
+    },
+    {
+      "file": "worldgs3/camera_review_template.html",
+      "section": "assets",
+      "description": "カメラ配置と視点別画像を閲覧するHTMLテンプレート。生成器がデータを埋め込んで出力する。",
+      "symbols": []
     },
     {
       "file": "worldgs3/coherent_reference.py",
@@ -1234,703 +1948,6 @@
         "camera_record",
         "export"
       ]
-    },
-    {
-      "file": "tools/__init__.py",
-      "section": "tools",
-      "description": "パッケージの構成を定義する。単独で本生成を起動する入口ではない。",
-      "symbols": []
-    },
-    {
-      "file": "tools/download_models.py",
-      "section": "tools",
-      "description": "Qwen3.5とDA3の必要ファイルをHugging Faceキャッシュへ取得する。実行時にダウンロードが始まる補助スクリプト。",
-      "symbols": []
-    },
-    {
-      "file": "tools/regenerate_mesh.py",
-      "section": "tools",
-      "description": "初期画像と既存資産から、通常生成と共通のマスク修正・再投影経路でメッシュを再構築する。",
-      "symbols": [
-        "run"
-      ]
-    },
-    {
-      "file": "tools/setup_backend.py",
-      "section": "tools",
-      "description": "外部バックエンドとモデルの不足を確認し、公式配布元からの復元を補助する。",
-      "symbols": [
-        "main"
-      ]
-    },
-    {
-      "file": "tools/setup_models.py",
-      "section": "tools",
-      "description": "分離したモデル実行環境の準備とモデルキャッシュ取得を補助する。",
-      "symbols": [
-        "main"
-      ]
-    },
-    {
-      "file": "tools/verify_shared_scene.py",
-      "section": "tools",
-      "description": "完成結果の全教師を再描画し、共有観測、固定形状、Unity出力を検証する。",
-      "symbols": [
-        "verify"
-      ]
-    },
-    {
-      "file": "experiments/__init__.py",
-      "section": "experiments",
-      "description": "パッケージの構成を定義する。単独で本生成を起動する入口ではない。",
-      "symbols": []
-    },
-    {
-      "file": "experiments/evaluate_generality.py",
-      "section": "experiments",
-      "description": "固定条件の複数部屋評価を実行し、入力回復・進捗・結果ページを保存する。",
-      "symbols": [
-        "save",
-        "hashes",
-        "progress",
-        "page",
-        "recover_inputs",
-        "main"
-      ]
-    },
-    {
-      "file": "experiments/generality_metrics.py",
-      "section": "experiments",
-      "description": "保留した合成視点で描画忠実度を測る。実世界の正解形状に対する精度評価ではない。",
-      "symbols": [
-        "camera_key",
-        "run"
-      ]
-    },
-    {
-      "file": "experiments/independent_teachers.py",
-      "section": "experiments",
-      "description": "視点ごとに画像を生成する比較用の旧pipeline。標準生成からは呼び出さない。",
-      "symbols": [
-        "run"
-      ]
-    },
-    {
-      "file": "experiments/legacy/__init__.py",
-      "section": "experiments",
-      "description": "パッケージの構成を定義する。単独で本生成を起動する入口ではない。",
-      "symbols": []
-    },
-    {
-      "file": "experiments/legacy/local_room_views.py",
-      "section": "experiments",
-      "description": "旧ローカル視点教師生成と検証、旧参照実験への引継ぎ。標準生成からは呼び出さない。",
-      "symbols": [
-        "sha",
-        "write",
-        "load_proxy",
-        "validate_local",
-        "generate_room_views",
-        "generate_local_scene"
-      ]
-    },
-    {
-      "file": "experiments/legacy/worldgs/__init__.py",
-      "section": "experiments",
-      "description": "パッケージの構成を定義する。単独で本生成を起動する入口ではない。",
-      "symbols": []
-    },
-    {
-      "file": "experiments/legacy/worldgs/controlled_finish.py",
-      "section": "experiments",
-      "description": "比較実験の教師取得済み段階から学習・評価を再開する。",
-      "symbols": [
-        "finish"
-      ]
-    },
-    {
-      "file": "experiments/legacy/worldgs/controlled_metrics.py",
-      "section": "experiments",
-      "description": "共通視点の深度・描画を比較する。未取得RGBを正解として捏造しない。",
-      "symbols": [
-        "evaluate"
-      ]
-    },
-    {
-      "file": "experiments/legacy/worldgs/controlled_object_eval.py",
-      "section": "experiments",
-      "description": "凍結済みチェックポイントを物体が見える独立視点から評価する。",
-      "symbols": [
-        "evaluate"
-      ]
-    },
-    {
-      "file": "experiments/legacy/worldgs/controlled_revision.py",
-      "section": "experiments",
-      "description": "固定メッシュに対する可視性診断と条件を揃えたGS比較実験を管理する。",
-      "symbols": [
-        "dump",
-        "digest",
-        "project_overlap",
-        "camera_quality",
-        "assess_v4",
-        "clone_tree",
-        "run",
-        "main"
-      ]
-    },
-    {
-      "file": "experiments/legacy/worldgs/mesh_pipeline.py",
-      "section": "experiments",
-      "description": "簡易メッシュシーン生成と接触画像の作成をまとめる補助経路。",
-      "symbols": [
-        "generate_mesh_scene",
-        "make_contact"
-      ]
-    },
-    {
-      "file": "experiments/legacy/worldgs/pipeline.py",
-      "section": "experiments",
-      "description": "旧来の生成入口と互換呼出しを保持する。現在の標準入口はworldgs3.orchestrator。",
-      "symbols": [
-        "Models",
-        "generate_legacy",
-        "generate"
-      ]
-    },
-    {
-      "file": "experiments/legacy/worldgs/prompt_scene.py",
-      "section": "experiments",
-      "description": "プロンプト物体一覧から簡易メッシュ・共有外観を作る補助的な生成経路。",
-      "symbols": [
-        "AppearanceRenderer",
-        "generate_prompt_scene"
-      ]
-    },
-    {
-      "file": "experiments/legacy/worldgs/reference_pipeline.py",
-      "section": "experiments",
-      "description": "教師実験の初期化、候補収集、データ検証・再利用・梱包・レビューを提供する比較用基盤。",
-      "symbols": [
-        "sha",
-        "write",
-        "boundaries",
-        "validate_reference_dataset",
-        "prepare_reference_experiment",
-        "initialize_experiment",
-        "render_benchmark",
-        "collect_candidates",
-        "write_review",
-        "uses_rgb",
-        "training_view_source",
-        "package_dataset",
-        "reuse_reference_evidence",
-        "run_reference_experiment",
-        "evaluate_reference_experiment",
-        "export_accepted_references"
-      ]
-    },
-    {
-      "file": "experiments/legacy/worldgs/reference_review.py",
-      "section": "experiments",
-      "description": "保存された採否証拠から理由を説明するHTMLを作る。閾値を変更する処理ではない。",
-      "symbols": [
-        "name",
-        "missing_edges",
-        "diagnostic",
-        "write_review"
-      ]
-    },
-    {
-      "file": "experiments/legacy/worldgs/room_pipeline.py",
-      "section": "experiments",
-      "description": "部屋ベースの補助生成処理をまとめる。",
-      "symbols": [
-        "generate_room"
-      ]
-    },
-    {
-      "file": "experiments/legacy/worldgs/semantic_revision.py",
-      "section": "experiments",
-      "description": "新規RGB教師の意味整合を比較する補助監査。",
-      "symbols": [
-        "audit"
-      ]
-    },
-    {
-      "file": "experiments/legacy/worldgs/train.py",
-      "section": "experiments",
-      "description": "旧来のGS学習・評価関数。標準の共有表面学習はworldgs3側で実行する。",
-      "symbols": [
-        "train",
-        "evaluate"
-      ]
-    },
-    {
-      "file": "experiments/legacy/worldgs/train_mesh.py",
-      "section": "experiments",
-      "description": "メッシュの複数位置描画を教師とする、位置も学習可能なGS比較経路。",
-      "symbols": [
-        "normal_quaternions",
-        "confidence_loss",
-        "foreground_coverage_loss",
-        "training_frame_index",
-        "train_mesh"
-      ]
-    },
-    {
-      "file": "experiments/legacy/worldgs/train_teacher.py",
-      "section": "experiments",
-      "description": "変更不能なメッシュ表面サンプル上でGaussian外観を学習する比較経路。",
-      "symbols": [
-        "validate_teacher",
-        "train_teacher"
-      ]
-    },
-    {
-      "file": "tests/fixtures/relation_array_36.json",
-      "section": "tests",
-      "description": "36物体の関係推論が配列で返った実例のテスト入力。全件を読めることの回帰確認に使う。",
-      "symbols": []
-    },
-    {
-      "file": "tests/fixtures/scene_contract/office_grounding.json",
-      "section": "tests",
-      "description": "画像証拠IDと検出領域の対応を検証するオフィス例のテスト入力。",
-      "symbols": []
-    },
-    {
-      "file": "tests/fixtures/scene_contract/office_plan.json",
-      "section": "tests",
-      "description": "画像証拠と配置計画の対応を検証するオフィス例のテスト入力。",
-      "symbols": []
-    },
-    {
-      "file": "tests/fixtures/support_response_truncated.txt",
-      "section": "tests",
-      "description": "途中で途切れた支持推論応答のテスト入力。通信・解析失敗をunknown扱いで通さないことを確認する。",
-      "symbols": []
-    },
-    {
-      "file": "tests/test_active_repair.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "ActiveRepairTest"
-      ]
-    },
-    {
-      "file": "tests/test_alignment_solver.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "AlignmentSolverTest"
-      ]
-    },
-    {
-      "file": "tests/test_appearance_policy.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "AppearancePolicyTest",
-        "SurfaceSamplingTest"
-      ]
-    },
-    {
-      "file": "tests/test_architecture_contract.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "ArchitectureContractTest"
-      ]
-    },
-    {
-      "file": "tests/test_camera_shortfall.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "frame",
-        "CameraShortfallTest"
-      ]
-    },
-    {
-      "file": "tests/test_coherent_reference.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "CoherentReferenceTest"
-      ]
-    },
-    {
-      "file": "tests/test_contact_footprint.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "ContactFootprintTest"
-      ]
-    },
-    {
-      "file": "tests/test_detection_backend_path.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "DetectionBackendPathTest"
-      ]
-    },
-    {
-      "file": "tests/test_entity_inventory.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "row",
-        "EntityInventoryTest"
-      ]
-    },
-    {
-      "file": "tests/test_entrypoint_cleanup.py",
-      "section": "tests",
-      "description": "整理前の原本との処理本体比較、引数・環境の同一性、標準呼出順、統一入口とWindowsからの受渡しを検証する。",
-      "symbols": [
-        "definition",
-        "WithoutImports",
-        "EntrypointCleanupTest"
-      ]
-    },
-    {
-      "file": "tests/test_evaluation_recovery.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "RecoveryTest"
-      ]
-    },
-    {
-      "file": "tests/test_evidence_specificity.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "EvidenceSpecificityTest"
-      ]
-    },
-    {
-      "file": "tests/test_generality_evaluation.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "GeneralityEvaluationTest"
-      ]
-    },
-    {
-      "file": "tests/test_hotel_v2.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "HotelV2Test",
-        "SurfaceExclusionTest",
-        "ProjectionDemandTest"
-      ]
-    },
-    {
-      "file": "tests/test_image_openings.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "ImageOpeningTest"
-      ]
-    },
-    {
-      "file": "tests/test_image_plan_stage.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "ImagePlanStageTest"
-      ]
-    },
-    {
-      "file": "tests/test_immutable_resume.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "ImmutableResumeTest"
-      ]
-    },
-    {
-      "file": "tests/test_instance_assignment.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "InstanceAssignmentTest"
-      ]
-    },
-    {
-      "file": "tests/test_layout_observability.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "ObservabilityTest",
-        "PriorOnlyFitTest",
-        "PartialImageEvidenceTest"
-      ]
-    },
-    {
-      "file": "tests/test_mask_handoff.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "MaskHandoffTest",
-        "HandoffFollowupTest",
-        "DepthHandoffTest"
-      ]
-    },
-    {
-      "file": "tests/test_mask_repair_cache.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "MaskRepairCacheTest"
-      ]
-    },
-    {
-      "file": "tests/test_mesh_interference.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "MeshInterferenceTest",
-        "SourcePreservationTest",
-        "JointPlacementTest"
-      ]
-    },
-    {
-      "file": "tests/test_multicontact_grounding.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "table",
-        "MultiContactGroundingTest"
-      ]
-    },
-    {
-      "file": "tests/test_observation_rebase.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "CommonFrameTest",
-        "OpeningContractTest",
-        "LegacyApertureTest",
-        "BoundaryEvidenceTest"
-      ]
-    },
-    {
-      "file": "tests/test_placement_constraints.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "PlacementConstraintTest"
-      ]
-    },
-    {
-      "file": "tests/test_planner_output.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "PlannerOutputTest"
-      ]
-    },
-    {
-      "file": "tests/test_prompt_authority.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "PromptAuthorityTest",
-        "InitialPromptHandoffTest"
-      ]
-    },
-    {
-      "file": "tests/test_provisional_support_bounds.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "ProvisionalSupportBoundsTest"
-      ]
-    },
-    {
-      "file": "tests/test_reference_first.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "ReferenceFirstTest"
-      ]
-    },
-    {
-      "file": "tests/test_reference_frame_contract.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "ReferenceFrameContractTest"
-      ]
-    },
-    {
-      "file": "tests/test_relation_transport.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "row",
-        "RelationTransportTest",
-        "AttachmentGeometryTest"
-      ]
-    },
-    {
-      "file": "tests/test_research_placement.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "ResearchPlacementTest"
-      ]
-    },
-    {
-      "file": "tests/test_room_enclosure.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "RoomEnclosureTest",
-        "OpeningEvidenceTest"
-      ]
-    },
-    {
-      "file": "tests/test_room_projection_regression.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "RoomProjectionRegressionTest"
-      ]
-    },
-    {
-      "file": "tests/test_room_support_joint.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "RoomCalibrationTest",
-        "SupportReassessmentTest",
-        "PlacementStageTest"
-      ]
-    },
-    {
-      "file": "tests/test_saved_scene_contract.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "SavedSceneContractTest"
-      ]
-    },
-    {
-      "file": "tests/test_scene_contract.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "SceneContractTest",
-        "MountedFixtureTest",
-        "RelationDecodingTest"
-      ]
-    },
-    {
-      "file": "tests/test_scene_mask_audit.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "SceneMaskAuditTest"
-      ]
-    },
-    {
-      "file": "tests/test_scene_relations.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "SceneRelationsTest"
-      ]
-    },
-    {
-      "file": "tests/test_shared_surface.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "SharedSurfaceTest"
-      ]
-    },
-    {
-      "file": "tests/test_silhouette_repair.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "VisiblePoseTest"
-      ]
-    },
-    {
-      "file": "tests/test_source_silhouette_coordinates.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "SilhouetteCoordinateTest"
-      ]
-    },
-    {
-      "file": "tests/test_support_evidence.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "SupportEvidenceTest"
-      ]
-    },
-    {
-      "file": "tests/test_support_normalization.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "SupportNormalizationTest",
-        "SupportHeightTest"
-      ]
-    },
-    {
-      "file": "tests/test_support_packing.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "SupportPackingTest"
-      ]
-    },
-    {
-      "file": "tests/test_unity_coordinates.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "UnityCoordinatesTest"
-      ]
-    },
-    {
-      "file": "tests/test_visible_inventory.py",
-      "section": "tests",
-      "description": "回帰テスト。次のテスト名に示す入力契約・幾何処理・保存結果を検証する。モデル本生成の視覚品質を保証するものではない。",
-      "symbols": [
-        "VisibleInventoryTest",
-        "CompletenessAuditTest"
-      ]
-    },
-    {
-      "file": "worldgs3/WorldGSCameraImport.cs",
-      "section": "assets",
-      "description": "Unity Editorでcameras_unity.jsonを読み込み、出力済みのUnity座標・回転でカメラを作成する。PLYと同じ変換契約を使う。",
-      "symbols": []
-    },
-    {
-      "file": "worldgs3/WorldGSCameraIntrinsics.cs",
-      "section": "assets",
-      "description": "Unityカメラへ焦点距離・主点を含む内部行列を適用する。通常の画角指定だけで起きる投影ずれを防ぐ。",
-      "symbols": []
-    },
-    {
-      "file": "worldgs3/camera_review_template.html",
-      "section": "assets",
-      "description": "カメラ配置と視点別画像を閲覧するHTMLテンプレート。生成器がデータを埋め込んで出力する。",
-      "symbols": []
     }
   ]
 }

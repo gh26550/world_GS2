@@ -755,3 +755,9 @@ LLM配置案のJSON解析、支持・サイズ・窓の正規化と段階に応�
 壁の開口と不透明な外側形状を明示的に構築する。
 
 **主要な定義**：`window_bounds`、`add_window`。
+
+## `worldgs/evidence_binding_repair.py`
+
+[ソースを開く](../../worldgs/evidence_binding_repair.py)
+
+同じ検出IDを複数物体が参照した場合に限り、ID対応だけを最大2回再推論する。全物体と配置・支持条件を保ち、一対一対応の検証後に適用する。

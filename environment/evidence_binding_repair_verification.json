@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "object_count": 22,
+  "unique_image_ids": 22,
+  "geometry_and_support_unchanged": true,
+  "seconds": 7.76255766399845,
+  "bindings": {
+    "chair_03": "det_007945024d7b8ff1",
+    "chair_05": "det_e895c074e30f4889"
+  },
+  "actual_failed_plan_replayed": true,
+  "geometry_accuracy_certified": false,
+  "cpu_tests": 286,
+  "code_revision": "world_GS2_evidence_binding_repair_v1",
+  "complete_generation_restarted": false
+}

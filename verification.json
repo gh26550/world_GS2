@@ -2,8 +2,8 @@
   "repository": "gh26550/world_GS2",
   "date": "2026-12-23",
   "fresh_git_history": true,
-  "cpu_tests": 278,
-  "passed": 278,
+  "cpu_tests": 286,
+  "passed": 286,
   "export_hash_verified": true,
   "launch_command_verified": true,
   "model_weights_included": false,
@@ -39,5 +39,7 @@
   "surface_v2_gpu_smoke_verified": true,
   "existing_200_teacher_replay_verified": true,
   "new_prompt_full_generation_for_cleanup": false,
-  "historical_excluded_python_modules": 26
+  "historical_excluded_python_modules": 26,
+  "evidence_binding_repair_verified": true,
+  "actual_failed_binding_replay_verified": true
 }

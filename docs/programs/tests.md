@@ -495,3 +495,9 @@
 **主要な定義**：`VisibleInventoryTest`、`CompletenessAuditTest`。
 
 **検証項目**：`test_unrequested_curtain_is_required_but_unconfirmed_guess_is_not`、`test_alias_and_crop_detections_do_not_inflate_bed_count`、`test_parent_furniture_does_not_suppress_nested_accessory`、`test_parts_recorded_and_curtain_is_not_architecture`、`test_shelf_level_and_wall_attachment`、`test_hierarchical_masks_can_be_selected_without_weakening_unrelated_conflicts`、`test_window_retained_as_architecture`、`test_unmodeled_window_fails_even_if_all_furniture_exists`、`test_window_requires_both_plan_and_mesh`。
+
+## `tests/test_evidence_binding_repair.py`
+
+[ソースを開く](../../tests/test_evidence_binding_repair.py)
+
+IDだけの修正、物体数と配置の保持、不明ID・重複・余分な形状指定の拒否、失敗時の無変更を確認する8件の回帰テスト。
