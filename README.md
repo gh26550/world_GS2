@@ -58,7 +58,7 @@ python3 run_local.py --action rebuild-mesh \
 ## 生成フロー
 
 1. プロンプトから部屋全体の初期参照画像を生成。
-2. 物体一覧・マスク・遮蔽・支持関係を推定し、SAM3Dで復元。
+2. 物体一覧・マスク・遮蔽・支持関係を推定。復元前に重複候補・退化マスクを検査・修正してからSAM3Dで復元。
 3. 再投影と深度で部屋・物体を共同配置。複数接点、支持・取り付け、干渉を確認。
 4. メッシュと初期画像の外観を一つの共有表面へ統合。
 5. **同じ凍結シーンから200視点の教師を描画**。
@@ -84,3 +84,5 @@ WSL2 Ubuntu 22.04、RTX 5070 Ti（約16GB）、PyTorch 2.7.1+cu128、CUDA Toolki
 GitHub上ではHTMLは実行されないため、生成フォルダ内で開きます。`examples/hotel_multicontact_20261216/` は過去の公開サンプルで、現行の教室結果ではありません。
 
 関連資料：[配置高速化](docs/alignment_speed.md)、[関係受渡し](docs/relation_contract_v2.md)、[部屋境界](docs/room_enclosure_v3.md)。
+
+[復元前の重複・微小マスク修正](docs/reconstruction_preflight_ja.md)では、照合条件、再分割、復元済み資産の再利用と検証結果を説明しています。

@@ -139,6 +139,8 @@ def segment(job, root):
     audit_masks(job['objects'])
 
 def reconstruct(job, root):
+    from reconstruction_preflight import validate_inputs
+    validate_inputs(job)
     os.environ.setdefault('CONDA_PREFIX',sys.prefix)
     os.environ['LIDRA_SKIP_INIT']='true'
     os.environ.setdefault('ATTN_BACKEND','sdpa')
@@ -205,6 +207,7 @@ def reconstruct(job, root):
             restored=np.asarray(Image.fromarray(np.uint8(inner)*255).resize(tuple(hi-lo),Image.Resampling.NEAREST))>127
             full_mask=np.zeros((height,width),bool);full_mask[lo[1]:hi[1],lo[0]:hi[0]]=restored
             image,mask=full_image,full_mask
+        print('Reconstructing '+entry['id'],flush=True)
         rgba = inference.merge_mask_to_rgba(image,mask)
         with torch.inference_mode():
             result = inference._pipeline.run(rgba,None,seed=job['seed'],stage1_only=False,
@@ -248,10 +251,14 @@ def repair_masks(job,root):
     from mask_repair import repair
     repair(job['objects'],root)
 
+def preflight(job,root):
+    from reconstruction_preflight import repair
+    repair(job,root)
+
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('stage',choices=['segment','repair_masks','reconstruct'])
+    parser.add_argument('stage',choices=['segment','repair_masks','preflight','reconstruct'])
     parser.add_argument('job')
     parser.add_argument('--root',required=True)
     args=parser.parse_args()

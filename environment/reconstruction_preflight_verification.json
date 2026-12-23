@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "original_reconstruction_targets": 22,
+  "physical_reconstruction_units": 20,
+  "aliases": {
+    "vent_00": "light_02",
+    "vent_02": "light_00"
+  },
+  "duplicate_evidence": [
+    {
+      "a": "light_00",
+      "b": "vent_02",
+      "box_iou": 1.0,
+      "mask_iou": 0.946584938704028,
+      "shared_parent": "ceiling"
+    },
+    {
+      "a": "light_02",
+      "b": "vent_00",
+      "box_iou": 1.0,
+      "mask_iou": 0.9102564102564102,
+      "shared_parent": "ceiling"
+    }
+  ],
+  "all_20_completed_asset_files_unchanged": true,
+  "cached_asset_ids": [
+    "blackboard_00",
+    "book_00",
+    "book_01",
+    "chair_00",
+    "chair_01",
+    "chair_02",
+    "chair_03",
+    "chair_04",
+    "chair_05",
+    "desk_00",
+    "desk_01",
+    "desk_02",
+    "desk_03",
+    "desk_04",
+    "desk_05",
+    "light_00",
+    "light_01",
+    "light_02",
+    "vent_00",
+    "vent_01"
+  ],
+  "remaining": [
+    "outlet_00"
+  ],
+  "remaining_count": 1,
+  "plan_original_ids_preserved_in_aliases": 22,
+  "unresolved": [],
+  "resegmented": [
+    {
+      "id": "vent_02",
+      "before": {
+        "pixels": 1,
+        "span": [
+          0,
+          0
+        ],
+        "valid": false
+      },
+      "after": {
+        "pixels": 1140,
+        "span": [
+          63,
+          20
+        ],
+        "valid": true
+      },
+      "confidence": 0.95703125,
+      "source_box_iou": 0.9398601398601398
+    }
+  ],
+  "full_generation_started": false,
+  "resume_check": {
+    "passed": true,
+    "resume_image_plan_and_relation_handoff_tested": true,
+    "normal_mask_repair_stage_tested": true,
+    "all_20_asset_inputs_and_files_unchanged": true,
+    "aliases": {
+      "vent_00": "light_02",
+      "vent_02": "light_00"
+    },
+    "remaining": [
+      "outlet_00"
+    ],
+    "full_generation_started": false
+  },
+  "cpu_tests": 299,
+  "code_revision": "world_GS2_reconstruction_preflight_v1",
+  "generic_no_room_or_label_rules": true,
+  "automatic_box_fill_or_dilation": false
+}

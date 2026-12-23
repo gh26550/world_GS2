@@ -7,14 +7,14 @@
 | 分類 | ファイル数 |
 |---|---:|
 | [統一実行入口と利用者設定](programs/entrypoints.md) | 2 |
-| [画像解析・メッシュ・配置の内部処理](programs/worldgs.md) | 96 |
+| [画像解析・メッシュ・配置の内部処理](programs/worldgs.md) | 97 |
 | [標準生成・共有教師・GS・Unity](programs/worldgs3.md) | 24 |
 | [保守・検証用の内部ツール](programs/tools.md) | 6 |
 | [比較用・旧経路](programs/experiments.md) | 21 |
-| [回帰テストと入力例](programs/tests.md) | 52 |
+| [回帰テストと入力例](programs/tests.md) | 53 |
 | [Unity・HTML資材](programs/assets.md) | 3 |
 
-マニフェスト対象は計204ファイルです。比較・テストを含めた管理数であり、毎回実行するファイル数ではありません。[機械可読の全件一覧](programs/file_index.json)と[移動前後の対応表](reorganization_ja.md)も参照してください。
+マニフェスト対象は計206ファイルです。比較・テストを含めた管理数であり、毎回実行するファイル数ではありません。[機械可読の全件一覧](programs/file_index.json)と[移動前後の対応表](reorganization_ja.md)も参照してください。
 
 ## 標準生成の呼び出し順
 
@@ -69,3 +69,5 @@ run_local.py
 内部座標はOpenCVのY下向き、UnityはY上向きです。位置・回転・SH・カメラを同じ座標変換で出力します。座標変換済みPLYを二重変換しないでください。
 
 実行例と環境は[README](../README.md)、今回の確認範囲は[整理内容](reorganization_ja.md)を参照してください。回帰テストや共有観測の成立は、全視点の形状・配置・写真品質を保証するものではありません。
+
+[復元前の重複・微小マスク修正](reconstruction_preflight_ja.md)を通常生成と再復元に追加しています。

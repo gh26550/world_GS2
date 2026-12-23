@@ -15,6 +15,17 @@ import trimesh
 from .semantic_plan import plan_with_llm,validate_plan,repair_layout,resolve_supports,normalize_size_locks
 
 
+def prepare_reconstruction_inputs(plan,folder,job,root,segment,environment):
+    from .reconstruction_preflight import apply_result
+    folder=Path(folder);worker=Path(__file__).with_name('asset_worker.py')
+    run_worker([segment,worker,'preflight',folder/'asset_job.json','--root',root],folder/'logs/reconstruction_preflight.log',backend_environment(segment,environment))
+    report=json.loads((folder/'reconstruction_preflight.json').read_text())
+    job=apply_result(plan,job,report)
+    (folder/'planning/scene_plan.json').write_text(json.dumps(plan,indent=2))
+    (folder/'asset_job.json').write_text(json.dumps(job,indent=2))
+    return job
+
+
 def backend_paths():
     base=Path(os.environ.get('WORLDGS_LOCAL_BACKEND',str(Path(__file__).resolve().parent.parent/'backends/runtime')))
     root=Path(os.environ.get('WORLDGS_SAM3D_ROOT',base/'sam-3d-objects'))
@@ -550,6 +561,8 @@ def generate_learned_scene(prompt,output,size,views,seed,room_size=None,resume=F
             run_worker([segment,worker,'repair_masks',folder/'asset_job.json','--root',root],folder/'logs/mask_repair.log',backend_environment(segment,environment))
             from .scene_mask_audit import audit_masks
             audit_masks(job['objects'])
+        if image_room:
+            job=prepare_reconstruction_inputs(plan,folder,job,root,segment,environment)
         if image_room and plan.get('visible_inventory'):
             from .visible_inventory import audit_assets
             audit_assets(plan,folder)

@@ -501,3 +501,9 @@
 [ソースを開く](../../tests/test_evidence_binding_repair.py)
 
 IDだけの修正、物体数と配置の保持、不明ID・重複・余分な形状指定の拒否、失敗時の無変更を確認する8件の回帰テスト。
+
+## `tests/test_reconstruction_preflight.py`
+
+[ソースを開く](../../tests/test_reconstruction_preflight.py)
+
+退化マスク、重複、支持・明示制約、原マスク保持、既存キャッシュ、再開、共有資産経路の13件の回帰テスト。

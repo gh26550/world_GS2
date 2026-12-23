@@ -40,6 +40,8 @@ def run(source,output,planner_model='Qwen/Qwen3.5-4B',reconstruct_all=False):
         for obj in plan['objects']:(output/'assets'/obj['id']/'asset.json').unlink(missing_ok=True)
     backend,segment,reconstruct,_=backend_paths();worker=Path(__file__).resolve().parents[1]/'worldgs/asset_worker.py';env=os.environ.copy()
     run_worker([segment,worker,'repair_masks',output/'asset_job.json','--root',backend],output/'logs/mask_repair.log',backend_environment(segment,env))
+    from worldgs.learned_scene import prepare_reconstruction_inputs
+    job=prepare_reconstruction_inputs(plan,output,job,backend,segment,env)
     if any(not asset_inputs_current(output/'assets'/o['id'],seed,require_pose=True) for o in plan['objects']):
         run_worker([reconstruct,worker,'reconstruct',output/'asset_job.json','--root',backend],output/'logs/reconstruct.log',backend_environment(reconstruct,env),cwd=backend)
     ensure_front_geometry(output)

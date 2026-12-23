@@ -761,3 +761,9 @@ LLM配置案のJSON解析、支持・サイズ・窓の正規化と段階に応�
 [ソースを開く](../../worldgs/evidence_binding_repair.py)
 
 同じ検出IDを複数物体が参照した場合に限り、ID対応だけを最大2回再推論する。全物体と配置・支持条件を保ち、一対一対応の検証後に適用する。
+
+## `worldgs/reconstruction_preflight.py`
+
+[ソースを開く](../../worldgs/reconstruction_preflight.py)
+
+全復元入力の寸法・出所・重複を検査し、同じ初期画像からの再分割と共有復元単位への整理を行う。復元済み入力を保ち、未解決は記録して停止する。

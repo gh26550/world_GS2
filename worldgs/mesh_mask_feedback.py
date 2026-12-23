@@ -16,11 +16,15 @@ def assemble_with_feedback(plan,folder,job,backend,segment,reconstruct,environme
     run_worker([segment,worker,'repair_masks',folder/'asset_job.json','--root',backend],folder/'logs/mesh_mask_feedback.log',backend_environment(segment,environment))
     revised=signatures();changed=[key for key in original if original[key]!=revised[key]]
     if changed:
+        from .learned_scene import prepare_reconstruction_inputs
+        updated=prepare_reconstruction_inputs(input_plan,folder,job,backend,segment,environment)
+        job.clear();job.update(updated)
         run_worker([reconstruct,worker,'reconstruct',folder/'asset_job.json','--root',backend],folder/'logs/mesh_mask_reconstruct.log',backend_environment(reconstruct,environment),cwd=backend)
         plan.clear();plan.update(input_plan)
         result=assemble(plan,folder,front_fit=True)
     after=json.loads((folder/'source_mesh_consistency.json').read_text())
-    report=dict(version=1,rounds=1,changed_masks=changed,changed_units_reconstructed=changed,
+    active={entry['id'] for entry in job['objects']}
+    report=dict(version=1,rounds=1,changed_masks=changed,changed_units_reconstructed=[key for key in changed if key in active],
                 before=before['objects'],after=after['objects'],
                 policy='Original RGB and exclusive source pixels authoritative; mesh disagreement selects SAM seed locations only; no mesh-driven mask replacement',
                 source_camera_shared=True,extra_generated_rgb=False,automatic_pass_threshold_relaxation=False)

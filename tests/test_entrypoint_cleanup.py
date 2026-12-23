@@ -35,8 +35,11 @@ class EntrypointCleanupTest(unittest.TestCase):
         files=['worldgs/learned_scene.py','worldgs/front_alignment.py','worldgs/multicontact_grounding.py','worldgs/attachment_placement.py','worldgs/image_room.py','worldgs/object_cameras.py','worldgs3/train_surface_v2.py','worldgs3/coherent_reference.py','worldgs3/observed_detail_v2.py','worldgs3/shared_surface.py','worldgs3/adaptive_surface_v2.py','worldgs3/unity_export.py']
         with zipfile.ZipFile(ROOT/'archive/before_entrypoint_cleanup.zip') as snapshot:
             for name in files:
-                before=WithoutImports().visit(ast.parse(snapshot.read(name).decode()))
-                after=WithoutImports().visit(ast.parse((ROOT/name).read_text()))
+                original=snapshot.read(name).decode();current=(ROOT/name).read_text()
+                # Later input-validation features may extend orchestration;
+                # the actual mesh assembly algorithm must remain the same.
+                before=WithoutImports().visit(definition(original,'assemble') if name=='worldgs/learned_scene.py' else ast.parse(original))
+                after=WithoutImports().visit(definition(current,'assemble') if name=='worldgs/learned_scene.py' else ast.parse(current))
                 self.assertEqual(ast.dump(before),ast.dump(after),name)
 
     def test_default_launcher_arguments_and_environment_unchanged(self):

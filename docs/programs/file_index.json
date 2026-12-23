@@ -1,6 +1,6 @@
 {
-  "revision": "world_GS2_evidence_binding_repair_v1",
-  "count": 204,
+  "revision": "world_GS2_reconstruction_preflight_v1",
+  "count": 206,
   "scope": "export_manifest.json core_files_sha256 (including separately stored experiments and tests)",
   "files": [
     {
@@ -1947,6 +1947,27 @@
         "convert_values",
         "camera_record",
         "export"
+      ]
+    },
+    {
+      "file": "worldgs/reconstruction_preflight.py",
+      "section": "worldgs",
+      "description": "全復元入力の寸法・出所・重複を検査し、同じ初期画像からの再分割と共有復元単位への整理を行う。復元済み入力を保ち、未解決は記録して停止する。",
+      "symbols": [
+        "mask_stats",
+        "load_rows",
+        "duplicate_aliases",
+        "repair",
+        "apply_result",
+        "validate_inputs"
+      ]
+    },
+    {
+      "file": "tests/test_reconstruction_preflight.py",
+      "section": "tests",
+      "description": "退化マスク、重複、支持・明示制約、原マスク保持、既存キャッシュ、再開、共有資産経路の13件の回帰テスト。",
+      "symbols": [
+        "ReconstructionPreflightTest"
       ]
     }
   ]
