@@ -1,0 +1,62 @@
+{
+  "previous_revision": "world_GS2_20261222_relation_contract_v2",
+  "preserved_snapshot": "archive/before_entrypoint_cleanup.zip",
+  "snapshot_sha256": "fb43a9fc86697e94b0012de2c534ef3729e8ecbb95960869bab533afebfb6610",
+  "moved": {
+    "worldgs/controlled_finish.py": "experiments/legacy/worldgs/controlled_finish.py",
+    "worldgs/controlled_metrics.py": "experiments/legacy/worldgs/controlled_metrics.py",
+    "worldgs/controlled_object_eval.py": "experiments/legacy/worldgs/controlled_object_eval.py",
+    "worldgs/controlled_revision.py": "experiments/legacy/worldgs/controlled_revision.py",
+    "worldgs/semantic_revision.py": "experiments/legacy/worldgs/semantic_revision.py",
+    "worldgs/pipeline.py": "experiments/legacy/worldgs/pipeline.py",
+    "worldgs/train.py": "experiments/legacy/worldgs/train.py",
+    "worldgs/train_mesh.py": "experiments/legacy/worldgs/train_mesh.py",
+    "worldgs/train_teacher.py": "experiments/legacy/worldgs/train_teacher.py",
+    "worldgs/mesh_pipeline.py": "experiments/legacy/worldgs/mesh_pipeline.py",
+    "worldgs/room_pipeline.py": "experiments/legacy/worldgs/room_pipeline.py",
+    "worldgs/prompt_scene.py": "experiments/legacy/worldgs/prompt_scene.py",
+    "worldgs/reference_pipeline.py": "experiments/legacy/worldgs/reference_pipeline.py",
+    "worldgs/reference_review.py": "experiments/legacy/worldgs/reference_review.py",
+    "generate_scene.py": "worldgs3/launcher.py",
+    "generate_shared_scene.py": "worldgs3/shared_generation.py",
+    "config.py": "worldgs3/defaults.py",
+    "evaluate_generality.py": "experiments/evaluate_generality.py",
+    "generality_metrics.py": "experiments/generality_metrics.py",
+    "setup_backend.py": "tools/setup_backend.py",
+    "setup_models.py": "tools/setup_models.py",
+    "download_models.py": "tools/download_models.py",
+    "regenerate_mesh.py": "tools/regenerate_mesh.py",
+    "verify_shared_scene.py": "tools/verify_shared_scene.py",
+    "worldgs/camera_review_template.html": "archive/legacy_templates/camera_review_template.html"
+  },
+  "removed_from_active_tree": [
+    "launch_from_windows.py"
+  ],
+  "extracted_helpers": {
+    "worldgs/model_adapter.py": {
+      "source": "worldgs/pipeline.py",
+      "symbol": "Models"
+    },
+    "worldgs/gaussian_geometry.py": {
+      "source": "worldgs/train_mesh.py",
+      "symbol": "normal_quaternions"
+    },
+    "worldgs/camera_metrics.py": {
+      "source": "worldgs/controlled_revision.py",
+      "symbol": "camera_quality"
+    },
+    "worldgs/render_utils.py": {
+      "source": "worldgs/reference_pipeline.py",
+      "symbol": "boundaries"
+    },
+    "worldgs/contact_sheet.py": {
+      "source": "worldgs/mesh_pipeline.py",
+      "symbol": "make_contact"
+    }
+  },
+  "production_entrypoint": "run_local.py",
+  "split_comparison_routes": {
+    "worldgs3/pipeline.py": "experiments/independent_teachers.py",
+    "worldgs/local_room.py": "experiments/legacy/local_room_views.py"
+  }
+}

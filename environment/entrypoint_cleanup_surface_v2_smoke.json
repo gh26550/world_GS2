@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "method": "mesh_anchored_covariance_rgb_v2",
+  "gaussians": 64,
+  "steps": 30,
+  "mesh_anchors_unchanged": true,
+  "mean_view_mse": 0.004703377839177847,
+  "unity_binary_ply": true,
+  "resume": true,
+  "path": "/home/dpc7/world_GS2-main/checks/entrypoint_cleanup/surface_v2_smoke_final"
+}

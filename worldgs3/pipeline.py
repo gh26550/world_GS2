@@ -12,7 +12,7 @@ def run(args):
     from worldgs.mesh_scene import MeshRenderer
     from worldgs.object_cameras import object_camera_plan
     from worldgs.appearance_geometry import depth_condition
-    from worldgs.reference_pipeline import boundaries
+    from worldgs.render_utils import boundaries
     from worldgs.local_runtime import LocalRuntime
     from .sampling import sample
     out=Path(args.output).resolve();out.mkdir(parents=True,exist_ok=True)
@@ -86,56 +86,4 @@ def run(args):
         np.savez_compressed(out/'initial_gaussians.npz',**fixed,colors=colors);save(out/'sampling.json',report)
     if args.prepare_only:
         save(out/'status.json',dict(stage='prepared',candidates=len(cameras),teachers=len(frames),target=args.teachers));return
-    if args.reuse_teachers:
-        old=Path(args.reuse_teachers).resolve()
-        if digest(old/'scene_mesh.glb')!=snapshot['mesh_sha256'] or digest(old/'source_front.png')!=snapshot['reference_sha256']:raise ValueError('Reused teachers must have identical mesh and initial reference')
-        previous=json.loads((old/'experiment.json').read_text());lookup={f['id']:f for f in previous['cameras']};rows=json.loads((old/'assessment.json').read_text())['views'];existing={f['id'] for f in frames}
-        for row in rows:
-            if len(frames)>=args.teachers:break
-            name=row['camera']
-            if name in existing or name not in lookup:continue
-            directory=old/'references'/name;photo=old/row['image']
-            # Never relabel a mesh-only placeholder as a generated teacher.
-            if not photo.exists() or not list(directory.glob('attempt_*.png')):continue
-            f=lookup[name];hit=renderer.render(np.array(f['K']),np.array(f['transform_matrix']),size)
-            d=out/'teachers'/name;d.mkdir(parents=True,exist_ok=True);Image.fromarray(hit['rgb']).save(d/'guide.png')
-            if add_frame(f,photo,d/'guide.png',hit):existing.add(name)
-        save(out/'reused_teachers.json',dict(source=str(old),count=len(frames)-1,old_masks_used=False,old_acceptance_gate_used=False))
-    style_image=out/'source_front.png'
-    if getattr(args,'teacher_conditioning','target_camera')=='target_camera':
-        from worldgs.appearance_reference import appearance_atlas
-        style_image=out/'source_material_atlas.png'
-        appearance_atlas(Image.open(out/'source_front.png'),args.seed).save(style_image)
-    existing={f['id'] for f in frames};skips=[];start=time.monotonic()
-    if len(frames)<args.teachers:
-      with LocalRuntime(out/'logs',image_model='base') as runtime:
-        for frame in cameras:
-            if len(frames)>=args.teachers:break
-            if frame['id'] in existing:continue
-            name=frame['id'];d=out/'teachers'/name;d.mkdir(parents=True,exist_ok=True)
-            hit=renderer.render(np.array(frame['K']),np.array(frame['transform_matrix']),size)
-            if not geometric_support(hit).any():skips.append(dict(camera=name,reason='No finite positive mesh-ray depth'));continue
-            Image.fromarray(hit['rgb']).save(d/'guide.png');Image.fromarray(depth_condition(hit['depth'])).save(d/'depth.png');Image.fromarray(boundaries(hit,owners)).save(d/'boundary.png')
-            save(out/'status.json',dict(stage='teacher_generation',camera=name,teachers=len(frames),target=args.teachers))
-            text=('Render one photorealistic view of the SAME room. Image 1 fixes target camera, perspective, furniture positions, silhouettes and occlusions. '
-              'Image 2 supplies material identity and lighting only; do not copy its camera. Match the depth and boundary guides. '
-              'Replace simple floor and wall shading with realistic materials and illumination consistent with Image 2. Do not add, remove or move furniture. '+original.get('prompt',args.prompt))
-            if getattr(args,'teacher_conditioning','target_camera')=='target_camera':
-                from .conditioning import target_camera_context
-                plan_file=out/'planning/aligned_scene_plan.json'
-                if not plan_file.exists():plan_file=out/'planning/image_room_plan.json'
-                scene_plan=json.loads(plan_file.read_text()) if plan_file.exists() else {}
-                text=target_camera_context(scene_plan,layout['components'],owners,hit['faces'])
-            if getattr(args,'teacher_conditioning','target_camera')=='geometry_appearance':
-                text=('The source photograph supplies appearance and room identity. The depth and boundary maps supply this camera and the fixed scene layout. Preserve the same objects, positions and occlusion. Material detail need not copy individual texture marks. Do not copy the source camera. '+original.get('prompt',args.prompt))
-            runtime.generate(d/'guide.png',style_image,text,args.seed+100003+len(frames)*103,d/'rgb.png',size,
-               kind='edit' if getattr(args,'teacher_conditioning','target_camera')=='geometry_appearance' else 'structure',depth_guide=d/'depth.png',edge_guide=d/'boundary.png',
-               generation_options=dict(sampling_steps=args.teacher_steps,denoise=args.teacher_denoise,preserve_observed=False,conditioning='geometry_appearance_v1' if getattr(args,'teacher_conditioning','target_camera')=='geometry_appearance' else ('target_camera_v1' if getattr(args,'teacher_conditioning','target_camera')=='target_camera' else 'mesh_rgb_v1')))
-            add_frame(frame,d/'rgb.png',d/'guide.png',hit)
-            print(f'Teachers {len(frames)}/{args.teachers}: {name}; no appearance rejection',flush=True)
-    save(out/'collection.json',dict(teachers=len(frames),target=args.teachers,seconds_this_invocation=time.monotonic()-start,skipped=skips,
-      stop='target_reached' if len(frames)>=args.teachers else 'camera_pool_exhausted',semantic_validation='not used as training gate',source=snapshot))
-    if len(frames)<args.teachers:raise RuntimeError('Not enough cameras with mesh-visible pixels; increase --camera-budget and use a new output. Existing teachers preserved.')
-    # Runtime context has closed; image models do not compete with the GS trainer for VRAM.
-    save(out/'status.json',dict(stage='appearance_proposals_ready',proposals=len(frames),not_training_observations=True))
-    return
+    raise RuntimeError('Independent-camera comparison is stored in experiments.independent_teachers; use run_local.py for normal generation')

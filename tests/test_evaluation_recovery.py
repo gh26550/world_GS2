@@ -1,6 +1,6 @@
 import json,tempfile,unittest
 from pathlib import Path
-from evaluate_generality import recover_inputs
+from experiments.evaluate_generality import recover_inputs
 class RecoveryTest(unittest.TestCase):
  def test_copy_preserves_binary_inputs_and_rebases_metadata_only(self):
   with tempfile.TemporaryDirectory() as t:

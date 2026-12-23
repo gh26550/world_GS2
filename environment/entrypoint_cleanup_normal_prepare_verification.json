@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "source": "/home/dpc7/world_GS2-main/runs/classroom_relations_v2_20261222_001_proposals_proxy",
+  "status": {
+    "stage": "prepared",
+    "candidates": 479,
+    "teachers": 1,
+    "target": 200
+  },
+  "seconds": 5.231177236999997,
+  "full_size_proxy": true,
+  "teachers_target": 200,
+  "max_points": 400000,
+  "new_image_generation": false
+}

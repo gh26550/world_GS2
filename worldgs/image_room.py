@@ -57,7 +57,7 @@ def choose_front_detection(choices,detections,single_instance):
 
 def ground_completed_objects(objects, paths, seed):
     """Ground speculative objects in scene proposals, never in isolated T2I."""
-    from .pipeline import Models
+    from worldgs.model_adapter import Models
     from .room import pose_at
     from .geometry import intrinsics
     models = Models(seed)
@@ -133,7 +133,7 @@ def plan_front(prompt, image, output, room_size, model_id):
     the same long answer. Detect boxes with Grounding DINO, not invented VLM
     coordinates, and reuse the validated text planner for the 3D hypothesis.
     """
-    from .pipeline import Models
+    from worldgs.model_adapter import Models
     from .semantic_plan import plan_with_llm
     output.mkdir(parents=True, exist_ok=True)
     caption_path = output/'front_observation.txt'
@@ -206,7 +206,7 @@ def plan_front(prompt, image, output, room_size, model_id):
 
 def completion_views(plan, front, folder, size, seed):
     """Mesh-conditioned full-room proposals with observed front pixels reprojected."""
-    from .pipeline import Models
+    from worldgs.model_adapter import Models
     from .geometry import intrinsics, mesh as depth_mesh
     from .room import pose_at
     from .mesh_scene import build_components, MeshRenderer
@@ -305,7 +305,7 @@ def completion_views(plan, front, folder, size, seed):
 
 def prepare_image_room(prompt, folder, size, seed, room_size=None, model_id=None, front_image=None):
     """Resumable preparation of scene crops; no independently generated assets."""
-    from .pipeline import Models
+    from worldgs.model_adapter import Models
     folder = Path(folder)
     model_id = model_id or VISION_MODEL
     source = folder/'source_front.png'

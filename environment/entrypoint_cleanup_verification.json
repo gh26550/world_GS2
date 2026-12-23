@@ -1,0 +1,109 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "manifest",
+      "returncode": 0,
+      "seconds": 0.16659861800000186,
+      "log": "/home/dpc7/world_GS2-main/checks/entrypoint_cleanup/manifest.log"
+    },
+    {
+      "name": "command",
+      "returncode": 0,
+      "seconds": 0.03190682700000025,
+      "log": "/home/dpc7/world_GS2-main/checks/entrypoint_cleanup/command.log"
+    },
+    {
+      "name": "cpu",
+      "returncode": 0,
+      "seconds": 11.006563872999997,
+      "log": "/home/dpc7/world_GS2-main/checks/entrypoint_cleanup/cpu.log"
+    },
+    {
+      "name": "doctor",
+      "returncode": 0,
+      "seconds": 8.018185975000002,
+      "log": "/home/dpc7/world_GS2-main/checks/entrypoint_cleanup/doctor.log"
+    },
+    {
+      "name": "gpu_smoke",
+      "returncode": 0,
+      "seconds": 5.6691985589999945,
+      "log": "/home/dpc7/world_GS2-main/checks/entrypoint_cleanup/gpu_smoke.log"
+    },
+    {
+      "name": "teacher_replay",
+      "returncode": 0,
+      "seconds": 40.104304215,
+      "log": "/home/dpc7/world_GS2-main/checks/entrypoint_cleanup/teacher_replay.log"
+    }
+  ],
+  "cpu_tests": 278,
+  "normal_generation_algorithm_unchanged": true,
+  "entrypoint": "run_local.py",
+  "original_teacher_count": 200,
+  "new_prompt_full_generation": false,
+  "windows_runtime_tested": false,
+  "unity_editor_tested": false,
+  "cpu_final_log": "/home/dpc7/world_GS2-main/checks/entrypoint_cleanup/cpu_final.log",
+  "surface_v2_smoke": {
+    "passed": true,
+    "method": "mesh_anchored_covariance_rgb_v2",
+    "gaussians": 64,
+    "steps": 30,
+    "mesh_anchors_unchanged": true,
+    "mean_view_mse": 0.004703377839177847,
+    "unity_binary_ply": true,
+    "resume": true,
+    "path": "/home/dpc7/world_GS2-main/checks/entrypoint_cleanup/surface_v2_smoke_final"
+  },
+  "normal_prepare": {
+    "passed": true,
+    "source": "/home/dpc7/world_GS2-main/runs/classroom_relations_v2_20261222_001_proposals_proxy",
+    "status": {
+      "stage": "prepared",
+      "candidates": 479,
+      "teachers": 1,
+      "target": 200
+    },
+    "seconds": 5.231177236999997,
+    "full_size_proxy": true,
+    "teachers_target": 200,
+    "max_points": 400000,
+    "new_image_generation": false,
+    "mesh_and_layout_unchanged": true
+  },
+  "comparison_imports": {
+    "passed": true,
+    "count": 21,
+    "modules": [
+      "experiments.__init__",
+      "experiments.evaluate_generality",
+      "experiments.generality_metrics",
+      "experiments.independent_teachers",
+      "experiments.legacy.__init__",
+      "experiments.legacy.local_room_views",
+      "experiments.legacy.worldgs.__init__",
+      "experiments.legacy.worldgs.controlled_finish",
+      "experiments.legacy.worldgs.controlled_metrics",
+      "experiments.legacy.worldgs.controlled_object_eval",
+      "experiments.legacy.worldgs.controlled_revision",
+      "experiments.legacy.worldgs.mesh_pipeline",
+      "experiments.legacy.worldgs.pipeline",
+      "experiments.legacy.worldgs.prompt_scene",
+      "experiments.legacy.worldgs.reference_pipeline",
+      "experiments.legacy.worldgs.reference_review",
+      "experiments.legacy.worldgs.room_pipeline",
+      "experiments.legacy.worldgs.semantic_revision",
+      "experiments.legacy.worldgs.train",
+      "experiments.legacy.worldgs.train_mesh",
+      "experiments.legacy.worldgs.train_teacher"
+    ]
+  },
+  "windows_dispatch_unit_tested": true,
+  "windows_linux_root": "/home/dpc7/world_GS2-main",
+  "cuda_cache_restored_to_production_settings": true,
+  "optional_check_initial_build_interrupted_and_retried": true,
+  "production_imports_experiments": false,
+  "date_utc": "2026-12-23T02:22:48.532082+00:00"
+}

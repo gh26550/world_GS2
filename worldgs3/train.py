@@ -73,7 +73,7 @@ def train(out,steps=4000,resume=False,device='cuda'):
     for key in geom:final_fixed[key]=geom[key].cpu().numpy()
     unchanged=fixed_digest(final_fixed)==geometry_hash
     if not unchanged:raise RuntimeError('Fixed Gaussian geometry changed')
-    from worldgs.train_mesh import normal_quaternions
+    from worldgs.gaussian_geometry import normal_quaternions
     def logit(x):return np.log(x/(1-x))
     values=np.concatenate([fixed['means'],np.zeros_like(fixed['means']),(colors_np-.5)/.28209479177387814,
        logit(fixed['opacities'])[:,None],np.log(fixed['scales']),fixed['quats']],axis=1)

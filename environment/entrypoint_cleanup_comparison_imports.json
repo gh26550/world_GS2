@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "count": 21,
+  "modules": [
+    "experiments.__init__",
+    "experiments.evaluate_generality",
+    "experiments.generality_metrics",
+    "experiments.independent_teachers",
+    "experiments.legacy.__init__",
+    "experiments.legacy.local_room_views",
+    "experiments.legacy.worldgs.__init__",
+    "experiments.legacy.worldgs.controlled_finish",
+    "experiments.legacy.worldgs.controlled_metrics",
+    "experiments.legacy.worldgs.controlled_object_eval",
+    "experiments.legacy.worldgs.controlled_revision",
+    "experiments.legacy.worldgs.mesh_pipeline",
+    "experiments.legacy.worldgs.pipeline",
+    "experiments.legacy.worldgs.prompt_scene",
+    "experiments.legacy.worldgs.reference_pipeline",
+    "experiments.legacy.worldgs.reference_review",
+    "experiments.legacy.worldgs.room_pipeline",
+    "experiments.legacy.worldgs.semantic_revision",
+    "experiments.legacy.worldgs.train",
+    "experiments.legacy.worldgs.train_mesh",
+    "experiments.legacy.worldgs.train_teacher"
+  ]
+}

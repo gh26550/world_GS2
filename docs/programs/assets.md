@@ -1,14 +1,6 @@
-# Unityスクリプト・HTML・テスト入力
+# Unity・HTML資材
 
 [全体説明へ戻る](../program_files_ja.md)
-
-以下は実際のソースから抽出した関数・クラスと、その役割です。関数一覧はファイル直下の定義を示し、内部の補助関数・クラスメソッドは省略しています。
-
-## `worldgs/camera_review_template.html`
-
-[ソースを開く](../../worldgs/camera_review_template.html)
-
-カメラ配置と視点別画像を閲覧するHTMLテンプレート。生成器がデータを埋め込んで出力する。
 
 ## `worldgs3/WorldGSCameraImport.cs`
 

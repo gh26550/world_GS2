@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,shutil,numpy as np,trimesh,subprocess
 from PIL import Image
-from worldgs.pipeline import Models
+from worldgs.model_adapter import Models
 from worldgs.observed_architecture import observed_window,observed_rug
 from worldgs.window_geometry import add_window, window_bounds
 from worldgs.learned_scene import backend_paths,run_worker

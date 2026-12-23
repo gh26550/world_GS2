@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 from .mesh_scene import MeshRenderer
 from .teacher_geometry import sample_teacher_surface,structure_report,mesh_digest
-from .mesh_pipeline import make_contact
+from worldgs.contact_sheet import make_contact
 
 
 def save_references(folder,prompt,seed,size,mesh,components,owners,job):

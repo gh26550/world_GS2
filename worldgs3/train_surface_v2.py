@@ -102,7 +102,7 @@ def train(out,steps=4000,resume=False,device='cuda'):
     anchor_keys=[k for k in fixed if k not in ['scales','opacities']]
     unchanged=all(np.array_equal(final_fixed[k],fixed[k]) for k in anchor_keys)
     if not unchanged:raise RuntimeError('Mesh-anchored Gaussian centers or orientations changed')
-    from worldgs.train_mesh import normal_quaternions
+    from worldgs.gaussian_geometry import normal_quaternions
     def logit(x):return np.log(x/(1-x))
     values=np.concatenate([final_fixed['means'],np.zeros_like(fixed['means']),(colors_np-.5)/.28209479177387814,
        logit(final_fixed['opacities'])[:,None],np.log(final_fixed['scales']),final_fixed['quats']],axis=1)

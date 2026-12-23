@@ -1,21 +1,20 @@
 {
   "repository": "gh26550/world_GS2",
-  "date": "2026-12-21",
+  "date": "2026-12-23",
   "fresh_git_history": true,
-  "cpu_tests": 270,
-  "passed": 270,
+  "cpu_tests": 278,
+  "passed": 278,
   "export_hash_verified": true,
   "launch_command_verified": true,
-  "excluded_python_modules": 26,
   "model_weights_included": false,
   "credentials_included": false,
   "ply_included": false,
   "new_generation_executed": false,
   "distribution_changes": [
-    "Current entrypoints and required dependency closure only",
-    "Old change reports and old repository history excluded",
-    "Tests load workflow from backends/workflows to leave runtime symlink available",
-    "local_environment linux_export_root points to /home/dpc7/world_GS2"
+    "Single user entrypoint run_local.py, including Windows and maintenance",
+    "Comparison and old paths stored in experiments; original source ZIP in archive",
+    "Production algorithms/settings/order preserved; helper bodies and launcher arguments verified",
+    "local_environment linux_export_root points to /home/dpc7/world_GS2-main"
   ],
   "camera_shortfall_fixed": true,
   "immutable_resume_verified": true,
@@ -31,5 +30,14 @@
   "alignment_residual_equivalence_verified": true,
   "mask_repair_resume_verified": true,
   "relation_contract_v2_verified": true,
-  "classroom_relation_regeneration_complete": true
+  "classroom_relation_regeneration_complete": true,
+  "entrypoint_cleanup_verified": true,
+  "entrypoint": "run_local.py",
+  "production_static_closure_modules": 100,
+  "comparison_modules_separate": 21,
+  "gpu_smoke_verified": true,
+  "surface_v2_gpu_smoke_verified": true,
+  "existing_200_teacher_replay_verified": true,
+  "new_prompt_full_generation_for_cleanup": false,
+  "historical_excluded_python_modules": 26
 }

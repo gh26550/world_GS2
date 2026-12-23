@@ -9,7 +9,7 @@ import trimesh
 from .geometry import intrinsics, camera, mesh as depth_mesh
 from .room import make_layout, pose_at
 from .mesh_scene import build_components, MeshRenderer
-from .mesh_pipeline import make_contact
+from worldgs.contact_sheet import make_contact
 from .depth_fusion import align_inverse_depth, refine_prediction, feather_color_seam
 
 
@@ -104,7 +104,7 @@ def direction_prompt(yaw, pitch):
 
 
 def generate_expanded_scene(prompt, output, size, views, seed, demo, front_image, room_size, repair_source=None):
-    from .pipeline import Models
+    from worldgs.model_adapter import Models
     if size < 64 or size % 8 or views < 8:
         raise ValueError('size >=64 and divisible by 8; views >=8')
     if not demo and size < 256:

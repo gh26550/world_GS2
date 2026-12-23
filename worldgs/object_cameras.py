@@ -124,7 +124,7 @@ def measure_view(hit,pose,owners,components):
 
 class ObjectViewSelection:
     def __init__(self,frames,source,renderer,owners,components,size):
-        from .controlled_revision import camera_quality
+        from worldgs.camera_metrics import camera_quality
         self.frames=frames;self.renderer=renderer;self.owners=owners;self.components=components;self.size=size
         self.weights=area_weights(renderer.mesh.area_faces,owners,components)
         self.quality=np.zeros(len(owners));self.faces=[];self.safe=[];self.metrics=[];self.face_quality=[]

@@ -185,7 +185,7 @@ def surface_points(mesh, count=300000, seed=0):
 def rebuild_mesh_scene(path, output, voxel_size=.025, min_views=2, allow_observations=False, strict_support=False,
                        holdout_keyframe=None):
     from .expansion import SharedRGBDRenderer
-    from .mesh_pipeline import make_contact
+    from worldgs.contact_sheet import make_contact
     if not .005 <= voxel_size <= .1 or min_views < 2:
         raise ValueError('voxel-size must be .005..0.1; min-views must be >=2')
     source, output = Path(path), Path(output)

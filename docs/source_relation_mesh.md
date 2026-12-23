@@ -41,7 +41,7 @@ generation. Choose a fresh output. This runs no new RGB generation or GS trainin
 ```bash
 cd /home/dpc7/world_GS2-main
 NUM_CHANNELS=3,4 WORLDGS_PLACEMENT_METHOD=research_v1 \
-  ~/.venvs/world-gs2-models/bin/python regenerate_mesh.py \
+  python3 run_local.py --action rebuild-mesh \
   --source-scaffold runs/PREVIOUS_proposals_scaffold \
   --output runs/NEW_mesh_review
 ```

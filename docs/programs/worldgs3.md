@@ -1,16 +1,12 @@
-# 共有教師・GS学習・表示・Unity出力
+# 標準生成・共有教師・GS・Unity
 
 [全体説明へ戻る](../program_files_ja.md)
-
-以下は実際のソースから抽出した関数・クラスと、その役割です。関数一覧はファイル直下の定義を示し、内部の補助関数・クラスメソッドは省略しています。
 
 ## `worldgs3/__init__.py`
 
 [ソースを開く](../../worldgs3/__init__.py)
 
 Pythonパッケージの入口・パッケージ説明。ここで本生成を起動するものではない。
-
-**構成**：設定値、またはファイル直下で動作する処理。利用前にソースの実行条件を確認する。
 
 ## `worldgs3/adaptive_surface_v2.py`
 
@@ -19,8 +15,6 @@ Pythonパッケージの入口・パッケージ説明。ここで本生成を�
 面積だけでなく形状境界・投影需要・テクスチャ変化からGaussian点数を配分する。
 
 **主要な定義**：`aggregate_demand`、`projected_demand`、`allocation`、`sample`。
-
-**コード上の内部参照**：[worldgs3/sampling.py](../../worldgs3/sampling.py)。
 
 ## `worldgs3/camera_review.py`
 
@@ -37,8 +31,6 @@ Pythonパッケージの入口・パッケージ説明。ここで本生成を�
 元メッシュUVと初期画像を共有表面へ転写し、床・壁など未観測外観をワールド座標で補う。
 
 **主要な定義**：`texel_positions`、`sample_uv`、`planar_color`、`floor_tile`、`complete`。
-
-**コード上の内部参照**：[worldgs/mask_handoff.py](../../worldgs/mask_handoff.py)、[worldgs3/observed_detail_v2.py](../../worldgs3/observed_detail_v2.py)。
 
 ## `worldgs3/comfy_client.py`
 
@@ -64,6 +56,12 @@ JSON保存、ファイルダイジェスト、要求フィンガープリント�
 
 **主要な定義**：`target_camera_context`。
 
+## `worldgs3/defaults.py`
+
+[ソースを開く](../../worldgs3/defaults.py)
+
+内部CLIの既定値。利用者が編集する設定はlocal_config.pyを使う。
+
 ## `worldgs3/end_to_end.py`
 
 [ソースを開く](../../worldgs3/end_to_end.py)
@@ -72,7 +70,13 @@ JSON保存、ファイルダイジェスト、要求フィンガープリント�
 
 **主要な定義**：`verify`、`main`。
 
-**コード上の内部参照**：[worldgs/ply.py](../../worldgs/ply.py)、[worldgs/prompt_authority.py](../../worldgs/prompt_authority.py)、[worldgs3/observation_integrity.py](../../worldgs3/observation_integrity.py)、[worldgs3/unity_export.py](../../worldgs3/unity_export.py)。
+## `worldgs3/launcher.py`
+
+[ソースを開く](../../worldgs3/launcher.py)
+
+内部CLI。生成引数とGPU環境を整理し、標準オーケストレータをモデル用Pythonで起動する。
+
+**主要な定義**：`main`。
 
 ## `worldgs3/observation_integrity.py`
 
@@ -98,17 +102,13 @@ JSON保存、ファイルダイジェスト、要求フィンガープリント�
 
 **主要な定義**：`run`。
 
-**コード上の内部参照**：[worldgs3/observation_integrity.py](../../worldgs3/observation_integrity.py)、[worldgs3/pipeline.py](../../worldgs3/pipeline.py)、[worldgs3/train.py](../../worldgs3/train.py)。
-
 ## `worldgs3/pipeline.py`
 
 [ソースを開く](../../worldgs3/pipeline.py)
 
-初期画像→メッシュ→カメラ候補→表面初期値を準備する。独立画像生成の比較経路も同じファイルに残る。
+通常生成のメッシュ・カメラ・初期Gaussian準備。独立教師生成部分はexperimentsへ分離した。
 
 **主要な定義**：`run`。
-
-**コード上の内部参照**：[worldgs/appearance_geometry.py](../../worldgs/appearance_geometry.py)、[worldgs/appearance_reference.py](../../worldgs/appearance_reference.py)、[worldgs/camera_expansion.py](../../worldgs/camera_expansion.py)、[worldgs/local_room.py](../../worldgs/local_room.py)、[worldgs/local_runtime.py](../../worldgs/local_runtime.py)、[worldgs/mesh_scene.py](../../worldgs/mesh_scene.py)、[worldgs/object_cameras.py](../../worldgs/object_cameras.py)、[worldgs/reference_pipeline.py](../../worldgs/reference_pipeline.py)、[worldgs3/common.py](../../worldgs3/common.py)、[worldgs3/conditioning.py](../../worldgs3/conditioning.py)、[worldgs3/policy.py](../../worldgs3/policy.py)、[worldgs3/preflight.py](../../worldgs3/preflight.py)、[worldgs3/review.py](../../worldgs3/review.py)、[worldgs3/sampling.py](../../worldgs3/sampling.py)。
 
 ## `worldgs3/policy.py`
 
@@ -126,8 +126,6 @@ JSON保存、ファイルダイジェスト、要求フィンガープリント�
 
 **主要な定義**：`check`。
 
-**コード上の内部参照**：[worldgs/learned_scene.py](../../worldgs/learned_scene.py)、[worldgs/local_runtime.py](../../worldgs/local_runtime.py)。
-
 ## `worldgs3/review.py`
 
 [ソースを開く](../../worldgs3/review.py)
@@ -135,8 +133,6 @@ JSON保存、ファイルダイジェスト、要求フィンガープリント�
 処理途中から閲覧できる静的レビューHTMLを更新する。
 
 **主要な定義**：`update`。
-
-**コード上の内部参照**：[worldgs3/camera_review.py](../../worldgs3/camera_review.py)。
 
 ## `worldgs3/sampling.py`
 
@@ -146,7 +142,13 @@ JSON保存、ファイルダイジェスト、要求フィンガープリント�
 
 **主要な定義**：`sample`。
 
-**コード上の内部参照**：[worldgs/train_mesh.py](../../worldgs/train_mesh.py)、[worldgs3/policy.py](../../worldgs3/policy.py)。
+## `worldgs3/shared_generation.py`
+
+[ソースを開く](../../worldgs3/shared_generation.py)
+
+準備済みの一つの共有シーンから全教師を描画し、標準GS学習へ渡す。旧generate_shared_scene.pyの処理本体を維持する。
+
+**主要な定義**：`main`。
 
 ## `worldgs3/shared_surface.py`
 
@@ -164,8 +166,6 @@ CUDAの実際の順伝播・逆伝播とRGB学習、バイナリPLY往復を小�
 
 **主要な定義**：`main`。
 
-**コード上の内部参照**：[worldgs/ply.py](../../worldgs/ply.py)、[worldgs3/common.py](../../worldgs3/common.py)、[worldgs3/train.py](../../worldgs3/train.py)。
-
 ## `worldgs3/train.py`
 
 [ソースを開く](../../worldgs3/train.py)
@@ -173,8 +173,6 @@ CUDAの実際の順伝播・逆伝播とRGB学習、バイナリPLY往復を小�
 GS学習窓口。データ方針に応じて共有表面学習へ分岐し、評価・PLY・レビューを保存する。
 
 **主要な定義**：`train`。
-
-**コード上の内部参照**：[worldgs/ply.py](../../worldgs/ply.py)、[worldgs/runtime.py](../../worldgs/runtime.py)、[worldgs/train_mesh.py](../../worldgs/train_mesh.py)、[worldgs3/common.py](../../worldgs3/common.py)、[worldgs3/policy.py](../../worldgs3/policy.py)、[worldgs3/review.py](../../worldgs3/review.py)、[worldgs3/train_surface_v2.py](../../worldgs3/train_surface_v2.py)、[worldgs3/unity_export.py](../../worldgs3/unity_export.py)。
 
 ## `worldgs3/train_surface_v2.py`
 
@@ -184,8 +182,6 @@ GS学習窓口。データ方針に応じて共有表面学習へ分岐し、評
 
 **主要な定義**：`train`。
 
-**コード上の内部参照**：[worldgs/ply.py](../../worldgs/ply.py)、[worldgs/runtime.py](../../worldgs/runtime.py)、[worldgs/train_mesh.py](../../worldgs/train_mesh.py)、[worldgs3/common.py](../../worldgs3/common.py)、[worldgs3/policy.py](../../worldgs3/policy.py)、[worldgs3/review.py](../../worldgs3/review.py)、[worldgs3/unity_export.py](../../worldgs3/unity_export.py)。
-
 ## `worldgs3/unity_export.py`
 
 [ソースを開く](../../worldgs3/unity_export.py)
@@ -193,5 +189,3 @@ GS学習窓口。データ方針に応じて共有表面学習へ分岐し、評
 位置、回転、SH、カメラをOpenCVからUnity座標へ一括変換し、PLYとカメラ・取込説明を出力する。
 
 **主要な定義**：`convert_values`、`camera_record`、`export`。
-
-**コード上の内部参照**：[worldgs/ply.py](../../worldgs/ply.py)。

@@ -19,7 +19,7 @@ def sample(mesh,owners,spacing=0.015,max_points=400000,seed=0,sigma_factor=.65,o
         ids=valid[groups==group];prob=areas[ids]/areas[ids].sum();face_ids.extend(rng.choice(ids,int(n),p=prob));sigmas.extend([np.sqrt(area/n)*sigma_factor]*int(n))
     ids=np.asarray(face_ids);tri=vertices[faces[ids]];uv=rng.random((len(ids),2));su=np.sqrt(uv[:,0]);weights=np.column_stack([1-su,su*(1-uv[:,1]),su*uv[:,1]])
     xyz=(tri*weights[:,:,None]).sum(1);normals=np.asarray(mesh.face_normals)[ids]
-    from worldgs.train_mesh import normal_quaternions
+    from worldgs.gaussian_geometry import normal_quaternions
     radius=np.asarray(sigmas);normal=np.minimum(radius*.15,.003)
     data=dict(means=xyz.astype(np.float32),quats=normal_quaternions(normals).astype(np.float32),
       scales=np.column_stack([radius,radius,normal]).astype(np.float32),opacities=np.full(len(ids),opacity,np.float32),

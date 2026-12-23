@@ -1,7 +1,7 @@
 import unittest,tempfile
 from pathlib import Path
-from evaluate_generality import hashes,progress
-from generality_metrics import camera_key
+from experiments.evaluate_generality import hashes; from experiments.evaluate_generality import progress
+from experiments.generality_metrics import camera_key
 class GeneralityEvaluationTest(unittest.TestCase):
  def test_config_mutation_invalidates_fingerprint(self):
   with tempfile.TemporaryDirectory() as tmp:

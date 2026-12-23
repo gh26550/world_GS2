@@ -10,5 +10,5 @@
   "placement_seconds": 90.0,
   "offline_models": true,
   "wsl_distribution": "Ubuntu-22.04",
-  "linux_export_root": "/home/dpc7/world_GS2"
+  "linux_export_root": "/home/dpc7/world_GS2-main"
 }

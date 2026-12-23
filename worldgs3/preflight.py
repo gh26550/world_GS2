@@ -25,5 +25,5 @@ def check():
     errors.extend('Missing checkpoint: '+s for s in missing)
     report=dict(ready=not errors,errors=errors,image=image,backends=backends)
     print(json.dumps(report,ensure_ascii=False,indent=2))
-    if errors:raise RuntimeError('Full-generation prerequisites missing. Run python3 setup_backend.py --download; see backend_status.json.')
+    if errors:raise RuntimeError('Full-generation prerequisites missing. Run python3 run_local.py --action setup-backend --download; see backend_status.json.')
     return report
