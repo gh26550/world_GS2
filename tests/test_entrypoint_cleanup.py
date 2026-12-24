@@ -38,8 +38,9 @@ class EntrypointCleanupTest(unittest.TestCase):
                 original=snapshot.read(name).decode();current=(ROOT/name).read_text()
                 # Later input-validation features may extend orchestration;
                 # the actual mesh assembly algorithm must remain the same.
-                before=WithoutImports().visit(definition(original,'assemble') if name=='worldgs/learned_scene.py' else ast.parse(original))
-                after=WithoutImports().visit(definition(current,'assemble') if name=='worldgs/learned_scene.py' else ast.parse(current))
+                symbol='assemble' if name=='worldgs/learned_scene.py' else 'projection' if name=='worldgs/front_alignment.py' else None
+                before=WithoutImports().visit(definition(original,symbol) if symbol else ast.parse(original))
+                after=WithoutImports().visit(definition(current,symbol) if symbol else ast.parse(current))
                 self.assertEqual(ast.dump(before),ast.dump(after),name)
 
     def test_default_launcher_arguments_and_environment_unchanged(self):

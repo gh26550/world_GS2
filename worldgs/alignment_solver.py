@@ -15,7 +15,7 @@ class AlignmentBudgetExceeded(RuntimeError):
     pass
 
 
-def sparsity(plan,observed,joint,room_start,depths,geometric_count):
+def sparsity(plan,observed,joint,room_start,depths,geometric_count,shape_observable=None):
     n=room_start+5 if joint else room_start
     global_cols=list(range(4))+(list(range(room_start,room_start+5)) if joint else [])
     object_cols={o['id']:list(range(4+4*j,8+4*j)) for j,(_,o) in enumerate(observed)}
@@ -31,7 +31,7 @@ def sparsity(plan,observed,joint,room_start,depths,geometric_count):
         if depths[j] is not None:add(1,dependencies|set(global_cols))
     if joint:
         add(geometric_count,global_cols);add(3,range(room_start,room_start+3))
-        scale_cols=[6+4*j for j,(_,o) in enumerate(observed) if not o.get('size_locked')]
+        scale_cols=[6+4*j for j,(_,o) in enumerate(observed) if not o.get('size_locked') and (shape_observable is None or shape_observable[j])]
         add(len(scale_cols),scale_cols);add(3,global_cols)
     for relation in plan.get('relations',[]):
         if relation['relation']=='next_to':
@@ -112,6 +112,8 @@ def solve(residual,initial,lower,upper,pattern,observed,plan,points,camera,
         trial=state['next_trial']
         while trial<6*len(observed):
             j,a=divmod(trial,6);_,obj=observed[j]
+            if upper[7+4*j]-lower[7+4*j]<2e-6:
+                trial=(j+1)*6;state['next_trial']=trial;best_x=x.copy();save(True);continue
             K,pose=camera(x)
             current=projection(points(j,x),K,pose,size)[0]
             if a==0 and box_iou(current,targets[j])>=.75:

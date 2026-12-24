@@ -221,6 +221,7 @@
     "tests.test_scene_relations",
     "tests.test_shared_surface",
     "tests.test_silhouette_repair",
+    "tests.test_small_source_alignment",
     "tests.test_source_silhouette_coordinates",
     "tests.test_support_evidence",
     "tests.test_support_normalization",

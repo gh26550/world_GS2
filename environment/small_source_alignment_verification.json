@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "assembly_complete": true,
+  "seconds": 273.0851728179987,
+  "objects": 20,
+  "components": 32,
+  "source_observation": {
+    "id": "outlet_00",
+    "source_box": [
+      0.494140625,
+      0.505859375,
+      0.505859375,
+      0.515625
+    ],
+    "before_box": [
+      0.4792965700204273,
+      0.5091819348346972,
+      0.48679158666181727,
+      0.5175405425855597
+    ],
+    "after_box": [
+      0.49427422572157004,
+      0.5046009246878372,
+      0.5059269314069628,
+      0.5176250323337034
+    ],
+    "before_iou": 0.0,
+    "after_iou": 0.7391104800511645,
+    "source_observability": {
+      "pixels": 25,
+      "span": [
+        5,
+        4
+      ],
+      "valid": true,
+      "shape_observable": false,
+      "mode": "image_center_with_shape_prior",
+      "independent_depth_estimate": false
+    }
+  },
+  "raw_meshes_reused": true,
+  "full_generation_started": false,
+  "feedback_test_artifacts_saved_separately": true,
+  "cpu_tests": 306,
+  "code_revision": "world_GS2_small_source_alignment_v1",
+  "teacher_generation_started": false,
+  "gs_training_started": false
+}

@@ -507,3 +507,9 @@ IDだけの修正、物体数と配置の保持、不明ID・重複・余分な�
 [ソースを開く](../../tests/test_reconstruction_preflight.py)
 
 退化マスク、重複、支持・明示制約、原マスク保持、既存キャッシュ、再開、共有資産経路の13件の回帰テスト。
+
+## `tests/test_small_source_alignment.py`
+
+[ソースを開く](../../tests/test_small_source_alignment.py)
+
+少数画素を位置観測として保持する処理、退化マスク拒否、形状事前値の保持、疎行列整合、実際の共同配置の7件の回帰テスト。

@@ -92,6 +92,14 @@ def fit_front(plan, meshes, folder, *, max_nfev=180):
     with threadpool_limits(limits=1):
         return _fit_front(plan, meshes, folder, max_nfev=max_nfev)
 
+
+def source_observability(mask,identity):
+    from .reconstruction_preflight import mask_stats
+    info=mask_stats(mask)
+    if not info['valid']:raise ValueError('Degenerate source segmentation: '+identity+'; inspect reconstruction_preflight.json')
+    info.update(shape_observable=info['pixels']>=30,mode='box_and_shape' if info['pixels']>=30 else 'image_center_with_shape_prior',independent_depth_estimate=info['pixels']>30)
+    return info
+
 def _fit_front(plan, meshes, folder, *, max_nfev=180):
     """Uniform scales, x/z, yaw and camera intrinsics/extrinsics jointly fit."""
     folder=Path(folder)
@@ -103,11 +111,11 @@ def _fit_front(plan, meshes, folder, *, max_nfev=180):
     original_objects=copy.deepcopy(plan['objects'])
     observed=[(i,o) for i,o in enumerate(plan['objects']) if o.get('evidence')=='front' and o.get('support','floor')=='floor']
     if not observed:raise ValueError('Front fit requires image-grounded meshes')
-    targets=[];masks=[];samples=[]
+    targets=[];masks=[];samples=[];observability=[]
     for i,obj in observed:
         mask=source_mask(folder,obj,image.size)
         yy,xx=np.where(mask)
-        if len(xx)<30:raise ValueError('Insufficient source segmentation: '+obj['id'])
+        observability.append(source_observability(mask,obj['id']))
         target=np.array([xx.min(),yy.min(),xx.max()+1,yy.max()+1],float)/np.tile(size,2)
         # The parent mask is visible-only: an accessory can hide its support
         # edge. Include only child basal image columns, not a lamp shade.
@@ -148,12 +156,14 @@ def _fit_front(plan, meshes, folder, *, max_nfev=180):
     initial=[fov,h/2-1.3,-l/2+.35,pitch]
     lower=[max(35,fov-12),-h/2+.35,-l/2+.15,-.35]
     upper=[min(110,fov+12),h/2-.65,-.15,.35]
-    for i,obj in observed:
+    for j,(i,obj) in enumerate(observed):
         initial.extend([*obj['position'],0.,0.])
         lower.extend([-w/2+.1,-l/2+.1,np.log(.3),-np.pi])
         upper.extend([w/2-.1,l/2-.1,np.log(1.8),np.pi])
         if obj.get('size_locked'):
             lower[-2],upper[-2]=-1e-7,1e-7
+        if not observability[j]['shape_observable']:
+            lower[-2:]=[-1e-7,-1e-7];upper[-2:]=[1e-7,1e-7]
     room_start=len(initial)
     if joint:
         initial.extend([*np.log([w,h,l]),calibration['initial_yaw'],calibration['initial_camera_x']])
@@ -220,6 +230,10 @@ def _fit_front(plan, meshes, folder, *, max_nfev=180):
                 if target[edge]<.012:error[edge]=max(0,error[edge])
             for edge in (2,3):
                 if target[edge]>.988:error[edge]=min(0,error[edge])
+            if not observability[j]['shape_observable']:
+                # A few visible pixels locate the observation but do not
+                # measure complete shape, scale or orientation.
+                error=np.r_[(box[:2]+box[2:]-target[:2]-target[2:])/2,[0.,0.]]
             residuals.extend(error*12)
             residuals.append(max(0,.15-float(z.min()))*12)
             excess=np.maximum(np.abs(v[:,[0,2]])-np.array([w,l])/2+.04,0).max(0)
@@ -237,7 +251,7 @@ def _fit_front(plan, meshes, folder, *, max_nfev=180):
             from .room_calibration import geometric_residuals
             residuals.extend(geometric_residuals(calibration,np.array([w,h,l]),K,pose))
             residuals.extend((np.log(np.array([w,h,l])/room_prior_size)*.15).tolist())
-            logs=np.array([values[6+4*j] for j,(_,o) in enumerate(observed) if not o.get('size_locked')])
+            logs=np.array([values[6+4*j] for j,(_,o) in enumerate(observed) if not o.get('size_locked') and observability[j]['shape_observable']])
             if len(logs):residuals.extend(((logs-logs.mean())*.8).tolist())
             residuals.extend((np.maximum(abs(pose[:3,3])-np.array([w,h,l])/2+.05,0)*5).tolist())
         projected = dict(base_projected)
@@ -260,7 +274,7 @@ def _fit_front(plan, meshes, folder, *, max_nfev=180):
     from .room_calibration import geometric_residuals
     K0,P0=camera(initial)
     geometric_count=len(geometric_residuals(calibration,room_size(initial),K0,P0)) if joint else 0
-    pattern=sparsity(plan,observed,joint,room_start,depths,geometric_count)
+    pattern=sparsity(plan,observed,joint,room_start,depths,geometric_count,shape_observable=[row['shape_observable'] for row in observability])
     fingerprint=json.dumps(dict(initial=np.asarray(initial).tolist(),lower=lower,upper=upper,
         objects=original_objects,targets=[v.tolist() for v in targets],depths=depths,depth_log_sigmas=depth_log_sigmas,
         calibration=calibration,extents=mesh_extents.tolist(),bottoms=mesh_bottoms.tolist(),
@@ -328,7 +342,7 @@ def _fit_front(plan, meshes, folder, *, max_nfev=180):
         obj['front_fit_uniform_scale']=float(np.exp(scale))
         box=fitted_boxes[j]
         rows.append(dict(id=obj['id'],source_box=targets[j].tolist(),before_box=oldbox.tolist(),after_box=box.tolist(),
-                         before_iou=box_iou(oldbox,targets[j]),after_iou=box_iou(box,targets[j])))
+                         before_iou=box_iou(oldbox,targets[j]),after_iou=box_iou(box,targets[j]),source_observability=observability[j]))
     report=dict(alignment_solver=solver_metrics,silhouette_refinement=silhouette_refinement,yaw_multistart=yaw_trials,method='robust front reprojection with optional MoGe camera/depth/floor priors',
         reference='source segmentation, not independent 3D ground truth',floor=floor,depth_consistency='camera-height-gauge robust log median depth v1',
         objective_before=float(before),objective_after=after_objective,

@@ -11,10 +11,10 @@
 | [標準生成・共有教師・GS・Unity](programs/worldgs3.md) | 24 |
 | [保守・検証用の内部ツール](programs/tools.md) | 6 |
 | [比較用・旧経路](programs/experiments.md) | 21 |
-| [回帰テストと入力例](programs/tests.md) | 53 |
+| [回帰テストと入力例](programs/tests.md) | 54 |
 | [Unity・HTML資材](programs/assets.md) | 3 |
 
-マニフェスト対象は計206ファイルです。比較・テストを含めた管理数であり、毎回実行するファイル数ではありません。[機械可読の全件一覧](programs/file_index.json)と[移動前後の対応表](reorganization_ja.md)も参照してください。
+マニフェスト対象は計207ファイルです。比較・テストを含めた管理数であり、毎回実行するファイル数ではありません。[機械可読の全件一覧](programs/file_index.json)と[移動前後の対応表](reorganization_ja.md)も参照してください。
 
 ## 標準生成の呼び出し順
 
@@ -71,3 +71,5 @@ run_local.py
 実行例と環境は[README](../README.md)、今回の確認範囲は[整理内容](reorganization_ja.md)を参照してください。回帰テストや共有観測の成立は、全視点の形状・配置・写真品質を保証するものではありません。
 
 [復元前の重複・微小マスク修正](reconstruction_preflight_ja.md)を通常生成と再復元に追加しています。
+
+[小領域の位置観測と形状推定の分離](small_source_alignment_ja.md)を配置工程に追加しています。
